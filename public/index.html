@@ -4,16 +4,135 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Who Wants to Be a Fullstucktionaire?</title>
+  <meta name="description" content="שידור חי של שעשועון הטריוויה של קורס הפולסטאק.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main id="app" class="stage">
-    <div class="on-air" aria-hidden="true">● ON AIR</div>
+  <div class="studio" aria-hidden="true"></div>
+  <div class="on-air" aria-hidden="true">● ON AIR</div>
 
-    <section id="screen-welcome" class="screen">
-      <h1 dir="ltr">Who Wants to Be a<br><span class="title-accent">Fullstucktionaire?</span></h1>
-      <p class="tagline">השידור מתחיל בקרוב. Max Prompt מתכונן מאחורי הקלעים.</p>
-      <p id="config-status" class="status"></p>
+  <main id="app">
+    <!-- 1. Welcome -->
+    <section id="screen-welcome" class="screen active">
+      <h1 class="show-title" dir="ltr">Who Wants to Be a<br><span class="title-accent">Fullstucktionaire?</span></h1>
+      <div class="host-card">
+        <span class="host-face" data-host-face>😏</span>
+        <p class="host-line" dir="auto" data-host-line></p>
+      </div>
+      <div class="rules">
+        <h2>איך משחקים</h2>
+        <ul>
+          <li>15 שאלות על חומר הקורס, מהקלה לקשה. לכל שאלה 30 שניות.</li>
+          <li>בשאלות 5 ו-10 הניקוד <strong>נשמר ב-Git</strong>, ואף קריסה כבר לא תיקח אותו.</li>
+          <li>תשובה שגויה? המחסנית קורסת, וחוזרים ל-commit האחרון.</li>
+          <li>שלושה גלגלי הצלה, כל אחד פעם אחת. אפשר גם לפרוש בכל רגע עם מה שצברת.</li>
+          <li>הפרס הגדול: מקום ב-<bdi>Advanced Fullstack</bdi> בסמסטר הבא. <small>(לא רשמי. בכלל.)</small></li>
+        </ul>
+      </div>
+      <div class="menu">
+        <button id="btn-play" class="btn btn-primary">🎬 עולים לשידור</button>
+        <button class="btn" disabled title="בקרוב">📅 האתגר היומי <small>(בקרוב)</small></button>
+        <button class="btn" disabled title="בקרוב">🏆 טבלת המובילים <small>(בקרוב)</small></button>
+      </div>
+    </section>
+
+    <!-- 2. Game -->
+    <section id="screen-game" class="screen">
+      <div class="progress-bar">
+        <span>שאלה <span data-qnum></span>/15</span>
+        <bdi class="progress-rung" data-rung></bdi>
+        <bdi dir="ltr"><span data-xp-now>0</span> XP</bdi>
+      </div>
+
+      <div class="game-layout">
+        <div class="game-main">
+          <div class="host-card host-card--small">
+            <span class="host-face" data-host-face>😏</span>
+            <p class="host-line" dir="auto" data-host-line></p>
+            <div class="timer" data-timer style="--p: 1"><span data-timer-text>30</span></div>
+          </div>
+
+          <div class="question-box">
+            <p class="question-text" data-question-text></p>
+            <pre class="question-code" data-question-code hidden></pre>
+          </div>
+
+          <div class="answers" data-answers></div>
+
+          <div class="lock-bar" data-lock-bar hidden>
+            <span class="lock-text">Lock it in?</span>
+            <button class="btn btn-primary" data-lock-yes>🔒 נעל</button>
+            <button class="btn" data-lock-no>ביטול</button>
+          </div>
+
+          <div class="lifelines">
+            <button class="btn lifeline" data-lifeline="deleteTwo"><code>rm -rf</code> שתיים</button>
+            <button class="btn lifeline" data-lifeline="seniorDev">👴 שאל את הסניור</button>
+            <button class="btn lifeline" data-lifeline="poll" disabled title="בקרוב">📊 סקר הכיתה</button>
+            <button class="btn btn-walk" data-walk>🚪 לפרוש</button>
+          </div>
+        </div>
+
+        <aside class="ladder" aria-label="סולם הקריירה">
+          <ol data-ladder reversed></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. Crash -->
+    <section id="screen-crash" class="screen screen--crash">
+      <pre class="crash-error" data-crash-error></pre>
+      <div class="host-card">
+        <span class="host-face">😐</span>
+        <p class="host-line" dir="auto" data-crash-line></p>
+      </div>
+      <p class="result-xp">חזרת ל-commit האחרון: <bdi dir="ltr"><span data-crash-xp></span> XP</bdi></p>
+      <p class="git-reset" data-git-reset dir="ltr"></p>
+      <details class="debug">
+        <summary>📖 Debug this</summary>
+        <p class="debug-question" data-debug-question></p>
+        <p>התשובה הנכונה:</p>
+        <pre class="debug-answer" data-debug-answer></pre>
+        <p data-debug-explanation></p>
+      </details>
+      <div class="menu">
+        <button class="btn btn-primary" data-play-again>🔁 עוד ניסיון</button>
+        <button class="btn" data-home>🏠 למסך הפתיחה</button>
+      </div>
+    </section>
+
+    <!-- 4. Walk away -->
+    <section id="screen-walk" class="screen">
+      <h2>🚪 פרשת עם הנקודות</h2>
+      <p class="result-xp"><bdi dir="ltr"><span data-walk-xp></span> XP</bdi></p>
+      <div class="host-card">
+        <span class="host-face">😮</span>
+        <p class="host-line" dir="auto" data-walk-line></p>
+      </div>
+      <div class="menu">
+        <button class="btn btn-primary" data-play-again>🔁 עוד משחק</button>
+        <button class="btn" data-home>🏠 למסך הפתיחה</button>
+      </div>
+    </section>
+
+    <!-- 5. Victory -->
+    <section id="screen-win" class="screen screen--win">
+      <pre class="build-log" data-build-log dir="ltr"></pre>
+      <div class="letter" data-letter hidden>
+        <p class="letter-small">CONGRATULATIONS,</p>
+        <p class="letter-name" data-letter-name dir="ltr"></p>
+        <p>You have been <strong>ACCEPTED</strong> to</p>
+        <p class="letter-course">✨ ADVANCED FULLSTACK ✨</p>
+        <p class="letter-small">Next Semester · Seat Reserved</p>
+      </div>
+      <div class="host-card">
+        <span class="host-face">🤩</span>
+        <p class="host-line" dir="auto" data-win-line></p>
+      </div>
+      <div class="menu">
+        <button class="btn btn-primary" data-play-again>🔁 עוד משחק</button>
+        <button class="btn" data-home>🏠 למסך הפתיחה</button>
+      </div>
     </section>
   </main>
 

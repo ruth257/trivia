@@ -1,0 +1,253 @@
+[
+  {
+    "id": "q001",
+    "track": 1,
+    "concept": "1.3",
+    "band": 1,
+    "text": "היום הראשון שלך בעבודה. המעצבת מבקשת טופס הרשמה שבו המשתמש בוחר מסלול אחד בלבד מתוך שלושה. איזה שדה מתאים?",
+    "codeAnswers": true,
+    "answers": [
+      "<input type=\"radio\">",
+      "<input type=\"checkbox\">",
+      "<textarea>",
+      "<input type=\"text\">"
+    ],
+    "correct": 0,
+    "explanation": "`radio` מאפשר בחירה אחת בלבד מתוך קבוצה, כי כל הכפתורים בקבוצה חולקים את אותו `name`. `checkbox` מאפשר לסמן כמה אפשרויות במקביל."
+  },
+  {
+    "id": "q002",
+    "track": 2,
+    "concept": "2.3",
+    "band": 2,
+    "text": "חבר לצוות מתערב איתך על קפה שהשורה הזו תדפיס `null`. מה היא מדפיסה באמת?",
+    "code": "console.log(typeof null);",
+    "codeAnswers": true,
+    "answers": [
+      "\"object\"",
+      "\"null\"",
+      "\"undefined\"",
+      "\"number\""
+    ],
+    "correct": 0,
+    "explanation": "זו טעות היסטורית מפורסמת ב-JS: `typeof null` מחזיר `\"object\"`. כדי לבדוק אם ערך הוא null, משווים ישירות: `x === null`."
+  },
+  {
+    "id": "q003",
+    "track": 2,
+    "concept": "2.9",
+    "band": 3,
+    "text": "ב-code review מישהו שואל למה השתמשת ב-`===` ולא ב-`==`. מה מדפיסה השורה הזו?",
+    "code": "console.log(5 == \"5\", 5 === \"5\");",
+    "codeAnswers": true,
+    "answers": [
+      "true false",
+      "true true",
+      "false false",
+      "false true"
+    ],
+    "correct": 0,
+    "explanation": "`==` ממיר את הסוגים לפני ההשוואה, ולכן `5 == \"5\"` הוא `true`. `===` משווה גם ערך וגם סוג, ולכן מספר מול מחרוזת נותן `false`."
+  },
+  {
+    "id": "q004",
+    "track": 3,
+    "concept": "3.4",
+    "band": 4,
+    "text": "באג ראשון בפרודקשן: משתמשים ברמה 1 מקבלים שתי הודעות במקום אחת. מה מודפס?",
+    "code": "let level = 1;\nswitch (level) {\n  case 1: console.log(\"junior\");\n  case 2: console.log(\"senior\");\n    break;\n  default: console.log(\"boss\");\n}",
+    "codeAnswers": true,
+    "answers": [
+      "junior senior",
+      "junior",
+      "junior senior boss",
+      "senior"
+    ],
+    "correct": 0,
+    "explanation": "בלי `break`, הביצוע ממשיך (fall-through) גם ל-`case` הבא. אחרי `junior` הקוד ממשיך ל-`senior`, ושם ה-`break` עוצר אותו."
+  },
+  {
+    "id": "q005",
+    "track": 3,
+    "concept": "3.7",
+    "band": 5,
+    "text": "הסקריפט אמור להדפיס רק את המספרים האי-זוגיים. מה יופיע בקונסול?",
+    "code": "for (let i = 1; i <= 5; i++) {\n  if (i % 2 === 0) continue;\n  console.log(i);\n}",
+    "codeAnswers": true,
+    "answers": [
+      "1 3 5",
+      "2 4",
+      "1 2 3 4 5",
+      "1"
+    ],
+    "correct": 0,
+    "explanation": "`continue` מדלג על שאר גוף הלולאה וממשיך לסיבוב הבא. המספרים הזוגיים מדולגים, ולכן מודפסים רק 1, 3 ו-5."
+  },
+  {
+    "id": "q006",
+    "track": 4,
+    "concept": "4.5",
+    "band": 6,
+    "text": "לפני שינוי מסוכן שמרת \"גיבוי\" של רשימת הצוות. אחרי השינוי, כמה שמות יש ב-team?",
+    "code": "const team = [\"Dana\", \"Omer\"];\nconst backup = team;\nbackup.push(\"Noa\");\nconsole.log(team.length);",
+    "codeAnswers": true,
+    "answers": [
+      "3",
+      "2",
+      "1",
+      "undefined"
+    ],
+    "correct": 0,
+    "explanation": "מערכים מועברים by reference: `backup` הוא שם נוסף לאותו מערך, לא עותק. כדי ליצור עותק אמיתי משתמשים ב-`[...team]` או ב-`team.slice()`."
+  },
+  {
+    "id": "q007",
+    "track": 4,
+    "concept": "4.4",
+    "band": 7,
+    "text": "הפונקציה רצה בלי שום בעיה, אבל השורה האחרונה קורסת. למה?",
+    "code": "function save() {\n  let saved = true;\n}\nsave();\nconsole.log(saved);",
+    "answers": [
+      "ReferenceError: המשתנה saved קיים רק בתוך הפונקציה",
+      "לא קורסת, מודפס true",
+      "לא קורסת, מודפס undefined",
+      "TypeError: save is not a function"
+    ],
+    "correct": 0,
+    "explanation": "משתנה שהוגדר עם `let` בתוך פונקציה מוכר רק בתוכה (scope). מחוץ לפונקציה הוא לא קיים, ולכן מתקבלת `ReferenceError`."
+  },
+  {
+    "id": "q008",
+    "track": 6,
+    "concept": "6.4",
+    "band": 8,
+    "text": "לקוח כועס: השם שלו מוצג באתר יחד עם התגיות עצמן, `<b>Dana</b>`, במקום מודגש. מה צריך להחליף כדי שהשם יוצג מודגש?",
+    "code": "document.getElementById(\"name\").innerText = \"<b>Dana</b>\";",
+    "codeAnswers": true,
+    "answers": [
+      "innerHTML",
+      "value",
+      "className",
+      "id"
+    ],
+    "correct": 0,
+    "explanation": "`innerText` מציג את הטקסט כמו שהוא, כולל התגיות. `innerHTML` מפרש את המחרוזת כ-HTML. רק חשוב לזכור: לא מכניסים ל-`innerHTML` קלט שהגיע מהמשתמש."
+  },
+  {
+    "id": "q009",
+    "track": 5,
+    "concept": "5.4",
+    "band": 9,
+    "text": "בתור המשימות של ה-sprint יש ארבע משימות, ואת הבאות בתור לוקחים עם `slice`. מה מודפס?",
+    "code": "const queue = [\"a\", \"b\", \"c\", \"d\"];\nconst next = queue.slice(1, 3);\nconsole.log(next, queue.length);",
+    "codeAnswers": true,
+    "answers": [
+      "[\"b\", \"c\"] 4",
+      "[\"b\", \"c\", \"d\"] 4",
+      "[\"b\", \"c\"] 2",
+      "[\"a\", \"b\", \"c\"] 4"
+    ],
+    "correct": 0,
+    "explanation": "`slice(1, 3)` מחזיר עותק מאינדקס 1 ועד אינדקס 3, לא כולל, ולא משנה את המערך המקורי. `splice`, לעומתו, כן מוציא איברים מהמקור."
+  },
+  {
+    "id": "q010",
+    "track": 7,
+    "concept": "7.2",
+    "band": 10,
+    "text": "שתיים בלילה, הפרודקשן נפל. בלוג מופיעה השגיאה הזו. מה הסיבה הסבירה ביותר?",
+    "code": "TypeError: user.getName is not a function",
+    "answers": [
+      "user קיים, אבל אין לו פונקציה בשם getName",
+      "המשתנה user לא הוגדר בכלל",
+      "יש שגיאת תחביר בקובץ",
+      "השרת לא מחובר לאינטרנט"
+    ],
+    "correct": 0,
+    "explanation": "`TypeError` אומרת שהערך קיים אבל לא מהסוג הנכון: ניסינו לקרוא ל-`getName` כמו לפונקציה, והוא לא פונקציה. אם `user` לא היה מוגדר, היינו מקבלים `ReferenceError`."
+  },
+  {
+    "id": "q011",
+    "track": 8,
+    "concept": "8.2",
+    "band": 11,
+    "text": "שמרת את הניקוד בדפדפן, ואחרי רענון הוא נראה מוזר. מה מודפס?",
+    "code": "localStorage.setItem(\"score\", { xp: 500 });\nconsole.log(localStorage.getItem(\"score\"));",
+    "codeAnswers": true,
+    "answers": [
+      "[object Object]",
+      "{ xp: 500 }",
+      "500",
+      "null"
+    ],
+    "correct": 0,
+    "explanation": "`localStorage` שומר רק מחרוזות, ולכן האובייקט הומר ל-`\"[object Object]\"`. הדרך הנכונה: `JSON.stringify` בשמירה ו-`JSON.parse` בקריאה."
+  },
+  {
+    "id": "q012",
+    "track": 7,
+    "concept": "7.3",
+    "band": 12,
+    "text": "קוד שמקבל נתונים משרת חיצוני. מה יודפס, ובאיזה סדר?",
+    "code": "try {\n  JSON.parse(\"{xp: 500}\");\n  console.log(\"saved\");\n} catch (err) {\n  console.log(\"crashed\");\n} finally {\n  console.log(\"done\");\n}",
+    "codeAnswers": true,
+    "answers": [
+      "crashed done",
+      "saved done",
+      "crashed",
+      "saved crashed done"
+    ],
+    "correct": 0,
+    "explanation": "ב-JSON חובה לעטוף שמות שדות במירכאות כפולות, ולכן `JSON.parse` זורק `SyntaxError`. הביצוע קופץ ל-`catch`, ו-`finally` רץ תמיד, בהצלחה ובכישלון."
+  },
+  {
+    "id": "q013",
+    "track": 9,
+    "concept": "9.2",
+    "band": 13,
+    "text": "סקריפט ה-deploy הורץ מהטרמינל עם הפקודה `node deploy.js prod`. איזה ביטוי מחזיר את `\"prod\"`?",
+    "codeAnswers": true,
+    "answers": [
+      "process.argv[2]",
+      "process.argv[1]",
+      "process.argv[0]",
+      "process.argv.prod"
+    ],
+    "correct": 0,
+    "explanation": "`process.argv` הוא מערך: במקום 0 נמצא הנתיב של node, במקום 1 הנתיב של הסקריפט, ומאינדקס 2 מתחילים הארגומנטים שהעברנו."
+  },
+  {
+    "id": "q014",
+    "track": 10,
+    "concept": "10.1",
+    "band": 14,
+    "text": "ב-standup מישהו טוען שהקוד הזה מדפיס A, B, C לפי הסדר. מה הוא מדפיס באמת?",
+    "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");",
+    "codeAnswers": true,
+    "answers": [
+      "A C B",
+      "A B C",
+      "B A C",
+      "C A B"
+    ],
+    "correct": 0,
+    "explanation": "`setTimeout` הוא אסינכרוני: גם עם השהיה של 0, ה-callback רץ רק אחרי שכל הקוד הסינכרוני הסתיים. לכן `C` מודפס לפני `B`."
+  },
+  {
+    "id": "q015",
+    "track": 10,
+    "concept": "10.5",
+    "band": 15,
+    "text": "שאלת המיליון. מה מודפס בטרמינל כשמריצים את הקוד הזה ב-Node?",
+    "code": "async function getXP() {\n  return 1000000;\n}\nconst xp = getXP();\nconsole.log(xp);",
+    "codeAnswers": true,
+    "answers": [
+      "Promise { 1000000 }",
+      "1000000",
+      "undefined",
+      "SyntaxError"
+    ],
+    "correct": 0,
+    "explanation": "פונקציית `async` תמיד מחזירה `Promise`. כדי לקבל את הערך עצמו צריך `await getXP()` בתוך פונקציית `async`, או `getXP().then(...)`."
+  }
+]
