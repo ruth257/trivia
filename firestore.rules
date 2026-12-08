@@ -1,0 +1,134 @@
+rules_version = '2';
+
+// Security rules for "Who Wants to Be a Fullstucktionaire?"
+// - Every read and write requires (anonymous) sign-in.
+// - Players can only write their own data.
+// - Scores and daily results are append-only and must be valid ladder values.
+// - The only personal data stored is a nickname.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Every XP value a player can end a game with.
+    function ladder() {
+      return [0, 100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000,
+              32000, 64000, 125000, 250000, 500000, 1000000];
+    }
+
+    function validXP(x) {
+      return x is int && x in ladder();
+    }
+
+    function validNickname(n) {
+      return n is string && n.size() >= 2 && n.size() <= 16;
+    }
+
+    function validReachedQ(q) {
+      return q is int && q >= 0 && q <= 15;
+    }
+
+    function validOutcome(o) {
+      return o in ['win', 'walk', 'crash', 'timeout'];
+    }
+
+    // ---------- users/{uid}: profile + best score ----------
+    match /users/{uid} {
+      allow read: if signedIn();
+
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['nickname', 'createdAt', 'bestXP', 'gamesPlayed'])
+        && validNickname(request.resource.data.nickname)
+        && request.resource.data.bestXP == 0
+        && request.resource.data.gamesPlayed == 0
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['nickname', 'bestXP', 'gamesPlayed'])
+        && validNickname(request.resource.data.nickname)
+        && validXP(request.resource.data.bestXP)
+        && request.resource.data.bestXP >= resource.data.bestXP
+        && request.resource.data.gamesPlayed in
+             [resource.data.gamesPlayed, resource.data.gamesPlayed + 1];
+
+      allow delete: if false;
+    }
+
+    // ---------- scores/{id}: every finished game (feeds the Hall of Shame) ----------
+    match /scores/{id} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(
+             ['uid', 'nickname', 'mode', 'xp', 'reachedQ', 'outcome', 'errorMsg', 'xpLost', 'createdAt'])
+        && request.resource.data.keys().hasAll(
+             ['uid', 'nickname', 'mode', 'xp', 'reachedQ', 'outcome', 'xpLost', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && validNickname(request.resource.data.nickname)
+        && request.resource.data.mode in ['classic', 'daily']
+        && validXP(request.resource.data.xp)
+        && validReachedQ(request.resource.data.reachedQ)
+        && validOutcome(request.resource.data.outcome)
+        && request.resource.data.get('errorMsg', '') is string
+        && request.resource.data.get('errorMsg', '').size() <= 200
+        && request.resource.data.xpLost is int
+        && request.resource.data.xpLost >= 0
+        && request.resource.data.xpLost <= 1000000
+        && request.resource.data.createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // ---------- daily/{date}_{uid}: one Daily Challenge attempt per player per day ----------
+    match /daily/{docId} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(
+             ['uid', 'nickname', 'date', 'xp', 'reachedQ', 'outcome', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.date is string
+        && request.resource.data.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && docId == request.resource.data.date + '_' + request.auth.uid
+        && validNickname(request.resource.data.nickname)
+        && validXP(request.resource.data.xp)
+        && validReachedQ(request.resource.data.reachedQ)
+        && validOutcome(request.resource.data.outcome)
+        && request.resource.data.createdAt == request.time;
+
+      // No second attempt: the document already exists, and updates are blocked.
+      allow update, delete: if false;
+    }
+
+    // ---------- questionStats/{qid}: answer counters for "Poll the Class" ----------
+    match /questionStats/{qid} {
+      allow read: if signedIn();
+
+      // First answer ever: exactly one counter, set to 1.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['a', 'b', 'c', 'd'])
+        && request.resource.data.keys().size() == 1
+        && request.resource.data[request.resource.data.keys()[0]] == 1;
+
+      // Later answers: exactly one counter goes up by exactly 1.
+      allow update: if signedIn() && oneIncrement();
+
+      allow delete: if false;
+
+      function oneIncrement() {
+        let changed = request.resource.data.diff(resource.data).affectedKeys();
+        let key = changed.toList()[0];
+        return changed.size() == 1
+          && changed.hasOnly(['a', 'b', 'c', 'd'])
+          && request.resource.data[key] == resource.data.get(key, 0) + 1;
+      }
+    }
+  }
+}
