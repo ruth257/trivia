@@ -112,6 +112,8 @@ async function answer(p, right) {
   });
   check(sameIds === dailyIds, "another player gets identical daily questions and answer order");
 
+  const viewers = await p.textContent("[data-viewers]");
+  check(/[1-9][0-9]* games today/.test(viewers), `games-today counter: ${viewers}`);
   check(errors.length === 0, `no page errors ${errors.join(" | ")}`);
   console.log(failed ? `\n${failed} FAILED` : "\nall passed");
   await browser.close();

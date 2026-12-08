@@ -6,7 +6,8 @@ import {
   israelDate, seededRandom,
 } from "./game.js";
 import { randomCrashError } from "./crash.js";
-import { line, face } from "./host.js";
+import { line, MAX_SVG } from "./host.js";
+import { buildStudio, setViewers, confetti } from "./studio.js";
 
 const LETTERS = ["A", "B", "C", "D"];
 const REVEAL_PAUSE = 1500; // ms of suspense before the answer is revealed
@@ -57,7 +58,7 @@ function renderInline(el, text) {
 function hostSay(kind, mood, vars) {
   const text = line(kind, vars);
   $$("[data-host-line]").forEach((el) => renderInline(el, text));
-  $$("[data-host-face]").forEach((el) => (el.textContent = face(mood)));
+  $$("[data-host-face]").forEach((el) => (el.dataset.mood = mood));
 }
 
 function storageGet(key) {
@@ -77,6 +78,13 @@ function storageSet(key, value) {
 }
 
 const nickname = () => profile?.nickname ?? "Contestant";
+
+// Studio mood: lights, audience and camera react to these body classes.
+const MOODS = ["lock-in", "suspense", "low-time", "crashed", "celebrate"];
+function setMood(...moods) {
+  document.body.classList.remove(...MOODS);
+  document.body.classList.add(...moods);
+}
 
 // ---------- ladder ----------
 
@@ -143,7 +151,22 @@ function renderQuestion() {
   $("[data-walk]").disabled = false;
 
   renderLadder();
-  hostSay(game.answered === 0 ? "intro" : "question", "smug");
+  $("[data-lt-name]").textContent = nickname();
+  $("[data-lt-rung]").textContent = RUNGS[game.answered];
+  $("[data-lt-xp]").textContent = `${formatXP(currentXP(game.answered))} XP`;
+
+  const qNum = game.answered + 1;
+  const main = $(".game-main");
+  main.classList.remove("hard");
+  if (qNum >= 11) {
+    void main.offsetWidth; // restart the camera push-in animation
+    main.classList.add("hard");
+  }
+  setMood();
+  if (game.answered === 0) hostSay("intro", "smug");
+  else if (qNum === 11) hostSay("hard", "nervous");
+  else if (game.answered % 4 === 0) hostSay("previously", "smug", { N: game.answered });
+  else hostSay("question", "smug");
   startTimer();
 }
 
@@ -152,6 +175,7 @@ function selectAnswer(i) {
   selected = i;
   $$(".answer").forEach((btn) => btn.classList.toggle("selected", Number(btn.dataset.index) === i));
   $("[data-lock-bar]").hidden = false;
+  setMood("lock-in");
   hostSay("lockIn", "smug");
 }
 
@@ -161,9 +185,9 @@ async function lockIn() {
   stopTimer();
   $("[data-lock-bar]").hidden = true;
   setControlsDisabled(true);
-  document.body.classList.add("suspense");
+  setMood("lock-in", "suspense");
   await wait(REVEAL_PAUSE);
-  document.body.classList.remove("suspense");
+  setMood();
 
   const q = currentQuestion(game);
   const chosen = selected;
@@ -218,12 +242,14 @@ function startTimer() {
 function stopTimer() {
   clearInterval(timerId);
   timerId = null;
+  document.body.classList.remove("low-time");
 }
 
 function updateTimer() {
   const timer = $("[data-timer]");
   timer.style.setProperty("--p", timeLeft / QUESTION_TIME);
   timer.classList.toggle("low", timeLeft <= 5);
+  document.body.classList.toggle("low-time", timerId !== null && timeLeft <= 5);
   $("[data-timer-text]").textContent = timeLeft;
 }
 
@@ -310,6 +336,7 @@ async function saveResult(errorMsg = "") {
       xpLost: game.xpLost,
     });
     profile.bestXP = Math.max(profile.bestXP ?? 0, game.xp);
+    fb.gamesToday().then(setViewers).catch(() => {});
     setStatus(game.xpLost > 0 ? "נשמר. גם בהיכל הבושה. 💀" : "הניקוד נשמר בטבלת המובילים ✓");
   } catch (err) {
     console.error("Saving the result failed:", err);
@@ -332,9 +359,11 @@ function showCrash(q) {
   $("[data-debug-answer]").textContent = q.answers[q.correct];
   renderInline($("[data-debug-explanation]"), q.explanation);
   $(".debug").open = false;
+  // A crash near the top hurts more.
+  $("#screen-crash .host-face").dataset.mood = game.xpLost >= 16000 || game.outcome === "timeout" ? "devastated" : "deadpan";
   showScreen("crash");
-  document.body.classList.add("crashed");
-  setTimeout(() => document.body.classList.remove("crashed"), 800);
+  setMood("crashed");
+  setTimeout(() => document.body.classList.remove("crashed"), 1200);
   saveResult(error.split("\n")[0]);
 }
 
@@ -361,6 +390,8 @@ async function showWin() {
   }
   await wait(500);
   $("[data-letter]").hidden = false;
+  setMood("celebrate");
+  confetti();
 }
 
 // ---------- nickname ----------
@@ -506,6 +537,7 @@ function startGame(newMode = "classic") {
     game = createGame(pickQuestions(allQuestions));
   }
   busy = false;
+  setMood();
   $$("[data-save-status]").forEach((el) => (el.textContent = ""));
   showScreen("game");
   renderQuestion();
@@ -533,6 +565,7 @@ async function startDaily() {
 
 function goHome() {
   stopTimer();
+  setMood();
   hostSay("intro", "smug");
   $("[data-welcome-notice]").hidden = true;
   showScreen("welcome");
@@ -548,6 +581,7 @@ async function connectFirebase() {
     $("#btn-daily").disabled = false;
     $("#btn-board").disabled = false;
     status.textContent = "";
+    fb.gamesToday().then(setViewers).catch((err) => console.warn("Viewer count unavailable:", err.message));
   } catch (err) {
     console.warn("Firebase unavailable, playing offline:", err);
     fb = null;
@@ -569,6 +603,7 @@ async function init() {
     selected = null;
     $$(".answer").forEach((btn) => btn.classList.remove("selected"));
     $("[data-lock-bar]").hidden = true;
+    setMood();
   });
   $$("[data-lifeline]").forEach((btn) =>
     btn.addEventListener("click", () => onLifeline(btn.dataset.lifeline)));
@@ -579,6 +614,8 @@ async function init() {
   $$("[data-home]").forEach((btn) => btn.addEventListener("click", goHome));
   $$(".tab").forEach((tab) => tab.addEventListener("click", () => openBoard(tab.dataset.tab)));
 
+  $$(".host-face").forEach((el) => (el.innerHTML = MAX_SVG)); // trusted static drawing
+  buildStudio();
   hostSay("intro", "smug");
 
   // Test hook: with ?debug, tests can read the game state.

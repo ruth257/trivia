@@ -22,6 +22,8 @@ import {
   runTransaction,
   serverTimestamp,
   increment,
+  getCountFromServer,
+  Timestamp,
   connectFirestoreEmulator,
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
@@ -136,6 +138,14 @@ export async function todayBoard(date) {
 export async function hallOfShame() {
   const q = query(collection(db, "scores"), where("xpLost", ">", 0), orderBy("xpLost", "desc"), limit(BOARD_SIZE));
   return rows(await getDocs(q));
+}
+
+// Games played since midnight (local time): the "viewers" counter next to ON AIR.
+export async function gamesToday() {
+  const midnight = new Date();
+  midnight.setHours(0, 0, 0, 0);
+  const q = query(collection(db, "scores"), where("createdAt", ">=", Timestamp.fromDate(midnight)));
+  return (await getCountFromServer(q)).data().count;
 }
 
 // ---------- Poll the Class ----------

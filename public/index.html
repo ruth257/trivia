@@ -9,15 +9,27 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="studio" aria-hidden="true"></div>
-  <div class="on-air" aria-hidden="true">● ON AIR</div>
+  <div class="studio" aria-hidden="true">
+    <div class="led-wall"><div class="code-rain" data-code-rain></div></div>
+    <div class="spot spot-1"></div>
+    <div class="spot spot-2"></div>
+    <div class="spot spot-3"></div>
+    <div class="floor"></div>
+    <svg class="audience" data-audience viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice"></svg>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+  </div>
+  <div class="on-air" aria-hidden="true" dir="ltr">
+    <span class="on-air-dot">●</span> ON AIR <span class="clock" data-clock></span>
+    <span class="viewers" data-viewers hidden></span>
+  </div>
 
   <main id="app">
     <!-- 1. Welcome -->
     <section id="screen-welcome" class="screen active">
       <h1 class="show-title" dir="ltr">Who Wants to Be a<br><span class="title-accent">Fullstucktionaire?</span></h1>
-      <div class="host-card">
-        <span class="host-face" data-host-face>😏</span>
+      <div class="host-card host-card--intro">
+        <div class="host-face host-face--big" data-host-face data-mood="smug"></div>
         <p class="host-line" dir="auto" data-host-line></p>
       </div>
       <div class="rules">
@@ -67,10 +79,17 @@
         <bdi dir="ltr"><span data-xp-now>0</span> XP</bdi>
       </div>
 
+      <div class="lower-third" dir="ltr" aria-hidden="true">
+        <span class="lt-live">LIVE</span>
+        <bdi class="lt-name" data-lt-name></bdi>
+        <span class="lt-rung" data-lt-rung></span>
+        <span class="lt-xp" data-lt-xp></span>
+      </div>
+
       <div class="game-layout">
         <div class="game-main">
           <div class="host-card host-card--small">
-            <span class="host-face" data-host-face>😏</span>
+            <div class="host-face" data-host-face data-mood="smug"></div>
             <p class="host-line" dir="auto" data-host-line></p>
             <div class="timer" data-timer style="--p: 1"><span data-timer-text>30</span></div>
           </div>
@@ -107,7 +126,7 @@
     <section id="screen-crash" class="screen screen--crash">
       <pre class="crash-error" data-crash-error></pre>
       <div class="host-card">
-        <span class="host-face">😐</span>
+        <div class="host-face host-face--big" data-mood="deadpan"></div>
         <p class="host-line" dir="auto" data-crash-line></p>
       </div>
       <p class="result-xp">חזרת ל-commit האחרון: <bdi dir="ltr"><span data-crash-xp></span> XP</bdi></p>
@@ -132,7 +151,7 @@
       <h2>🚪 פרשת עם הנקודות</h2>
       <p class="result-xp"><bdi dir="ltr"><span data-walk-xp></span> XP</bdi></p>
       <div class="host-card">
-        <span class="host-face">😮</span>
+        <div class="host-face host-face--big" data-mood="impressed"></div>
         <p class="host-line" dir="auto" data-walk-line></p>
       </div>
       <p class="status" data-save-status></p>
@@ -154,7 +173,7 @@
         <p class="letter-small">Next Semester · Seat Reserved</p>
       </div>
       <div class="host-card">
-        <span class="host-face">🤩</span>
+        <div class="host-face host-face--big" data-mood="ecstatic"></div>
         <p class="host-line" dir="auto" data-win-line></p>
       </div>
       <p class="status" data-save-status></p>

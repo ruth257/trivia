@@ -24,30 +24,7 @@ body {
   line-height: 1.5;
 }
 
-/* ---------- studio background (base; layered set comes in milestone 5) ---------- */
-.studio {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(25, 227, 208, 0.22), transparent 70%),
-    radial-gradient(ellipse 80% 30% at 50% 100%, rgba(25, 227, 208, 0.12), transparent 70%),
-    linear-gradient(var(--navy-2), var(--navy) 70%);
-  transition: filter 0.4s;
-}
-.suspense .studio { filter: brightness(0.55); }
-
-.on-air {
-  position: fixed;
-  top: 0.75rem;
-  inset-inline-end: 0.75rem;
-  z-index: 10;
-  color: var(--danger);
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  animation: blink 2s infinite;
-}
+/* studio: see "milestone 5: the studio" at the end of this file */
 @keyframes blink { 50% { opacity: 0.35; } }
 
 /* ---------- text & code ---------- */
@@ -100,10 +77,10 @@ pre { text-align: left; white-space: pre-wrap; word-break: break-word; margin: 0
   margin: 1rem auto;
   max-width: 640px;
 }
-.host-face { font-size: 2.6rem; line-height: 1; flex-shrink: 0; }
+.host-face { width: 64px; aspect-ratio: 1; flex-shrink: 0; }
 .host-line { margin: 0; flex: 1; font-size: 1.05rem; }
 .host-card--small { max-width: none; margin: 0 0 1rem; }
-.host-card--small .host-face { font-size: 2rem; }
+.host-card--small .host-face { width: 56px; }
 
 /* ---------- buttons ---------- */
 .menu { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.25rem; }
@@ -244,7 +221,7 @@ pre { text-align: left; white-space: pre-wrap; word-break: break-word; margin: 0
   font-size: clamp(0.85rem, 2.5vw, 1.05rem);
 }
 .crashed .crash-error { animation: glitch 0.3s 3; }
-.crashed .studio { filter: hue-rotate(140deg) brightness(0.6); }
+
 @keyframes glitch {
   20% { transform: translate(-4px, 2px) skewX(4deg); }
   40% { transform: translate(4px, -2px); }
@@ -369,3 +346,234 @@ pre { text-align: left; white-space: pre-wrap; word-break: break-word; margin: 0
 .board-error { display: block; margin-top: 0.25rem; color: #ff8a95; font-size: 0.8rem; overflow-wrap: anywhere; }
 #screen-board .board-value { color: var(--teal); }
 .board-empty { text-align: center; color: var(--muted); padding: 1.5rem; }
+
+/* ---------- milestone 5: the studio ----------
+   Layers, back to front: LED wall with code rain, spotlight cones, glossy floor,
+   audience silhouettes, film grain, vignette. Body classes drive the mood:
+   .lock-in (lights narrow), .suspense (dim), .low-time (audience leans in),
+   .crashed (red lights, groan, camera shake), .celebrate (gold burst, audience jumps). */
+.studio {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(#070b1f, #0b1026 55%, #070a18);
+}
+.studio > * { position: absolute; pointer-events: none; }
+
+.led-wall {
+  inset: 4vh 6vw 34vh;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(25, 227, 208, 0.14), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 6px),
+    #060a1c;
+  box-shadow: 0 0 60px rgba(25, 227, 208, 0.12), inset 0 0 40px rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(25, 227, 208, 0.12);
+  transition: filter 0.6s;
+}
+.code-rain { position: absolute; inset: 0; }
+.led-wall::after { /* darker center, so the show's text stays readable */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 45% 55% at 50% 45%, rgba(6, 10, 28, 0.85), rgba(6, 10, 28, 0.2) 75%);
+}
+.code-col {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  transform: translateX(-50%);
+  white-space: pre;
+  font: 12px/1.9 ui-monospace, Consolas, monospace;
+  color: rgba(25, 227, 208, 0.2);
+  text-shadow: 0 0 6px rgba(25, 227, 208, 0.3);
+  animation: rain var(--speed) linear var(--delay) infinite;
+  direction: ltr;
+}
+@keyframes rain { from { transform: translate(-50%, 10%); } to { transform: translate(-50%, -100%); } }
+
+.spot {
+  top: -10vh;
+  width: 46vw;
+  height: 120vh;
+  transform-origin: 50% 0;
+  background: conic-gradient(from 168deg at 50% 0, transparent 0deg, var(--beam, rgba(150, 245, 235, 0.16)) 12deg, transparent 24deg);
+  filter: blur(6px);
+  mix-blend-mode: screen;
+  transition: opacity 0.6s, filter 0.6s;
+}
+.spot-1 { left: -8vw; animation: sweep-l 14s ease-in-out infinite alternate; }
+.spot-2 { left: 27vw; animation: sweep-c 11s ease-in-out infinite alternate; }
+.spot-3 { right: -8vw; animation: sweep-r 16s ease-in-out infinite alternate; }
+@keyframes sweep-l { from { transform: rotate(-22deg); } to { transform: rotate(8deg); } }
+@keyframes sweep-c { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+@keyframes sweep-r { from { transform: rotate(22deg); } to { transform: rotate(-8deg); } }
+
+.floor {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30vh;
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 0%, rgba(25, 227, 208, 0.22), transparent 70%),
+    repeating-radial-gradient(ellipse at 50% 0%, rgba(25, 227, 208, 0.06) 0 2px, transparent 2px 38px),
+    linear-gradient(#0e1638, #04060f);
+}
+
+.audience {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 22vh;
+  min-height: 120px;
+}
+.audience .row-back { fill: #0a1030; animation: sway 6s ease-in-out infinite alternate; transition: translate 0.5s; }
+.audience .row-front { fill: #03050d; animation: sway 5s ease-in-out -2s infinite alternate-reverse; transition: translate 0.5s; }
+@keyframes sway { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+
+.grain {
+  inset: -50%;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(4) infinite;
+}
+@keyframes grain { 50% { transform: translate(3%, -2%); } }
+.vignette { inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.7)); }
+
+/* moods */
+.lock-in .spot-1, .lock-in .spot-3 { opacity: 0.35; }
+.lock-in .spot-2 { animation-play-state: paused; --beam: rgba(255, 220, 140, 0.22); }
+.suspense .led-wall { filter: brightness(0.4); }
+.suspense .spot-1, .suspense .spot-3 { opacity: 0.1; }
+/* Rows move with the individual `translate` property, so it combines with the sway animation. */
+.low-time .audience > g, .suspense .audience > g { translate: 0 -5px; }
+.crashed .spot { --beam: rgba(255, 60, 80, 0.3); }
+.crashed .led-wall { filter: hue-rotate(150deg) saturate(2); }
+.crashed .audience > g { translate: 0 12px; }
+.crashed #app { animation: shake 0.4s; }
+@keyframes shake {
+  20% { transform: translate(-6px, 3px); }
+  40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-3px, 2px); }
+  80% { transform: translate(2px, -1px); }
+}
+.celebrate .spot { --beam: rgba(255, 209, 102, 0.3); }
+.celebrate .audience > g { animation: jump 0.45s ease-in-out infinite alternate; }
+.celebrate .audience .row-front { animation-delay: -0.2s; }
+@keyframes jump { from { translate: 0 0; } to { translate: 0 -12px; } }
+
+/* ON AIR bar with clock and viewer count */
+.on-air {
+  position: fixed;
+  top: 0.6rem;
+  left: 0.75rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 6px;
+  background: rgba(5, 8, 22, 0.75);
+  font: 700 0.75rem/1.4 ui-monospace, Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+.on-air-dot { color: var(--danger); animation: blink 1.6s infinite; }
+.clock { color: var(--muted); }
+.viewers { color: var(--teal); }
+.viewers[hidden] { display: none; }
+
+/* Max Prompt */
+.max { width: 100%; height: 100%; display: block; overflow: visible; }
+.max-halo { fill: rgba(25, 227, 208, 0.1); stroke: rgba(25, 227, 208, 0.35); stroke-width: 1.5; }
+.max .mood { display: none; }
+[data-mood="smug"] .m-smug, [data-mood="nervous"] .m-nervous, [data-mood="impressed"] .m-impressed,
+[data-mood="deadpan"] .m-deadpan, [data-mood="devastated"] .m-devastated, [data-mood="ecstatic"] .m-ecstatic { display: inline; }
+.max .blink { transform-box: fill-box; transform-origin: center; animation: eye-blink 5s infinite; }
+@keyframes eye-blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+.max .sweat { animation: drip 1.4s ease-in infinite; }
+@keyframes drip { from { transform: translateY(-3px); opacity: 1; } to { transform: translateY(10px); opacity: 0; } }
+.max .tear { animation: drip 2s ease-in infinite; }
+.max .sparkles { transform-box: fill-box; transform-origin: center; animation: twinkle 0.8s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: 0.3; } }
+.max-head, .max-body { transform-origin: 60px 120px; transition: transform 0.4s ease; }
+.lock-in .host-face .max-head, .lock-in .host-face .max-body { transform: scale(1.08) translateY(-3px); } /* leans in */
+[data-mood="deadpan"] .max-head { animation: slow-blink 1.6s ease-in-out 1; }
+@keyframes slow-blink { 40%, 60% { transform: translateY(1px); } }
+
+.host-face--big { width: clamp(84px, 22vw, 120px); }
+.host-card--intro { align-items: center; }
+.host-card--intro .host-line { font-size: 1.15rem; }
+#screen-crash .host-card, #screen-walk .host-card, #screen-win .host-card { justify-content: center; text-align: start; }
+
+/* lower third (desktop) */
+.lower-third {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  z-index: 5;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  font-weight: 700;
+  animation: slide-up 0.5s ease;
+  white-space: nowrap;
+}
+.lower-third > * { padding: 0.45rem 0.9rem; }
+.lt-live { background: var(--danger); color: #fff; letter-spacing: 0.1em; }
+.lt-name { background: #f2f4ff; color: var(--navy); }
+.lt-rung { background: var(--navy-2); color: var(--teal); font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem; display: flex; align-items: center; }
+.lt-xp { background: var(--teal); color: var(--navy); }
+@keyframes slide-up { from { transform: translate(-50%, 150%); } }
+#screen-game { padding-bottom: 4rem; }
+
+/* camera push-in on the hard questions */
+.game-main.hard { animation: dolly 1.2s ease-out; }
+@keyframes dolly { from { transform: scale(0.96); filter: blur(1px); } }
+
+/* win confetti */
+.confetti { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.confetti span {
+  position: absolute;
+  top: -10vh;
+  left: var(--x);
+  color: var(--gold);
+  font: 700 1.4rem ui-monospace, Consolas, monospace;
+  text-shadow: 0 0 10px rgba(255, 209, 102, 0.7);
+  animation: fall var(--fall) ease-in var(--delay) forwards;
+}
+.confetti span:nth-child(3n) { color: var(--teal); }
+@keyframes fall { to { transform: translate(var(--drift), 115vh) rotate(var(--spin)); } }
+
+/* phones: lighter studio */
+@media (max-width: 800px) {
+  .lower-third { display: none; }
+  #screen-game { padding-bottom: 0; }
+  .spot-3, .grain { display: none; }
+  .spot { width: 80vw; }
+  .spot-1 { left: -20vw; }
+  .spot-2 { left: 30vw; }
+  .led-wall { inset: 2vh 3vw 40vh; }
+  .audience { height: 16vh; }
+  .on-air { top: 0.4rem; left: 0.5rem; font-size: 0.65rem; }
+  .viewers { display: none; }
+}
+
+/* readability over the LED wall */
+.rules, .question-box, .host-card, .debug, .letter, .ladder, .board li, .answer {
+  background-color: rgba(16, 22, 52, 0.92);
+  backdrop-filter: blur(6px);
+}
+.result-xp, .git-reset, .status, .build-log, .board-caption, .player-line, .notice, .tagline, .show-title, h2 {
+  text-shadow: 0 1px 2px #000, 0 0 14px rgba(0, 0, 0, 0.9);
+}
+
+/* code keeps its lines: scroll sideways on narrow screens instead of breaking words */
+.question-code { white-space: pre; overflow-x: auto; word-break: normal; }
+@media (max-width: 800px) { .question-code { font-size: 0.82rem; } }
