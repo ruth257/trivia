@@ -9,7 +9,7 @@ const INC = (n) => firebase.firestore.FieldValue.increment(n);
 
 const env = await initializeTestEnvironment({
   projectId: "demo-fullstucktionaire",
-  firestore: { rules: fs.readFileSync("new URL("../firestore.rules", import.meta.url)", "utf8"), host: "127.0.0.1", port: 8080 },
+  firestore: { rules: fs.readFileSync(new URL("../firestore.rules", import.meta.url), "utf8"), host: "127.0.0.1", port: 8080 },
 });
 
 let passed = 0, failed = 0;
