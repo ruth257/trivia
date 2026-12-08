@@ -247,7 +247,12 @@ function showWalk() {
 }
 
 async function showWin() {
-  const nickname = localStorage.getItem("nickname") || "Contestant";
+  let nickname = "Contestant";
+  try {
+    nickname = localStorage.getItem("nickname") || nickname;
+  } catch {
+    // Storage can be blocked (private mode, embedded previews); the default name is fine.
+  }
   $("[data-letter-name]").textContent = `${nickname}!`;
   $("[data-win-line]").textContent = line("win");
   $("[data-letter]").hidden = true;
