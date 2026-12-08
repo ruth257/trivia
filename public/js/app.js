@@ -8,6 +8,7 @@ import {
 import { randomCrashError } from "./crash.js";
 import { line, MAX_SVG } from "./host.js";
 import { buildStudio, setViewers, confetti } from "./studio.js";
+import { renderInline } from "./text.js";
 
 const LETTERS = ["A", "B", "C", "D"];
 const REVEAL_PAUSE = 1500; // ms of suspense before the answer is revealed
@@ -39,20 +40,6 @@ let afterNickname = null; // what to do once the player has chosen a nickname
 function showScreen(name) {
   $$(".screen").forEach((s) => s.classList.toggle("active", s.id === `screen-${name}`));
   window.scrollTo(0, 0);
-}
-
-// Writes text that may contain `inline code` (between backticks) safely, without innerHTML.
-function renderInline(el, text) {
-  el.replaceChildren();
-  text.split("`").forEach((part, i) => {
-    if (i % 2 === 1) {
-      const code = document.createElement("code");
-      code.textContent = part;
-      el.append(code);
-    } else {
-      el.append(part);
-    }
-  });
 }
 
 function hostSay(kind, mood, vars) {
@@ -358,6 +345,7 @@ function showCrash(q) {
   renderInline($("[data-debug-question]"), q.text);
   $("[data-debug-answer]").textContent = q.answers[q.correct];
   renderInline($("[data-debug-explanation]"), q.explanation);
+  $("[data-lesson-link]").href = `learn.html?c=${q.concept}`;
   $(".debug").open = false;
   // A crash near the top hurts more.
   $("#screen-crash .host-face").dataset.mood = game.xpLost >= 16000 || game.outcome === "timeout" ? "devastated" : "deadpan";

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Hall · Fullstucktionaire</title>
+  <meta name="description" content="אולם הלימוד: כל חומר הקורס, מושג אחרי מושג, באותה תבנית.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="study">
+  <div class="studio" aria-hidden="true">
+    <div class="led-wall"><div class="code-rain" data-code-rain></div></div>
+    <div class="floor"></div>
+    <svg class="audience" data-audience viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice"></svg>
+    <div class="vignette"></div>
+  </div>
+
+  <main id="app" class="study-main">
+    <nav class="study-nav">
+      <a class="btn" href="./">🎬 חזרה לשידור</a>
+      <a class="btn" href="learn.html" data-index-link hidden>📚 כל המושגים</a>
+    </nav>
+
+    <!-- Index: every track and concept -->
+    <section data-index hidden>
+      <h1 class="study-title">📚 Study Hall</h1>
+      <p class="study-intro">כל חומר הקורס, מסודר מההתחלה: 10 נושאים, מושג אחד בכל עמוד, ובכל עמוד הסבר קצר, דוגמה וטעות נפוצה.</p>
+      <div class="tracks" data-tracks></div>
+    </section>
+
+    <!-- One lesson -->
+    <article class="lesson" data-lesson hidden>
+      <p class="lesson-crumb" dir="ltr" data-crumb></p>
+      <h1 class="lesson-title" data-title></h1>
+      <p class="lesson-prereq" data-prereq hidden></p>
+      <h2>מה זה</h2>
+      <p data-explain></p>
+      <h2>דוגמה</h2>
+      <pre class="lesson-code" data-example></pre>
+      <h2>⚠️ טעות נפוצה</h2>
+      <p class="lesson-mistake" data-mistake></p>
+      <nav class="lesson-pager">
+        <a class="btn" data-prev hidden></a>
+        <a class="btn" data-next hidden></a>
+      </nav>
+    </article>
+
+    <p class="status" data-error hidden>המושג הזה לא נמצא. <a href="learn.html">לרשימת המושגים</a></p>
+  </main>
+
+  <script type="module" src="js/learn.js"></script>
+</body>
+</html>

@@ -58,6 +58,7 @@ function buildAudience(svg) {
 
 // "21:47:05" next to ON AIR, updated every second.
 function startClock(el) {
+  if (!el) return;
   const format = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   const tick = () => (el.textContent = format.format(new Date()));
   tick();

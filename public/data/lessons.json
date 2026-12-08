@@ -1,0 +1,733 @@
+{
+ "tracks": {
+  "1": "🧱 HTML & CSS",
+  "2": "🔤 JavaScript Basics",
+  "3": "🔀 Control Flow",
+  "4": "🧩 Functions",
+  "5": "📦 Arrays & Objects",
+  "6": "🖱 DOM & Events",
+  "7": "🐛 Errors & Debugging",
+  "8": "💾 Browser Storage",
+  "9": "🖥 Node.js",
+  "10": "⏳ Async"
+ },
+ "lessons": [
+  {
+   "id": "1.1",
+   "track": 1,
+   "title": "טפסים ו-`<input>`",
+   "prereq": [],
+   "explain": "טופס (`<form>`) אוסף מידע מהמשתמש. שדה הקלט הבסיסי הוא `<input>`, והמאפיין `type` קובע איזה סוג קלט הוא מקבל. לכל שדה כדאי לתת `id` כדי שנוכל לקרוא אותו מ-JS, ו-`<label>` שמסביר מה למלא.",
+   "example": "<label for=\"nick\">כינוי</label>\n<input id=\"nick\" type=\"text\">",
+   "mistake": "לשכוח את ה-`id`, ואז אין דרך נוחה למצוא את השדה מתוך JS."
+  },
+  {
+   "id": "1.2",
+   "track": 1,
+   "title": "סוגי `input`",
+   "prereq": [
+    "1.1"
+   ],
+   "explain": "לכל `type` התנהגות משלו: `text` לטקסט חופשי, `number` למספרים, `date` לתאריך, `color` לבחירת צבע, `email` לכתובת מייל ו-`password` לסיסמה, שמוצגת כנקודות. הדפדפן מציג לכל סוג ממשק מתאים, למשל מקלדת מספרים בטלפון.",
+   "example": "<input type=\"number\" min=\"1\" max=\"15\">\n<input type=\"password\">\n<input type=\"date\">",
+   "mistake": "לחשוב ש-`type=\"password\"` מצפין את הסיסמה. הוא רק מסתיר אותה מהמסך."
+  },
+  {
+   "id": "1.3",
+   "track": 1,
+   "title": "בחירה: `radio`, `checkbox`, `select`",
+   "prereq": [
+    "1.1"
+   ],
+   "explain": "`radio` מאפשר לבחור אפשרות אחת מתוך קבוצה. כל הכפתורים בקבוצה חולקים את אותו `name`. `checkbox` מאפשר לסמן כמה אפשרויות במקביל. `<select>` הוא רשימה נפתחת (dropdown) של אפשרויות `<option>`.",
+   "example": "<input type=\"radio\" name=\"plan\" value=\"basic\"> בסיסי\n<input type=\"radio\" name=\"plan\" value=\"pro\"> מקצועי\n\n<select id=\"track\">\n  <option>Frontend</option>\n  <option>Backend</option>\n</select>",
+   "mistake": "לתת לכל `radio` `name` אחר, ואז אפשר לסמן את כולם יחד."
+  },
+  {
+   "id": "1.4",
+   "track": 1,
+   "title": "`textarea` וכפתורים",
+   "prereq": [
+    "1.1"
+   ],
+   "explain": "`<textarea>` הוא שדה טקסט של כמה שורות, מתאים להערות ולהודעות. `<button>` הוא כפתור שמפעיל פעולה. בתוך טופס, כפתור בלי `type` הוא כפתור שליחה (`submit`), ולכן לכפתור רגיל כותבים `type=\"button\"`.",
+   "example": "<textarea id=\"msg\" rows=\"4\"></textarea>\n<button type=\"button\" onclick=\"send()\">שלח</button>",
+   "mistake": "כפתור בתוך `<form>` בלי `type=\"button\"` שולח את הטופס ומרענן את הדף."
+  },
+  {
+   "id": "1.5",
+   "track": 1,
+   "title": "איך מוסיפים CSS",
+   "prereq": [],
+   "explain": "יש שתי דרכים עיקריות: אלמנט `<style>` בתוך ה-`<head>`, שמגדיר כללים לכל הדף, או המאפיין `style` על אלמנט אחד בודד. `<style>` (או קובץ CSS נפרד) עדיף, כי הוא מפריד בין התוכן לעיצוב.",
+   "example": "<style>\n  h1 { color: teal; }\n</style>\n\n<h1 style=\"color: red\">רק הכותרת הזו אדומה</h1>",
+   "mistake": "לכתוב `color=\"red\"` כמאפיין HTML. צבע מגדירים רק דרך CSS."
+  },
+  {
+   "id": "1.6",
+   "track": 1,
+   "title": "מחלקות CSS (`class`)",
+   "prereq": [
+    "1.5"
+   ],
+   "explain": "מחלקה מאפשרת להגדיר עיצוב פעם אחת ולהחיל אותו על הרבה אלמנטים. ב-CSS כותבים נקודה לפני שם המחלקה, וב-HTML מוסיפים `class=\"...\"`. לאלמנט אחד יכולות להיות כמה מחלקות, מופרדות ברווח.",
+   "example": "<style>\n  .warning { color: orange; font-weight: bold; }\n</style>\n<p class=\"warning\">נשארו 5 שניות</p>",
+   "mistake": "לשכוח את הנקודה ב-CSS: `warning { }` מחפש תגית בשם warning."
+  },
+  {
+   "id": "1.7",
+   "track": 1,
+   "title": "עיצוב טקסט",
+   "prereq": [
+    "1.5"
+   ],
+   "explain": "`color` קובע את צבע הטקסט, `font-family` את הגופן (עם גופן גיבוי בסוף), ו-`text-decoration` מוסיף או מסיר קו תחתון או קו חוצה. צבעים אפשר לכתוב בשם (`red`), ב-hex (`#19e3d0`) או ב-`rgb()`.",
+   "example": "p {\n  color: #19e3d0;\n  font-family: Arial, sans-serif;\n  text-decoration: line-through;\n}",
+   "mistake": "לא לכתוב גופן גיבוי, ואז במחשב שאין בו את הגופן הטקסט נראה אחרת לגמרי."
+  },
+  {
+   "id": "2.1",
+   "track": 2,
+   "title": "איפה כותבים JS",
+   "prereq": [],
+   "explain": "קוד JS נכתב בתוך `<script>` בדף, או בקובץ נפרד שמחוברים אליו עם `<script src=\"file.js\">`. הדפדפן מריץ את הקוד בזמן שהוא קורא את הדף, ולכן script שנמצא ב-`<head>` רץ לפני שה-body קיים. נהוג לשים אותו בסוף ה-`<body>`.",
+   "example": "<body>\n  <button id=\"play\">שחק</button>\n  <script src=\"game.js\"></script>\n</body>",
+   "mistake": "לשים את ה-script ב-`<head>` ולנסות לגשת לאלמנטים שעוד לא נטענו."
+  },
+  {
+   "id": "2.2",
+   "track": 2,
+   "title": "תחביר ומזהים",
+   "prereq": [],
+   "explain": "שמות משתנים (מזהים) יכולים להכיל אותיות, ספרות, `_` ו-`$`, אבל לא להתחיל בספרה. JS רגישה לאותיות גדולות וקטנות: `score` ו-`Score` הם שני משתנים שונים. פקודות מסתיימות בנקודה-פסיק, ובלוקים נכתבים בתוך `{ }`.",
+   "example": "let playerName = \"Dana\";   // תקין\nlet player_2 = \"Omer\";     // תקין\n// let 2player = \"Noa\";    // שגיאה: מתחיל בספרה",
+   "mistake": "לכתוב פעם `score` ופעם `Score` ולקבל `ReferenceError`."
+  },
+  {
+   "id": "2.3",
+   "track": 2,
+   "title": "6 הסוגים ו-`typeof`",
+   "prereq": [
+    "2.2"
+   ],
+   "explain": "ב-JS יש סוגים בסיסיים: `number`, `string`, `boolean`, `undefined`, `null` ו-`object` (שכולל גם מערכים). כשלא בטוחים מה הסוג של ערך, `typeof` מחזיר אותו כמחרוזת. זהירות: `typeof null` מחזיר `\"object\"`, באג היסטורי של השפה.",
+   "example": "console.log(typeof 42);        // \"number\"\nconsole.log(typeof \"42\");      // \"string\"\nconsole.log(typeof [1, 2]);    // \"object\"\nconsole.log(typeof undefined); // \"undefined\"",
+   "mistake": "לבדוק `typeof x === \"null\"`. את null בודקים כך: `x === null`."
+  },
+  {
+   "id": "2.4",
+   "track": 2,
+   "title": "משתנים: `var`, `let`, `const`",
+   "prereq": [
+    "2.2"
+   ],
+   "explain": "`let` מגדיר משתנה שאפשר לשנות. `const` מגדיר משתנה שאי אפשר להציב בו ערך חדש. `var` הוא הדרך הישנה, עם כללי scope מבלבלים, ועדיף להימנע ממנו. כלל אצבע: מתחילים עם `const`, ועוברים ל-`let` רק כשצריך לשנות.",
+   "example": "const maxQuestions = 15;\nlet score = 0;\nscore = score + 100; // תקין\n// maxQuestions = 20; // TypeError",
+   "mistake": "לחשוב ש-`const` הופך מערך לבלתי ניתן לשינוי. אפשר עדיין לעשות `push`, רק לא להציב מערך אחר."
+  },
+  {
+   "id": "2.5",
+   "track": 2,
+   "title": "מספרים",
+   "prereq": [
+    "2.3"
+   ],
+   "explain": "ב-JS יש סוג אחד למספרים, `number`, גם לשלמים וגם לעשרוניים. חלוקה ב-0 נותנת `Infinity`, ופעולה חשבונית לא חוקית נותנת `NaN` (Not a Number). חישובים עשרוניים לפעמים לא מדויקים, כי המחשב שומר אותם בבינארי.",
+   "example": "console.log(7 / 2);      // 3.5\nconsole.log(1 / 0);      // Infinity\nconsole.log(\"abc\" * 2);  // NaN\nconsole.log(0.1 + 0.2);  // 0.30000000000000004",
+   "mistake": "לבדוק `x === NaN`. זה תמיד false. בודקים עם `Number.isNaN(x)`."
+  },
+  {
+   "id": "2.6",
+   "track": 2,
+   "title": "המרות: `parseInt`, `toFixed`",
+   "prereq": [
+    "2.5"
+   ],
+   "explain": "ערך שמגיע מטופס הוא תמיד מחרוזת. `parseInt` ממיר למספר שלם ו-`parseFloat` למספר עשרוני: שניהם קוראים מתחילת המחרוזת ועוצרים בתו הראשון שאינו מספר. בכיוון ההפוך, `toString()` ממיר מספר למחרוזת ו-`toFixed(n)` מחזיר מחרוזת עם n ספרות אחרי הנקודה.",
+   "example": "const age = parseInt(\"25\");     // 25\nparseFloat(\"3.75kg\");           // 3.75\n(9.5).toFixed(2);               // \"9.50\"",
+   "mistake": "לחבר ערך מטופס עם `+` בלי המרה, ולקבל `\"25\" + 1 = \"251\"`."
+  },
+  {
+   "id": "2.7",
+   "track": 2,
+   "title": "מחרוזות",
+   "prereq": [
+    "2.3"
+   ],
+   "explain": "מחרוזת נכתבת במירכאות בודדות, כפולות או בגרשיים הפוכים. בגרשיים הפוכים (template literal) אפשר לשבץ ערכים עם `${...}` ולכתוב כמה שורות. מתודות שימושיות: `length`, `charAt(i)`, `indexOf(s)` (מחזיר 1- אם לא נמצא) ו-`substring(from, to)`.",
+   "example": "const s = \"Hello\";\ns.length;            // 5\ns.charAt(1);         // \"e\"\ns.indexOf(\"l\");      // 2\nconst msg = `Hi ${s}!`;",
+   "mistake": "לכתוב `${name}` בתוך מירכאות רגילות ולקבל את הטקסט עצמו במקום הערך."
+  },
+  {
+   "id": "2.8",
+   "track": 2,
+   "title": "בוליאנים, truthy ו-falsy",
+   "prereq": [
+    "2.3"
+   ],
+   "explain": "בוליאני הוא `true` או `false`. בתוך תנאי, כל ערך מתפרש כאמת או שקר: `0`, `\"\"`, `null`, `undefined` ו-`NaN` הם falsy, וכל השאר truthy. האופרטורים הלוגיים: `&&` (וגם), `||` (או), `!` (לא).",
+   "example": "if (\"\") { }        // לא ירוץ: מחרוזת ריקה היא falsy\nif (\"0\") { }       // ירוץ: מחרוזת לא ריקה היא truthy\nconsole.log(true && !false); // true",
+   "mistake": "לחשוב שהמחרוזת `\"0\"` היא falsy. רק המספר `0` הוא falsy."
+  },
+  {
+   "id": "2.9",
+   "track": 2,
+   "title": "אופרטורים וסדר קדימות",
+   "prereq": [
+    "2.5",
+    "2.8"
+   ],
+   "explain": "אופרטורים חשבוניים: `+ - * / %` (שארית). השוואה: `==` משווה אחרי המרת סוגים, ו-`===` משווה גם ערך וגם סוג, ולכן עדיף. סדר הקדימות כמו במתמטיקה: כפל וחילוק לפני חיבור, וסוגריים קודמים לכולם.",
+   "example": "5 == \"5\";    // true  (המרה)\n5 === \"5\";   // false (סוגים שונים)\n10 % 3;      // 1\n2 + 3 * 4;   // 14",
+   "mistake": "להשתמש ב-`==` ולהיתקל בהמרות מפתיעות. ברירת המחדל: `===`."
+  },
+  {
+   "id": "3.1",
+   "track": 3,
+   "title": "`if` / `else`",
+   "prereq": [
+    "2.8"
+   ],
+   "explain": "`if` מריץ בלוק קוד רק אם התנאי מתקיים. `else` מריץ בלוק אחר כשהוא לא מתקיים. התנאי נכתב בסוגריים, והבלוק בתוך סוגריים מסולסלים.",
+   "example": "if (xp >= 1000) {\n  console.log(\"Junior Dev!\");\n} else {\n  console.log(\"keep going\");\n}",
+   "mistake": "לכתוב `if (x = 5)` עם `=` אחד: זו הצבה, לא השוואה."
+  },
+  {
+   "id": "3.2",
+   "track": 3,
+   "title": "שרשרת `else if`",
+   "prereq": [
+    "3.1"
+   ],
+   "explain": "כשיש יותר משתי אפשרויות, משרשרים `else if`. התנאים נבדקים לפי הסדר, ורק הענף הראשון שמתקיים רץ. לכן מסדרים מהתנאי הספציפי ביותר לכללי ביותר.",
+   "example": "if (xp > 1000) {\n  title = \"senior\";\n} else if (xp > 100) {\n  title = \"junior\";\n} else {\n  title = \"intern\";\n}",
+   "mistake": "לסדר את התנאים הפוך (קודם `xp > 100`), ואז אף אחד לא מגיע ל-senior."
+  },
+  {
+   "id": "3.3",
+   "track": 3,
+   "title": "האופרטור `? :`",
+   "prereq": [
+    "3.1"
+   ],
+   "explain": "ternary הוא if/else קצר שמחזיר ערך: `תנאי ? ערך-אם-נכון : ערך-אם-לא`. מתאים לבחירה בין שני ערכים בשורה אחת, לא לקוד ארוך.",
+   "example": "const msg = lives > 0 ? \"continue\" : \"game over\";",
+   "mistake": "לשרשר כמה ternary אחד בתוך השני, עד שאי אפשר לקרוא את הקוד."
+  },
+  {
+   "id": "3.4",
+   "track": 3,
+   "title": "`switch`",
+   "prereq": [
+    "3.1"
+   ],
+   "explain": "`switch` משווה ערך אחד מול כמה `case`-ים. בלי `break`, הביצוע ממשיך גם ל-`case` הבא (fall-through). `default` רץ כשאף `case` לא תאם.",
+   "example": "switch (level) {\n  case 1:\n    console.log(\"junior\");\n    break;\n  case 2:\n    console.log(\"senior\");\n    break;\n  default:\n    console.log(\"boss\");\n}",
+   "mistake": "לשכוח `break` ולקבל כמה הודעות במקום אחת."
+  },
+  {
+   "id": "3.5",
+   "track": 3,
+   "title": "`while` ו-`do…while`",
+   "prereq": [
+    "3.1"
+   ],
+   "explain": "`while` חוזר על בלוק כל עוד התנאי מתקיים, ובודק את התנאי לפני כל סיבוב. `do…while` בודק אחרי הסיבוב, ולכן הגוף רץ לפחות פעם אחת. חייבים לשנות משהו בתוך הלולאה, אחרת היא לא תיגמר.",
+   "example": "let n = 1;\nwhile (n < 50) {\n  n = n * 2;\n}\n\ndo {\n  tries++;\n} while (tries < 3);",
+   "mistake": "לשכוח לעדכן את המשתנה שבתנאי וליצור לולאה אינסופית שתוקעת את הדף."
+  },
+  {
+   "id": "3.6",
+   "track": 3,
+   "title": "לולאת `for`",
+   "prereq": [
+    "3.5"
+   ],
+   "explain": "`for` מרכזת בשורה אחת שלושה חלקים: אתחול, תנאי, ועדכון שרץ אחרי כל סיבוב. היא מתאימה כשיודעים מראש כמה פעמים לחזור, למשל לעבור על אינדקסים של מערך.",
+   "example": "for (let i = 0; i < 15; i++) {\n  console.log(\"Question\", i + 1);\n}",
+   "mistake": "לכתוב `i <= arr.length` ולחרוג באחד מסוף המערך."
+  },
+  {
+   "id": "3.7",
+   "track": 3,
+   "title": "`break` ו-`continue`",
+   "prereq": [
+    "3.6"
+   ],
+   "explain": "`break` יוצא מהלולאה מיד. `continue` מדלג על שאר הסיבוב הנוכחי וממשיך לסיבוב הבא.",
+   "example": "for (let i = 1; i <= 10; i++) {\n  if (i % 2 === 0) continue; // מדלג על זוגיים\n  if (i > 7) break;          // עוצר אחרי 7\n  console.log(i);            // 1 3 5 7\n}",
+   "mistake": "לבלבל ביניהם: `continue` לא יוצא מהלולאה."
+  },
+  {
+   "id": "3.8",
+   "track": 3,
+   "title": "לולאות מקוננות",
+   "prereq": [
+    "3.6"
+   ],
+   "explain": "לולאה בתוך לולאה: הפנימית רצה במלואה בכל סיבוב של החיצונית. כך עוברים על טבלאות ולוחות. מספר הסיבובים הכולל הוא מכפלה של שתי הלולאות.",
+   "example": "for (let row = 0; row < 3; row++) {\n  for (let col = 0; col < 3; col++) {\n    console.log(row, col);\n  }\n}",
+   "mistake": "להשתמש באותו שם משתנה (`i`) בשתי הלולאות."
+  },
+  {
+   "id": "4.1",
+   "track": 4,
+   "title": "הגדרה וקריאה",
+   "prereq": [
+    "2.4"
+   ],
+   "explain": "פונקציה היא קוד עם שם, שאפשר להפעיל שוב ושוב. מגדירים אותה עם `function`, שם, ופרמטרים בסוגריים. קוראים לה בשמה עם סוגריים, ומעבירים ערכים (ארגומנטים).",
+   "example": "function greet(name) {\n  console.log(\"Hello \" + name);\n}\ngreet(\"Dana\");\ngreet(\"Omer\");",
+   "mistake": "לכתוב `greet` בלי סוגריים: זו הפונקציה עצמה, לא קריאה אליה."
+  },
+  {
+   "id": "4.2",
+   "track": 4,
+   "title": "`return`",
+   "prereq": [
+    "4.1"
+   ],
+   "explain": "`return` מחזיר ערך מהפונקציה למי שקרא לה, ומסיים את הפונקציה מיד. פונקציה בלי `return` מחזירה `undefined`. אפשר להשתמש ב-`return` מוקדם כדי לצאת כשתנאי מתקיים.",
+   "example": "function grade(score) {\n  if (score < 60) return \"fail\";\n  return \"pass\";\n}\nconst result = grade(80); // \"pass\"",
+   "mistake": "לחשב ערך בפונקציה בלי להחזיר אותו, ולקבל `undefined`."
+  },
+  {
+   "id": "4.3",
+   "track": 4,
+   "title": "ערכי ברירת מחדל",
+   "prereq": [
+    "4.1"
+   ],
+   "explain": "אפשר לתת לפרמטר ערך ברירת מחדל, שישמש כשלא מעבירים לו ערך בקריאה. פרמטרים עם ברירת מחדל כותבים בסוף הרשימה.",
+   "example": "function buyCar(model, color = \"white\", engine = 1600) {\n  return `${model} ${color} ${engine}`;\n}\nbuyCar(\"Mazda\");          // \"Mazda white 1600\"\nbuyCar(\"Kia\", \"red\");     // \"Kia red 1600\"",
+   "mistake": "לשים פרמטר עם ברירת מחדל לפני פרמטר חובה."
+  },
+  {
+   "id": "4.4",
+   "track": 4,
+   "title": "Scope: איפה משתנה מוכר",
+   "prereq": [
+    "4.1",
+    "2.4"
+   ],
+   "explain": "משתנה שהוגדר בתוך פונקציה מוכר רק בתוכה. `let` ו-`const` מוכרים רק בבלוק `{ }` שבו הוגדרו, ואילו `var` מוכר בכל הפונקציה. משתנה שהוגדר מחוץ לכל פונקציה הוא גלובלי ומוכר בכל מקום.",
+   "example": "let total = 0;          // גלובלי\nfunction add() {\n  let bonus = 10;       // מקומי\n  total += bonus;\n}\nadd();\n// console.log(bonus); // ReferenceError",
+   "mistake": "להגדיר משתנה בתוך פונקציה ולנסות לקרוא אותו בחוץ."
+  },
+  {
+   "id": "4.5",
+   "track": 4,
+   "title": "העברה לפי ערך ולפי הפניה",
+   "prereq": [
+    "4.1",
+    "5.1"
+   ],
+   "explain": "מספרים, מחרוזות ובוליאנים מועברים לפי ערך: הפונקציה מקבלת עותק, ושינוי בו לא משפיע בחוץ. מערכים ואובייקטים מועברים לפי הפניה: הפונקציה מקבלת את אותו אובייקט, ושינוי בו נראה בכל מקום. באנגלית: `by value` ו-`by reference`.",
+   "example": "function addBonus(xp) { xp += 100; }      // לא משנה כלום בחוץ\nfunction addPlayer(list) { list.push(\"Noa\"); } // משנה את המערך המקורי",
+   "mistake": "לחשוב ש-`const backup = team` יוצר עותק. זה רק שם נוסף לאותו מערך."
+  },
+  {
+   "id": "4.6",
+   "track": 4,
+   "title": "ביטויי פונקציה ופונקציות אנונימיות",
+   "prereq": [
+    "4.1"
+   ],
+   "explain": "אפשר לשמור פונקציה במשתנה: `const f = function () { ... }`. פונקציה בלי שם נקראת אנונימית, ומשתמשים בה הרבה כ-callback. בניגוד לפונקציה רגילה, ביטוי פונקציה קיים רק מהשורה שבה הוא מוגדר.",
+   "example": "const greet = function (name) {\n  return \"Hi \" + name;\n};\nbutton.onclick = function () {\n  console.log(\"clicked\");\n};",
+   "mistake": "לקרוא לביטוי פונקציה לפני השורה שמגדירה אותו."
+  },
+  {
+   "id": "4.7",
+   "track": 4,
+   "title": "פונקציות חץ",
+   "prereq": [
+    "4.6"
+   ],
+   "explain": "פונקציית חץ היא כתיב קצר: `(x) => x * 2`. בלי סוגריים מסולסלים, הביטוי שאחרי החץ מוחזר אוטומטית. עם סוגריים מסולסלים צריך `return` במפורש. לפונקציות חץ אין `this` משלהן.",
+   "example": "const square = (n) => n * n;\nconst getRand = () => {\n  return Math.random() * 100;\n};",
+   "mistake": "להוסיף `{ }` ולשכוח `return`, ולקבל `undefined`."
+  },
+  {
+   "id": "5.1",
+   "track": 5,
+   "title": "יצירת מערכים",
+   "prereq": [
+    "2.4"
+   ],
+   "explain": "מערך הוא רשימה מסודרת של ערכים בתוך `[ ]`. ניגשים לאיבר לפי אינדקס שמתחיל מ-0, ו-`length` אומר כמה איברים יש. גישה לאינדקס שלא קיים מחזירה `undefined`.",
+   "example": "const levels = [\"junior\", \"mid\", \"senior\"];\nlevels[0];        // \"junior\"\nlevels.length;    // 3\nlevels[3];        // undefined",
+   "mistake": "לחפש את האיבר האחרון ב-`arr[arr.length]`. האחרון הוא `arr[arr.length - 1]`."
+  },
+  {
+   "id": "5.2",
+   "track": 5,
+   "title": "מעבר על מערך: `forEach`",
+   "prereq": [
+    "5.1",
+    "3.6"
+   ],
+   "explain": "אפשר לעבור על מערך עם `for` רגיל ואינדקס, או עם `forEach`, שמריץ פונקציה על כל איבר לפי הסדר. הפונקציה מקבלת את האיבר, ואם רוצים גם את האינדקס.",
+   "example": "const xps = [100, 200, 300];\nxps.forEach((x, i) => {\n  console.log(i, x);\n});",
+   "mistake": "לנסות להחזיר ערך מ-`forEach` או לעצור אותו עם `break`. הוא לא תומך בזה."
+  },
+  {
+   "id": "5.3",
+   "track": 5,
+   "title": "עותק מול הפניה",
+   "prereq": [
+    "5.1",
+    "4.5"
+   ],
+   "explain": "`const b = a` לא מעתיק מערך: `b` הוא שם נוסף לאותו מערך. כדי ליצור עותק אמיתי משתמשים ב-`[...a]` או ב-`a.slice()`. וגם: `const` מונע הצבה מחדש, אבל לא מונע שינוי של התוכן.",
+   "example": "const team = [\"Dana\"];\nconst same = team;        // אותו מערך\nconst copy = [...team];   // עותק חדש\nteam.push(\"Omer\");        // same רואה את השינוי, copy לא",
+   "mistake": "לשנות \"גיבוי\" ולגלות שגם המקור השתנה."
+  },
+  {
+   "id": "5.4",
+   "track": 5,
+   "title": "מתודות מערכים",
+   "prereq": [
+    "5.1"
+   ],
+   "explain": "`push` מוסיף לסוף, `pop` מוציא מהסוף. `slice(from, to)` מחזיר עותק של חלק מהמערך בלי לשנות אותו. `splice(start, count)` מוציא איברים מהמערך המקורי ומחזיר אותם. `split` של מחרוזת מחזיר מערך.",
+   "example": "const q = [\"a\", \"b\", \"c\", \"d\"];\nq.slice(1, 3);    // [\"b\",\"c\"], q לא השתנה\nq.splice(1, 2);   // [\"b\",\"c\"], ועכשיו q הוא [\"a\",\"d\"]\n\"fix the bug\".split(\" \"); // [\"fix\",\"the\",\"bug\"]",
+   "mistake": "לבלבל בין `slice` ל-`splice`: רק `splice` משנה את המקור."
+  },
+  {
+   "id": "5.5",
+   "track": 5,
+   "title": "אובייקטים",
+   "prereq": [
+    "2.4"
+   ],
+   "explain": "אובייקט מחזיק זוגות של מפתח וערך בתוך `{ }`. ניגשים למאפיין בנקודה (`player.xp`) או בסוגריים מרובעים (`player[\"xp\"]`). הסוגריים שימושיים כששם המאפיין נמצא במשתנה.",
+   "example": "const player = { name: \"Dana\", xp: 300 };\nplayer.xp += 200;\nconst key = \"name\";\nconsole.log(player[key]); // \"Dana\"",
+   "mistake": "לכתוב `player.key` כשהתכוונו למשתנה `key`. צריך `player[key]`."
+  },
+  {
+   "id": "5.6",
+   "track": 5,
+   "title": "מתודות ו-`this`",
+   "prereq": [
+    "5.5",
+    "4.1"
+   ],
+   "explain": "מתודה היא פונקציה ששמורה כמאפיין של אובייקט. בתוך מתודה, `this` מצביע על האובייקט שדרכו קראו לה. כך המתודה יכולה לגשת לשאר המאפיינים.",
+   "example": "const host = {\n  name: \"Max\",\n  greet() {\n    return \"I am \" + this.name;\n  }\n};\nhost.greet(); // \"I am Max\"",
+   "mistake": "לכתוב מתודה כפונקציית חץ: אין לה `this` משלה, ו-`this.name` לא יעבוד."
+  },
+  {
+   "id": "5.7",
+   "track": 5,
+   "title": "`toString()`",
+   "prereq": [
+    "5.6"
+   ],
+   "explain": "לכל אובייקט יש `toString()`, ו-JS קוראת לה אוטומטית כשממירים אותו למחרוזת, למשל בחיבור עם `+`. ברירת המחדל מחזירה `\"[object Object]\"`. אפשר להגדיר `toString` משלנו.",
+   "example": "const p = {\n  name: \"Dana\",\n  toString() { return \"Player \" + this.name; }\n};\nconsole.log(\"\" + p); // \"Player Dana\"",
+   "mistake": "להציג אובייקט בדף ולקבל `[object Object]`."
+  },
+  {
+   "id": "5.8",
+   "track": 5,
+   "title": "מערכים של אובייקטים",
+   "prereq": [
+    "5.1",
+    "5.5"
+   ],
+   "explain": "רוב הנתונים האמיתיים נראים כך: מערך שכל איבר בו הוא אובייקט, למשל טבלת מובילים. ניגשים קודם לאיבר לפי אינדקס, ואז למאפיין.",
+   "example": "const board = [\n  { name: \"Dana\", xp: 500 },\n  { name: \"Omer\", xp: 1000 }\n];\nboard[1].name;              // \"Omer\"\nboard.forEach((p) => console.log(p.name, p.xp));",
+   "mistake": "לגשת ל-`board.name` במקום ל-`board[0].name`."
+  },
+  {
+   "id": "5.9",
+   "track": 5,
+   "title": "תאריכים: `Date`",
+   "prereq": [
+    "5.5"
+   ],
+   "explain": "`new Date()` יוצר אובייקט של התאריך והשעה הנוכחיים. אפשר גם ליצור תאריך מסוים: `new Date(year, month, day)`. החודשים נספרים מ-0 (ינואר) עד 11 (דצמבר), וימי השבוע מ-0 (ראשון) עד 6 (שבת).",
+   "example": "const d = new Date(2026, 11, 8); // 8 בדצמבר 2026\nd.getFullYear(); // 2026\nd.getMonth();    // 11\nd.getDate();     // 8\nd.getDay();      // יום בשבוע, 0–6",
+   "mistake": "לכתוב `new Date(2026, 12, 8)` בשביל דצמבר ולקבל ינואר של השנה הבאה."
+  },
+  {
+   "id": "5.10",
+   "track": 5,
+   "title": "מחלקות: `class`",
+   "prereq": [
+    "5.6"
+   ],
+   "explain": "מחלקה היא תבנית ליצירת הרבה אובייקטים עם אותו מבנה. ה-`constructor` רץ פעם אחת, בזמן היצירה עם `new`, ומאתחל את המאפיינים. מתודות שמוגדרות במחלקה זמינות לכל אובייקט שנוצר ממנה.",
+   "example": "class Player {\n  constructor(name) {\n    this.name = name;\n    this.xp = 0;\n  }\n  win() {\n    this.xp += 100;\n  }\n}\nconst p = new Player(\"Noa\");\np.win();",
+   "mistake": "לשכוח `new` ולקבל `TypeError`."
+  },
+  {
+   "id": "6.1",
+   "track": 6,
+   "title": "פלט: `console.log`, `alert`, `document.write`",
+   "prereq": [
+    "2.1"
+   ],
+   "explain": "`console.log` כותב לקונסול בכלי המפתחים (F12), ושם בודקים ערכים בזמן פיתוח. `alert` מקפיץ חלון למשתמש ועוצר את הדף עד שסוגרים אותו. `document.write` כותב לתוך הדף, אבל אחרי שהדף נטען הוא מוחק את כל התוכן, ולכן כמעט לא משתמשים בו.",
+   "example": "console.log(\"xp:\", xp); // למפתחים\nalert(\"Game over\");     // למשתמש",
+   "mistake": "לדבג עם `alert` בתוך לולאה, ולסגור עשרות חלונות."
+  },
+  {
+   "id": "6.2",
+   "track": 6,
+   "title": "`window` ו-`this` בדפדפן",
+   "prereq": [
+    "6.1"
+   ],
+   "explain": "בדפדפן, `window` הוא האובייקט הגלובלי: `alert`, `document` ו-`localStorage` הם בעצם מאפיינים שלו. משתנים גלובליים שהוגדרו עם `var` נוספים ל-`window`. ב-Node אין `window`.",
+   "example": "window.alert(\"hi\");    // אותו דבר כמו alert(\"hi\")\nconsole.log(window.innerWidth);",
+   "mistake": "להריץ ב-Node קוד שמשתמש ב-`window` או ב-`document`."
+  },
+  {
+   "id": "6.3",
+   "track": 6,
+   "title": "מציאת אלמנטים: `getElementById`",
+   "prereq": [
+    "2.1"
+   ],
+   "explain": "`document.getElementById(\"id\")` מחזיר את האלמנט שה-id שלו מתאים, ודרכו אפשר לקרוא ולשנות אותו. אם אין אלמנט כזה, או שהוא עוד לא נטען, מוחזר `null`.",
+   "example": "const btn = document.getElementById(\"play\");\nif (btn !== null) {\n  btn.textContent = \"Start\";\n}",
+   "mistake": "להריץ את הקוד לפני שה-HTML נטען, ולקבל `null`."
+  },
+  {
+   "id": "6.4",
+   "track": 6,
+   "title": "`innerText` מול `innerHTML`",
+   "prereq": [
+    "6.3"
+   ],
+   "explain": "`innerText` קורא וכותב טקסט פשוט: תגיות נשארות טקסט. `innerHTML` קורא וכותב HTML: תגיות הופכות לאלמנטים אמיתיים. שתיהן עובדות בשני הכיוונים, קריאה וכתיבה.",
+   "example": "el.innerText = \"<b>Dana</b>\"; // מציג את התגיות עצמן\nel.innerHTML = \"<b>Dana</b>\"; // מציג Dana מודגש",
+   "mistake": "להכניס ל-`innerHTML` טקסט שהמשתמש הקליד: זו פרצת אבטחה (XSS). לטקסט ממשתמשים משתמשים ב-`innerText`."
+  },
+  {
+   "id": "6.5",
+   "track": 6,
+   "title": "מאפייני אלמנטים: `value`, `style`",
+   "prereq": [
+    "6.3"
+   ],
+   "explain": "בשדות טופס, מה שהמשתמש הקליד נמצא ב-`value`. דרך `style` אפשר לשנות עיצוב מ-JS, עם שמות ב-camelCase (`backgroundColor`). אפשר גם לבנות `id` בחישוב, למשל `\"answer\" + i`.",
+   "example": "const nick = document.getElementById(\"nick\").value;\nconst box = document.getElementById(\"answer\" + 2);\nbox.style.backgroundColor = \"teal\";",
+   "mistake": "לקרוא `innerText` של `input`: הוא תמיד ריק. צריך `value`."
+  },
+  {
+   "id": "6.6",
+   "track": 6,
+   "title": "מחלקות מ-JS: `classList`",
+   "prereq": [
+    "6.3",
+    "1.6"
+   ],
+   "explain": "במקום לשנות `style` אחד-אחד, מוסיפים ומסירים מחלקות CSS. `classList.add` מוסיף, `remove` מסיר, `toggle` מחליף מצב, ו-`contains` בודק אם המחלקה קיימת.",
+   "example": "tile.classList.add(\"selected\");\ntile.classList.toggle(\"selected\"); // הוסר\ntile.classList.contains(\"selected\"); // false",
+   "mistake": "לכתוב `className = \"selected\"` ולמחוק בטעות את כל המחלקות האחרות."
+  },
+  {
+   "id": "6.7",
+   "track": 6,
+   "title": "אירועים: `onclick`",
+   "prereq": [
+    "6.3",
+    "4.1"
+   ],
+   "explain": "אירוע הוא משהו שקורה בדף: לחיצה, הקלדה, טעינה. מחברים אליו פונקציה, והיא רצה רק כשהאירוע קורה. מחברים את הפונקציה עצמה, בלי סוגריים.",
+   "example": "document.getElementById(\"play\").onclick = startGame;\n// או ב-HTML:\n// <button onclick=\"startGame()\">",
+   "mistake": "לכתוב `onclick = startGame()` עם סוגריים: הפונקציה רצה מיד, לא בלחיצה."
+  },
+  {
+   "id": "7.1",
+   "track": 7,
+   "title": "לקרוא שגיאה",
+   "prereq": [
+    "6.1"
+   ],
+   "explain": "הודעת שגיאה בקונסול אומרת שלושה דברים: הסוג (למשל `TypeError`), ההסבר, והמיקום: קובץ ושורה. השורות שמתחת (stack) מראות איך הגענו לשם. מתחילים מהשורה העליונה שהיא בקוד שלנו.",
+   "example": "Uncaught ReferenceError: scroe is not defined\n    at saveScore (game.js:42:15)",
+   "mistake": "לקרוא רק את הסוג ולנחש, בלי להסתכל על הקובץ והשורה."
+  },
+  {
+   "id": "7.2",
+   "track": 7,
+   "title": "שגיאות נפוצות",
+   "prereq": [
+    "7.1"
+   ],
+   "explain": "`SyntaxError`: הקוד כתוב לא נכון (סוגר חסר), ושום שורה בקובץ לא רצה. `ReferenceError`: שם שלא הוגדר, לרוב שגיאת כתיב. `TypeError`: הערך קיים אבל מהסוג הלא נכון, למשל קריאה ל-`undefined` כמו לפונקציה או קריאת מאפיין מתוך `null`.",
+   "example": "const a = [1, 2;          // SyntaxError\nconsole.log(scroe);       // ReferenceError\nnull.length;              // TypeError",
+   "mistake": "לחפש את הבאג בשורה שבה השגיאה נגמרת, ולא בשורה שהיא מצביעה עליה."
+  },
+  {
+   "id": "7.3",
+   "track": 7,
+   "title": "`try` / `catch`",
+   "prereq": [
+    "7.2"
+   ],
+   "explain": "קוד שעלול להיכשל עוטפים ב-`try`. אם נזרקת שגיאה, הביצוע קופץ ל-`catch` במקום שהדף יקרוס, ושם אפשר להציג הודעה. `finally` רץ תמיד, בהצלחה ובכישלון. אפשר לזרוק שגיאה בעצמנו עם `throw`.",
+   "example": "try {\n  const data = JSON.parse(text);\n} catch (err) {\n  console.log(\"bad data:\", err.message);\n} finally {\n  console.log(\"done\");\n}",
+   "mistake": "לעטוף את כל הקוד ב-try אחד גדול ולהסתיר באגים אמיתיים."
+  },
+  {
+   "id": "8.1",
+   "track": 8,
+   "title": "JSON",
+   "prereq": [
+    "5.8"
+   ],
+   "explain": "JSON הוא פורמט טקסט לנתונים, שנראה כמו אובייקט JS: שמות השדות במירכאות כפולות. `JSON.stringify` הופך אובייקט או מערך למחרוזת, ו-`JSON.parse` הופך מחרוזת JSON בחזרה לאובייקט. `Date` ופונקציות לא שורדים את המעבר.",
+   "example": "const text = JSON.stringify({ name: \"Dana\", xp: 500 });\n// '{\"name\":\"Dana\",\"xp\":500}'\nconst obj = JSON.parse(text);\nobj.xp + 1; // 501",
+   "mistake": "לכתוב JSON עם מירכאות בודדות או בלי מירכאות סביב השמות: `JSON.parse` זורק `SyntaxError`."
+  },
+  {
+   "id": "8.2",
+   "track": 8,
+   "title": "`localStorage`",
+   "prereq": [
+    "8.1"
+   ],
+   "explain": "`localStorage` שומר נתונים בדפדפן גם אחרי רענון וסגירה. `setItem(key, value)` שומר ו-`getItem(key)` קורא, ומחזיר `null` אם אין ערך. הוא שומר רק מחרוזות, ולכן אובייקטים ומערכים עוברים דרך JSON.",
+   "example": "localStorage.setItem(\"players\", JSON.stringify(players));\nconst saved = localStorage.getItem(\"players\");\nconst list = saved === null ? [] : JSON.parse(saved);",
+   "mistake": "לשמור מספר ולקבל אותו בחזרה כמחרוזת: `\"5\" + 1 = \"51\"`."
+  },
+  {
+   "id": "8.3",
+   "track": 8,
+   "title": "הצפנה בצד הלקוח",
+   "prereq": [
+    "8.2"
+   ],
+   "explain": "הצפנה חד כיוונית (hashing, למשל `CryptoJS.SHA3`) אי אפשר להפוך, ולכן היא מתאימה לסיסמאות: משווים hash ל-hash. הצפנה דו כיוונית (למשל `CryptoJS.AES`) אפשר לפענח עם המפתח. אבל כל מה שנמצא בדפדפן גלוי למשתמש, כולל המפתח, ולכן הצפנה בצד הלקוח אינה אבטחה אמיתית.",
+   "example": "const hashed = CryptoJS.SHA3(pwd + SALT).toString();\nconst secret = CryptoJS.AES.encrypt(text, KEY).toString();",
+   "mistake": "לשמור מפתח הצפנה בקוד ה-JS של האתר ולחשוב שהוא סודי."
+  },
+  {
+   "id": "9.1",
+   "track": 9,
+   "title": "JS מחוץ לדפדפן",
+   "prereq": [
+    "2.1"
+   ],
+   "explain": "Node.js מריץ JS בטרמינל, בלי דפדפן. מריצים קובץ עם `node file.js`. ב-Node אין `window`, `document` או `alert`, ויש במקומם כלים לעבודה עם קבצים, תהליכים ורשת.",
+   "example": "// hello.js\nconsole.log(\"Hello from Node\");\n\n// בטרמינל:\n// node hello.js",
+   "mistake": "להריץ ב-Node קוד עם `document` או `alert` ולקבל `ReferenceError`."
+  },
+  {
+   "id": "9.2",
+   "track": 9,
+   "title": "האובייקט `process`",
+   "prereq": [
+    "9.1"
+   ],
+   "explain": "`process` הוא אובייקט גלובלי ב-Node עם מידע על התהליך שרץ. `process.argv` הוא מערך הארגומנטים: [0] הוא node, [1] הוא הסקריפט, ומ-[2] מתחילים הארגומנטים שלנו. `cwd()` מחזיר את התיקייה הנוכחית, `platform` את מערכת ההפעלה, ו-`exit()` עוצר את התוכנית.",
+   "example": "// node deploy.js prod\nconst env = process.argv[2];   // \"prod\"\nconsole.log(process.cwd(), process.platform);",
+   "mistake": "לחפש את הארגומנט הראשון ב-`argv[0]`. הוא ב-`argv[2]`."
+  },
+  {
+   "id": "9.3",
+   "track": 9,
+   "title": "קלט ופלט: `stdin`, `stdout`",
+   "prereq": [
+    "9.2"
+   ],
+   "explain": "`process.stdin` הוא זרם הקלט מהמקלדת, ו-`stdout` ו-`stderr` הם זרמי הפלט. מאזינים לקלט עם `stdin.on(\"data\", callback)`. בלי `setEncoding(\"utf8\")` הקלט מגיע כ-Buffer של בתים במקום טקסט.",
+   "example": "process.stdin.setEncoding(\"utf8\");\nprocess.stdin.on(\"data\", (data) => {\n  const words = data.trim().split(\" \");\n  process.stdout.write(`Words: ${words.length}\\n`);\n});",
+   "mistake": "לשכוח `trim()`: השורה החדשה שבסוף הקלט נספרת כחלק מהמילה האחרונה."
+  },
+  {
+   "id": "9.4",
+   "track": 9,
+   "title": "מודולים: `require`",
+   "prereq": [
+    "9.1"
+   ],
+   "explain": "`require` טוען מודול ומחזיר את מה שהוא מייצא. מודולים מובנים כמו `fs` ו-`stream` לא צריך להתקין. מודולים חיצוניים מתקינים קודם עם `npm install`.",
+   "example": "const fs = require(\"fs\");\nconst { Transform } = require(\"stream\");",
+   "mistake": "לשכוח לשמור את התוצאה של `require` במשתנה."
+  },
+  {
+   "id": "9.5",
+   "track": 9,
+   "title": "מערכת קבצים: `fs`",
+   "prereq": [
+    "9.4"
+   ],
+   "explain": "`fs.readFileSync` קורא קובץ ומחכה עד שהקריאה מסתיימת (סינכרוני, חוסם). `fs.readFile` מתחיל לקרוא וממשיך מיד, ומריץ callback כשהקובץ מוכן (אסינכרוני). ה-callback מקבל קודם שגיאה ואחר כך את הנתונים.",
+   "example": "const data = fs.readFileSync(\"input.txt\", \"utf8\");\n\nfs.readFile(\"input.txt\", \"utf8\", (err, data) => {\n  if (err) throw err;\n  console.log(data);\n});",
+   "mistake": "להשתמש בתוצאה של `readFile` בשורה שאחריו, לפני שה-callback רץ."
+  },
+  {
+   "id": "9.6",
+   "track": 9,
+   "title": "Streams ו-`pipe`",
+   "prereq": [
+    "9.3"
+   ],
+   "explain": "stream הוא נתונים שמגיעים בחתיכות לאורך זמן. `Transform` מגדיר שינוי לכל חתיכה, ו-`pipe` מחבר זרמים כך שהפלט של אחד הוא הקלט של הבא: קלט, שינוי, פלט.",
+   "example": "const upperCase = new Transform({\n  transform(chunk, encoding, callback) {\n    callback(null, chunk.toString().toUpperCase());\n  }\n});\nprocess.stdin.pipe(upperCase).pipe(process.stdout);",
+   "mistake": "לשכוח לקרוא ל-`callback`, ואז הזרם נתקע."
+  },
+  {
+   "id": "10.1",
+   "track": 10,
+   "title": "סינכרוני מול אסינכרוני",
+   "prereq": [
+    "4.6"
+   ],
+   "explain": "קוד סינכרוני רץ שורה אחרי שורה, וכל שורה מחכה שהקודמת תסתיים. קוד אסינכרוני מתחיל פעולה שלוקחת זמן (טיימר, קובץ, רשת) וממשיך מיד. התוצאה מגיעה מאוחר יותר, רק אחרי שכל הקוד הסינכרוני הנוכחי הסתיים.",
+   "example": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");\n// A C B",
+   "mistake": "לחשוב ש-`setTimeout` עם 0 רץ מיד."
+  },
+  {
+   "id": "10.2",
+   "track": 10,
+   "title": "Callbacks",
+   "prereq": [
+    "10.1"
+   ],
+   "explain": "callback הוא פונקציה שמעבירים לפונקציה אחרת, כדי שתופעל אחר כך: כשהאירוע קורה או כשהפעולה מסתיימת. `onclick`, `setTimeout` ו-`fs.readFile` כולם מקבלים callbacks. ב-Node הפרמטר הראשון של callback הוא שגיאה.",
+   "example": "setTimeout(() => {\n  console.log(\"one second later\");\n}, 1000);",
+   "mistake": "לקנן callbacks בתוך callbacks עד שהקוד הופך לפירמידה. בשביל זה יש Promises."
+  },
+  {
+   "id": "10.3",
+   "track": 10,
+   "title": "מצבי Promise",
+   "prereq": [
+    "10.2"
+   ],
+   "explain": "Promise הוא אובייקט שמייצג תוצאה שתגיע בעתיד. יש לו 3 מצבים: `pending` (עוד מחכה), `fulfilled` (הצליח ויש ערך), ו-`rejected` (נכשל ויש סיבה). יוצרים אותו עם `resolve` להצלחה ו-`reject` לכישלון.",
+   "example": "const delay1sec = () => new Promise((resolve) => {\n  setTimeout(() => resolve(\"done\"), 1000);\n});",
+   "mistake": "לשכוח לקרוא ל-`resolve`, ואז ה-Promise נשאר pending לנצח."
+  },
+  {
+   "id": "10.4",
+   "track": 10,
+   "title": "`then` / `catch` / `finally`",
+   "prereq": [
+    "10.3"
+   ],
+   "explain": "`then` רץ כשה-Promise מצליח ומקבל את הערך. הערך שהוא מחזיר עובר ל-`then` הבא בשרשרת. `catch` רץ כשמשהו בשרשרת נכשל, ו-`finally` רץ תמיד בסוף.",
+   "example": "fetchScore()\n  .then((xp) => xp * 2)\n  .then((xp) => console.log(xp))\n  .catch((err) => console.log(\"error:\", err))\n  .finally(() => console.log(\"done\"));",
+   "mistake": "לשכוח `return` בתוך `then`, ואז ה-`then` הבא מקבל `undefined`."
+  },
+  {
+   "id": "10.5",
+   "track": 10,
+   "title": "`async` / `await`",
+   "prereq": [
+    "10.4",
+    "7.3"
+   ],
+   "explain": "`async` ו-`await` הם כתיב נוח יותר ל-Promises. פונקציית `async` תמיד מחזירה Promise. `await` עוצר רק את הפונקציה הזו עד שה-Promise מסתיים, ומחזיר את הערך. שגיאות תופסים עם `try`/`catch` רגיל.",
+   "example": "async function save() {\n  try {\n    await saveToServer();\n    console.log(\"saved\");\n  } catch (e) {\n    console.log(\"failed:\", e.message);\n  }\n}",
+   "mistake": "לקרוא לפונקציית `async` בלי `await` ולקבל Promise במקום הערך."
+  }
+ ]
+}

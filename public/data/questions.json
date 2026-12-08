@@ -16,6 +16,120 @@
     "explanation": "`radio` מאפשר בחירה אחת בלבד מתוך קבוצה, כי כל הכפתורים בקבוצה חולקים את אותו `name`. `checkbox` מאפשר לסמן כמה אפשרויות במקביל."
   },
   {
+    "id": "q016",
+    "track": 1,
+    "concept": "1.2",
+    "band": 1,
+    "text": "בטופס ההרשמה צריך שדה סיסמה, כך שמי שעומד מאחוריך לא יראה מה הקלדת. איזה שדה מתאים?",
+    "codeAnswers": true,
+    "answers": [
+      "<input type=\"password\">",
+      "<input type=\"hidden\">",
+      "<input type=\"text\">",
+      "<input type=\"secret\">"
+    ],
+    "correct": 0,
+    "explanation": "`type=\"password\"` מציג נקודות במקום התווים שהוקלדו. `hidden` לא מוצג בכלל ואי אפשר להקליד בו, ו-`secret` לא קיים ב-HTML."
+  },
+  {
+    "id": "q017",
+    "track": 1,
+    "concept": "1.3",
+    "band": 1,
+    "text": "בעמוד ההרשמה המשתמש יכול לסמן כמה תחומי עניין במקביל: Frontend, Backend וגם Data. איזה שדה מתאים?",
+    "codeAnswers": true,
+    "answers": [
+      "<input type=\"checkbox\">",
+      "<input type=\"radio\">",
+      "<input type=\"number\">",
+      "<input type=\"email\">"
+    ],
+    "correct": 0,
+    "explanation": "`checkbox` מאפשר לסמן כמה אפשרויות במקביל. `radio` מאפשר בחירה אחת בלבד מתוך הקבוצה."
+  },
+  {
+    "id": "q018",
+    "track": 1,
+    "concept": "1.5",
+    "band": 1,
+    "text": "מנהלת המוצר רוצה שכותרת אחת בלבד תהיה אדומה, בלי לגעת בקובץ ה-CSS. מה הכי מהיר?",
+    "codeAnswers": true,
+    "answers": [
+      "<h1 style=\"color: red\">",
+      "<h1 color=\"red\">",
+      "<h1 class=\"red\">",
+      "<h1 font=\"red\">"
+    ],
+    "correct": 0,
+    "explanation": "המאפיין `style` מגדיר עיצוב ישירות על האלמנט. `class=\"red\"` יעבוד רק אם קיימת ב-CSS הגדרה למחלקה `.red`, ו-`color` או `font` אינם מאפייני HTML תקינים לצבע."
+  },
+  {
+    "id": "q019",
+    "track": 6,
+    "concept": "6.1",
+    "band": 1,
+    "text": "רצית לבדוק ערך של משתנה בלי להקפיץ חלון למשתמש. איזו פקודה כותבת רק לקונסול של המפתחים?",
+    "codeAnswers": true,
+    "answers": [
+      "console.log()",
+      "alert()",
+      "document.write()",
+      "prompt()"
+    ],
+    "correct": 0,
+    "explanation": "`console.log()` כותב לקונסול בכלי המפתחים (F12) והמשתמש לא רואה אותו. `alert()` מקפיץ חלון, ו-`document.write()` כותב לתוך הדף עצמו."
+  },
+  {
+    "id": "q020",
+    "track": 2,
+    "concept": "2.4",
+    "band": 1,
+    "text": "ניסית לעדכן את הניקוד, והקונסול זורק שגיאה. מה הבעיה?",
+    "code": "const score = 0;\nscore = 100;",
+    "answers": [
+      "const לא מאפשר להציב ערך חדש אחרי ההגדרה",
+      "צריך לכתוב score == 100",
+      "מספרים חייבים להיות במירכאות",
+      "score היא מילה שמורה ב-JS"
+    ],
+    "correct": 0,
+    "explanation": "משתנה שהוגדר עם `const` אי אפשר להציב בו ערך חדש: `TypeError: Assignment to constant variable`. לערך שמשתנה משתמשים ב-`let`."
+  },
+  {
+    "id": "q021",
+    "track": 2,
+    "concept": "2.7",
+    "band": 1,
+    "text": "המשחק מברך את השחקנית בשמה. מה יודפס?",
+    "code": "const name = \"Dana\";\nconsole.log(`Hello ${name}!`);",
+    "codeAnswers": true,
+    "answers": [
+      "Hello Dana!",
+      "Hello ${name}!",
+      "Hello name!",
+      "SyntaxError"
+    ],
+    "correct": 0,
+    "explanation": "בתוך גרשיים הפוכים (template literal), הביטוי `${name}` מוחלף בערך של המשתנה. במירכאות רגילות הוא היה מודפס כמו שהוא."
+  },
+  {
+    "id": "q022",
+    "track": 2,
+    "concept": "2.7",
+    "band": 1,
+    "text": "בודקים את השם לפני ששומרים אותו. מה יודפס?",
+    "code": "const s = \"Hello\";\nconsole.log(s.charAt(1), s.length);",
+    "codeAnswers": true,
+    "answers": [
+      "e 5",
+      "H 5",
+      "e 4",
+      "H 4"
+    ],
+    "correct": 0,
+    "explanation": "אינדקסים מתחילים מ-0, ולכן `charAt(1)` מחזיר את התו השני, `e`. המאפיין `length` סופר את כל התווים: 5."
+  },
+  {
     "id": "q002",
     "track": 2,
     "concept": "2.3",
@@ -31,6 +145,108 @@
     ],
     "correct": 0,
     "explanation": "זו טעות היסטורית מפורסמת ב-JS: `typeof null` מחזיר `\"object\"`. כדי לבדוק אם ערך הוא null, משווים ישירות: `x === null`."
+  },
+  {
+    "id": "q023",
+    "track": 2,
+    "concept": "2.6",
+    "band": 2,
+    "text": "המשתמש הקליד בשדה הגיל 25, וחישבת בן כמה יהיה בשנה הבאה. מה יודפס?",
+    "code": "const age = \"25\"; // from an <input>\nconsole.log(age + 1);",
+    "codeAnswers": true,
+    "answers": [
+      "251",
+      "26",
+      "NaN",
+      "TypeError"
+    ],
+    "correct": 0,
+    "explanation": "ערך שמגיע משדה `input` הוא תמיד מחרוזת, ו-`+` בין מחרוזת למספר מחבר טקסט. הפתרון: `parseInt(age) + 1`."
+  },
+  {
+    "id": "q024",
+    "track": 2,
+    "concept": "2.6",
+    "band": 2,
+    "text": "מנתחים נתונים שהגיעו כטקסט מקובץ CSS ומחנות. מה יודפס?",
+    "code": "console.log(parseInt(\"12px\"), parseFloat(\"3.75kg\"));",
+    "codeAnswers": true,
+    "answers": [
+      "12 3.75",
+      "NaN NaN",
+      "12 3",
+      "12px 3.75kg"
+    ],
+    "correct": 0,
+    "explanation": "`parseInt` ו-`parseFloat` קוראים מספר מתחילת המחרוזת ועוצרים בתו הראשון שאינו חלק ממספר. `parseInt` עוצר גם בנקודה העשרונית."
+  },
+  {
+    "id": "q025",
+    "track": 2,
+    "concept": "2.6",
+    "band": 2,
+    "text": "בעמוד התשלום המחיר צריך להופיע תמיד עם שתי ספרות אחרי הנקודה. מה יודפס?",
+    "code": "const price = 9.5;\nconsole.log(price.toFixed(2));",
+    "codeAnswers": true,
+    "answers": [
+      "9.50",
+      "9.5",
+      "10",
+      "9.50000"
+    ],
+    "correct": 0,
+    "explanation": "`toFixed(2)` מחזיר מחרוזת עם בדיוק 2 ספרות אחרי הנקודה. שימו לב: התוצאה היא מחרוזת, לא מספר."
+  },
+  {
+    "id": "q026",
+    "track": 2,
+    "concept": "2.3",
+    "band": 2,
+    "text": "באג מוזר בטופס: מספר שמגיע מהשרת \"לא מתנהג כמו מספר\". בודקים עם typeof. מה יודפס?",
+    "code": "console.log(typeof \"42\", typeof 42, typeof undefined);",
+    "codeAnswers": true,
+    "answers": [
+      "string number undefined",
+      "number number undefined",
+      "string number null",
+      "number string undefined"
+    ],
+    "correct": 0,
+    "explanation": "`typeof` מחזיר את הסוג כמחרוזת. `\"42\"` במירכאות הוא מחרוזת, `42` הוא מספר, ו-`undefined` הוא סוג בפני עצמו."
+  },
+  {
+    "id": "q027",
+    "track": 2,
+    "concept": "2.8",
+    "band": 2,
+    "text": "זה בדיוק הבדיקה שהמשחק הזה עושה כשבוחרים כינוי. מה יודפס אם השדה נשאר ריק?",
+    "code": "const nickname = \"\";\nif (nickname) {\n  console.log(\"Welcome!\");\n} else {\n  console.log(\"Enter a nickname\");\n}",
+    "codeAnswers": true,
+    "answers": [
+      "Enter a nickname",
+      "Welcome!",
+      "undefined",
+      "שום דבר לא יודפס"
+    ],
+    "correct": 0,
+    "explanation": "מחרוזת ריקה `\"\"` היא falsy: בתנאי היא מתנהגת כמו `false`. גם `0`, `null`, `undefined` ו-`NaN` הם falsy."
+  },
+  {
+    "id": "q028",
+    "track": 2,
+    "concept": "2.9",
+    "band": 2,
+    "text": "חישוב הבונוס נותן תוצאה שלא ציפית לה. מה יודפס?",
+    "code": "console.log(2 + 3 * 4);",
+    "codeAnswers": true,
+    "answers": [
+      "14",
+      "20",
+      "24",
+      "234"
+    ],
+    "correct": 0,
+    "explanation": "כפל קודם לחיבור (סדר קדימות אופרטורים), כמו במתמטיקה: `3 * 4` ואז `+ 2`. כדי לחבר קודם, משתמשים בסוגריים: `(2 + 3) * 4`."
   },
   {
     "id": "q003",
@@ -50,6 +266,107 @@
     "explanation": "`==` ממיר את הסוגים לפני ההשוואה, ולכן `5 == \"5\"` הוא `true`. `===` משווה גם ערך וגם סוג, ולכן מספר מול מחרוזת נותן `false`."
   },
   {
+    "id": "q029",
+    "track": 2,
+    "concept": "2.9",
+    "band": 3,
+    "text": "רוצים לצבוע כל שורה שנייה בטבלת המובילים. איזה תנאי מזהה שורה עם אינדקס זוגי?",
+    "codeAnswers": true,
+    "answers": [
+      "i % 2 === 0",
+      "i / 2 === 0",
+      "i % 2 === 1",
+      "i * 2 === 0"
+    ],
+    "correct": 0,
+    "explanation": "האופרטור `%` מחזיר את השארית של חילוק. מספר זוגי מתחלק ב-2 בלי שארית, ולכן `i % 2 === 0`."
+  },
+  {
+    "id": "q030",
+    "track": 2,
+    "concept": "2.9",
+    "band": 3,
+    "text": "קוד ותיק שמערבב מחרוזות ומספרים. מה יודפס?",
+    "code": "console.log(\"5\" * 2, \"5\" + 2);",
+    "codeAnswers": true,
+    "answers": [
+      "10 52",
+      "52 52",
+      "10 7",
+      "NaN 52"
+    ],
+    "correct": 0,
+    "explanation": "`*` עובד רק עם מספרים, ולכן JS ממיר את `\"5\"` למספר ומקבל 10. `+` עם מחרוזת מחבר טקסט, ולכן מתקבל `\"52\"`."
+  },
+  {
+    "id": "q031",
+    "track": 3,
+    "concept": "3.2",
+    "band": 3,
+    "text": "כך המשחק מחליט איזה תואר להציג לשחקן. מה יודפס?",
+    "code": "const xp = 500;\nif (xp > 1000) {\n  console.log(\"senior\");\n} else if (xp > 100) {\n  console.log(\"junior\");\n} else {\n  console.log(\"intern\");\n}",
+    "codeAnswers": true,
+    "answers": [
+      "junior",
+      "senior",
+      "intern",
+      "junior intern"
+    ],
+    "correct": 0,
+    "explanation": "בשרשרת `else if` נבדקים התנאים לפי הסדר, ומתבצע רק הענף הראשון שמתקיים. 500 אינו גדול מ-1000, אבל גדול מ-100."
+  },
+  {
+    "id": "q032",
+    "track": 3,
+    "concept": "3.3",
+    "band": 3,
+    "text": "שורה אחת שמחליטה אם המשחק נגמר. מה יודפס?",
+    "code": "const lives = 0;\nconst msg = lives > 0 ? \"continue\" : \"game over\";\nconsole.log(msg);",
+    "codeAnswers": true,
+    "answers": [
+      "game over",
+      "continue",
+      "true",
+      "SyntaxError"
+    ],
+    "correct": 0,
+    "explanation": "האופרטור `? :` (ternary) מחזיר את הערך שאחרי `?` אם התנאי נכון, ואת הערך שאחרי `:` אם לא. כאן `0 > 0` הוא `false`."
+  },
+  {
+    "id": "q033",
+    "track": 2,
+    "concept": "2.8",
+    "band": 3,
+    "text": "בודקים הרשאות של משתמש. מה יודפס?",
+    "code": "console.log(true && false, true || false, !true);",
+    "codeAnswers": true,
+    "answers": [
+      "false true false",
+      "true true false",
+      "false false true",
+      "true false false"
+    ],
+    "correct": 0,
+    "explanation": "`&&` נכון רק אם שני הצדדים נכונים, `||` נכון אם לפחות צד אחד נכון, ו-`!` הופך את הערך."
+  },
+  {
+    "id": "q034",
+    "track": 2,
+    "concept": "2.9",
+    "band": 3,
+    "text": "ב-code review עולה השאלה אם null ו-undefined הם \"אותו דבר\". מה יודפס?",
+    "code": "console.log(null == undefined, null === undefined);",
+    "codeAnswers": true,
+    "answers": [
+      "true false",
+      "true true",
+      "false false",
+      "false true"
+    ],
+    "correct": 0,
+    "explanation": "`==` מתייחס ל-`null` ול-`undefined` כשווים. `===` משווה גם את הסוג, ואלה שני סוגים שונים."
+  },
+  {
     "id": "q004",
     "track": 3,
     "concept": "3.4",
@@ -65,6 +382,108 @@
     ],
     "correct": 0,
     "explanation": "בלי `break`, הביצוע ממשיך (fall-through) גם ל-`case` הבא. אחרי `junior` הקוד ממשיך ל-`senior`, ושם ה-`break` עוצר אותו."
+  },
+  {
+    "id": "q035",
+    "track": 3,
+    "concept": "3.6",
+    "band": 4,
+    "text": "לולאה שקופצת בשלושה צעדים. כמה פעמים רץ גוף הלולאה?",
+    "code": "let count = 0;\nfor (let i = 0; i < 10; i += 3) {\n  count++;\n}\nconsole.log(count);",
+    "codeAnswers": true,
+    "answers": [
+      "4",
+      "3",
+      "10",
+      "9"
+    ],
+    "correct": 0,
+    "explanation": "`i` מקבל את הערכים 0, 3, 6, 9. בערך 12 התנאי `i < 10` כבר לא מתקיים, ולכן הגוף רץ 4 פעמים."
+  },
+  {
+    "id": "q036",
+    "track": 3,
+    "concept": "3.5",
+    "band": 4,
+    "text": "השרת מכפיל את זמן ההמתנה אחרי כל ניסיון כושל. מה יודפס?",
+    "code": "let n = 1;\nwhile (n < 50) {\n  n = n * 2;\n}\nconsole.log(n);",
+    "codeAnswers": true,
+    "answers": [
+      "64",
+      "32",
+      "50",
+      "128"
+    ],
+    "correct": 0,
+    "explanation": "`while` בודק את התנאי לפני כל סיבוב: 1, 2, 4, 8, 16, 32, 64. כש-`n` הוא 64 התנאי `n < 50` כבר לא מתקיים והלולאה נעצרת."
+  },
+  {
+    "id": "q037",
+    "track": 3,
+    "concept": "3.5",
+    "band": 4,
+    "text": "התנאי לא מתקיים כבר מההתחלה. מה יודפס?",
+    "code": "let tries = 10;\ndo {\n  tries++;\n} while (tries < 5);\nconsole.log(tries);",
+    "codeAnswers": true,
+    "answers": [
+      "11",
+      "10",
+      "5",
+      "6"
+    ],
+    "correct": 0,
+    "explanation": "`do…while` מריץ את הגוף לפחות פעם אחת, ורק אחר כך בודק את התנאי. לכן `tries` עולה ל-11 לפני הבדיקה הראשונה."
+  },
+  {
+    "id": "q038",
+    "track": 3,
+    "concept": "3.7",
+    "band": 4,
+    "text": "מדפיסים את רשימת המשימות עד שמגיעים למשימה החוסמת. מה יופיע בקונסול?",
+    "code": "for (let i = 1; i <= 10; i++) {\n  if (i === 4) break;\n  console.log(i);\n}",
+    "codeAnswers": true,
+    "answers": [
+      "1 2 3",
+      "1 2 3 4",
+      "4",
+      "1 2 3 5 6 7 8 9 10"
+    ],
+    "correct": 0,
+    "explanation": "`break` יוצא מהלולאה מיד, ולכן שום דבר מ-4 והלאה לא מודפס. אילו היה כתוב `continue`, רק 4 היה מדולג."
+  },
+  {
+    "id": "q039",
+    "track": 3,
+    "concept": "3.4",
+    "band": 4,
+    "text": "יום שישי בצהריים. הבוט של הצוות מחליט אם מותר לעשות deploy. מה יודפס?",
+    "code": "const day = \"Fri\";\nswitch (day) {\n  case \"Sat\":\n    console.log(\"rest\");\n    break;\n  default:\n    console.log(\"deploy\");\n}",
+    "codeAnswers": true,
+    "answers": [
+      "deploy",
+      "rest",
+      "rest deploy",
+      "undefined"
+    ],
+    "correct": 0,
+    "explanation": "אף `case` לא תואם ל-`\"Fri\"`, ולכן מתבצע `default`. אגב, deploy ביום שישי הוא רעיון רע מסיבות שאינן קשורות ל-JS."
+  },
+  {
+    "id": "q040",
+    "track": 3,
+    "concept": "3.8",
+    "band": 4,
+    "text": "לולאה בתוך לולאה עוברת על לוח משחק. מה יודפס?",
+    "code": "let total = 0;\nfor (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 2; j++) {\n    total++;\n  }\n}\nconsole.log(total);",
+    "codeAnswers": true,
+    "answers": [
+      "6",
+      "5",
+      "3",
+      "2"
+    ],
+    "correct": 0,
+    "explanation": "הלולאה הפנימית רצה פעמיים בכל אחד מ-3 הסיבובים של הלולאה החיצונית: 3 × 2 = 6."
   },
   {
     "id": "q005",
@@ -84,6 +503,105 @@
     "explanation": "`continue` מדלג על שאר גוף הלולאה וממשיך לסיבוב הבא. המספרים הזוגיים מדולגים, ולכן מודפסים רק 1, 3 ו-5."
   },
   {
+    "id": "q041",
+    "track": 4,
+    "concept": "4.2",
+    "band": 5,
+    "text": "פונקציה שאמורה להכפיל את הבונוס מחזירה משהו מוזר. מה יודפס?",
+    "code": "function double(x) {\n  x * 2;\n}\nconsole.log(double(5));",
+    "codeAnswers": true,
+    "answers": [
+      "undefined",
+      "10",
+      "5",
+      "NaN"
+    ],
+    "correct": 0,
+    "explanation": "הפונקציה מחשבת `x * 2` אבל לא מחזירה אותו. פונקציה בלי `return` מחזירה `undefined`. התיקון: `return x * 2;`."
+  },
+  {
+    "id": "q042",
+    "track": 4,
+    "concept": "4.3",
+    "band": 5,
+    "text": "פונקציה מהשיעור עם ערך ברירת מחדל לצבע. מה יודפס?",
+    "code": "function buyCar(model, color = \"white\") {\n  return model + \" \" + color;\n}\nconsole.log(buyCar(\"Mazda\"), buyCar(\"Kia\", \"red\"));",
+    "codeAnswers": true,
+    "answers": [
+      "Mazda white Kia red",
+      "Mazda undefined Kia red",
+      "Mazda Kia red",
+      "SyntaxError"
+    ],
+    "correct": 0,
+    "explanation": "כשלא מעבירים ערך לפרמטר שיש לו ברירת מחדל (`color = \"white\"`), נעשה שימוש בברירת המחדל. כשמעבירים ערך, הוא מחליף אותה."
+  },
+  {
+    "id": "q043",
+    "track": 6,
+    "concept": "6.3",
+    "band": 5,
+    "text": "הסקריפט נטען בתוך <head>, לפני שה-HTML של הכפתור קיים בדף. מה יקרה?",
+    "code": "const btn = document.getElementById(\"play\");\nbtn.onclick = start;",
+    "answers": [
+      "TypeError: Cannot set properties of null",
+      "ReferenceError: play is not defined",
+      "הכפתור יעבוד כרגיל",
+      "SyntaxError"
+    ],
+    "correct": 0,
+    "explanation": "`getElementById` מחזיר `null` כשאין (עדיין) אלמנט עם ה-id הזה, וקביעת מאפיין על `null` זורקת `TypeError`. הפתרון: לשים את ה-script בסוף ה-body, או להשתמש ב-`defer`."
+  },
+  {
+    "id": "q044",
+    "track": 6,
+    "concept": "6.7",
+    "band": 5,
+    "text": "כתבת בדף: <button onclick=\"start()\">. מתי תרוץ הפונקציה start?",
+    "answers": [
+      "כשלוחצים על הכפתור",
+      "מיד כשהדף נטען",
+      "פעם בשנייה",
+      "רק אם קוראים לה גם מקוד ה-JS"
+    ],
+    "correct": 0,
+    "explanation": "מאפיין אירוע כמו `onclick` מריץ את הקוד שבתוכו רק כשהאירוע קורה, כלומר בלחיצה. זה callback: קוד שמחכה לאירוע."
+  },
+  {
+    "id": "q045",
+    "track": 3,
+    "concept": "3.6",
+    "band": 5,
+    "text": "שאלת ראיון קלאסית: הפיכת מחרוזת. מה יודפס?",
+    "code": "const word = \"stack\";\nlet out = \"\";\nfor (let i = word.length - 1; i >= 0; i--) {\n  out += word[i];\n}\nconsole.log(out);",
+    "codeAnswers": true,
+    "answers": [
+      "kcats",
+      "stack",
+      "kcat",
+      "undefined"
+    ],
+    "correct": 0,
+    "explanation": "הלולאה מתחילה מהאינדקס האחרון (`length - 1`) ויורדת עד 0, ומוסיפה כל תו ל-`out`. כך המחרוזת נבנית מהסוף להתחלה."
+  },
+  {
+    "id": "q046",
+    "track": 4,
+    "concept": "4.2",
+    "band": 5,
+    "text": "פונקציית בדיקת ציונים. מה יודפס?",
+    "code": "function grade(score) {\n  if (score < 60) return \"fail\";\n  return \"pass\";\n  console.log(\"checked\");\n}\nconsole.log(grade(80));",
+    "codeAnswers": true,
+    "answers": [
+      "pass",
+      "checked pass",
+      "fail",
+      "undefined"
+    ],
+    "correct": 0,
+    "explanation": "`return` מסיים את הפונקציה מיד. כל קוד שאחריו (כאן ה-`console.log`) לא ירוץ לעולם."
+  },
+  {
     "id": "q006",
     "track": 4,
     "concept": "4.5",
@@ -101,6 +619,90 @@
     "explanation": "מערכים מועברים by reference: `backup` הוא שם נוסף לאותו מערך, לא עותק. כדי ליצור עותק אמיתי משתמשים ב-`[...team]` או ב-`team.slice()`."
   },
   {
+    "id": "q047",
+    "track": 4,
+    "concept": "4.5",
+    "band": 6,
+    "text": "פונקציה שאמורה להוסיף בונוס לשחקן. מה יודפס?",
+    "code": "function addBonus(xp) {\n  xp = xp + 100;\n}\nlet myXP = 500;\naddBonus(myXP);\nconsole.log(myXP);",
+    "codeAnswers": true,
+    "answers": [
+      "500",
+      "600",
+      "100",
+      "undefined"
+    ],
+    "correct": 0,
+    "explanation": "מספרים מועברים לפונקציה by value: הפונקציה מקבלת עותק. השינוי של `xp` בתוכה לא משפיע על `myXP` שבחוץ."
+  },
+  {
+    "id": "q048",
+    "track": 4,
+    "concept": "4.5",
+    "band": 6,
+    "text": "אותו רעיון, אבל עם מערך. מה יודפס?",
+    "code": "function addPlayer(list) {\n  list.push(\"Noa\");\n}\nconst players = [\"Dana\"];\naddPlayer(players);\nconsole.log(players.length);",
+    "codeAnswers": true,
+    "answers": [
+      "2",
+      "1",
+      "0",
+      "undefined"
+    ],
+    "correct": 0,
+    "explanation": "מערכים מועברים by reference: הפונקציה מקבלת את אותו מערך עצמו, לא עותק. ה-`push` בתוכה משנה את `players`."
+  },
+  {
+    "id": "q050",
+    "track": 4,
+    "concept": "4.7",
+    "band": 6,
+    "text": "פונקציית חץ בשורה אחת. מה יודפס?",
+    "code": "const square = (n) => n * n;\nconsole.log(square(4));",
+    "codeAnswers": true,
+    "answers": [
+      "16",
+      "8",
+      "undefined",
+      "n * n"
+    ],
+    "correct": 0,
+    "explanation": "פונקציית חץ בלי סוגריים מסולסלים מחזירה אוטומטית את הביטוי שאחרי החץ (implicit return)."
+  },
+  {
+    "id": "q051",
+    "track": 4,
+    "concept": "4.7",
+    "band": 6,
+    "text": "הדוגמה מהשיעור: פונקציית חץ שנפרשה על כמה שורות. מה יודפס?",
+    "code": "const getRand = () => {\n  Math.random() * 100;\n};\nconsole.log(getRand());",
+    "answers": [
+      "undefined",
+      "מספר אקראי בין 0 ל-100",
+      "0",
+      "NaN"
+    ],
+    "correct": 0,
+    "explanation": "ברגע שמוסיפים סוגריים מסולסלים לפונקציית חץ, ההחזרה האוטומטית נעלמת וצריך לכתוב `return` במפורש."
+  },
+  {
+    "id": "q052",
+    "track": 5,
+    "concept": "5.1",
+    "band": 6,
+    "text": "רשימת הדרגות במשחק. מה יודפס?",
+    "code": "const levels = [\"junior\", \"mid\", \"senior\"];\nconsole.log(levels[3], levels.length);",
+    "codeAnswers": true,
+    "answers": [
+      "undefined 3",
+      "senior 3",
+      "undefined 4",
+      "RangeError"
+    ],
+    "correct": 0,
+    "explanation": "במערך באורך 3 האינדקסים הם 0, 1 ו-2. גישה לאינדקס שלא קיים מחזירה `undefined`, בלי שגיאה."
+  },
+  {
     "id": "q007",
     "track": 4,
     "concept": "4.4",
@@ -115,6 +717,107 @@
     ],
     "correct": 0,
     "explanation": "משתנה שהוגדר עם `let` בתוך פונקציה מוכר רק בתוכה (scope). מחוץ לפונקציה הוא לא קיים, ולכן מתקבלת `ReferenceError`."
+  },
+  {
+    "id": "q049",
+    "track": 4,
+    "concept": "4.6",
+    "band": 7,
+    "text": "העברת את הגדרת הפונקציה לסוף הקובץ, וקראת לה מוקדם יותר. מה יקרה?",
+    "code": "greet();\nconst greet = function () {\n  console.log(\"hi\");\n};",
+    "codeAnswers": true,
+    "answers": [
+      "ReferenceError: Cannot access 'greet' before initialization",
+      "hi",
+      "undefined",
+      "TypeError: greet is not a function"
+    ],
+    "correct": 0,
+    "explanation": "פונקציה רגילה (`function greet()`) זמינה בכל הקובץ. אבל ביטוי פונקציה שנשמר ב-`const` קיים רק מהשורה שבה הוא מוגדר, ולכן קריאה לפניה זורקת `ReferenceError`."
+  },
+  {
+    "id": "q053",
+    "track": 4,
+    "concept": "4.4",
+    "band": 7,
+    "text": "קוד ישן עם var לצד קוד חדש עם let. מה יודפס?",
+    "code": "if (true) {\n  var a = 1;\n  let b = 2;\n}\nconsole.log(typeof a, typeof b);",
+    "codeAnswers": true,
+    "answers": [
+      "number undefined",
+      "number number",
+      "undefined undefined",
+      "ReferenceError"
+    ],
+    "correct": 0,
+    "explanation": "`var` מוכר בכל הפונקציה (או בכל הקובץ), גם מחוץ לבלוק. `let` מוכר רק בתוך הבלוק `{ }` שבו הוגדר. `typeof` על משתנה שלא מוכר מחזיר `\"undefined\"` בלי שגיאה."
+  },
+  {
+    "id": "q054",
+    "track": 5,
+    "concept": "5.2",
+    "band": 7,
+    "text": "מחשבים את סך ה-XP של כל המשחקים. מה יודפס?",
+    "code": "const xps = [100, 200, 300];\nlet sum = 0;\nxps.forEach((x) => {\n  sum += x;\n});\nconsole.log(sum);",
+    "codeAnswers": true,
+    "answers": [
+      "600",
+      "300",
+      "100200300",
+      "undefined"
+    ],
+    "correct": 0,
+    "explanation": "`forEach` מריץ את הפונקציה פעם אחת על כל איבר במערך, לפי הסדר. כאן כל איבר מתווסף ל-`sum`."
+  },
+  {
+    "id": "q055",
+    "track": 5,
+    "concept": "5.3",
+    "band": 7,
+    "text": "רוצים עותק של מערך הניקודים, כך ששינוי בעותק לא ישנה את המקור. איך?",
+    "codeAnswers": true,
+    "answers": [
+      "const copy = [...scores];",
+      "const copy = scores;",
+      "const copy = [scores];",
+      "const copy = scores.length;"
+    ],
+    "correct": 0,
+    "explanation": "`[...scores]` פורש את האיברים לתוך מערך חדש. `copy = scores` נותן רק שם נוסף לאותו מערך, ו-`[scores]` יוצר מערך שבתוכו המערך המקורי."
+  },
+  {
+    "id": "q056",
+    "track": 5,
+    "concept": "5.5",
+    "band": 7,
+    "text": "מעדכנים את הניקוד של שחקנית. מה יודפס?",
+    "code": "const player = { name: \"Dana\", xp: 300 };\nplayer.xp += 200;\nconsole.log(player[\"xp\"]);",
+    "codeAnswers": true,
+    "answers": [
+      "500",
+      "300",
+      "undefined",
+      "300200"
+    ],
+    "correct": 0,
+    "explanation": "`player.xp` ו-`player[\"xp\"]` הן שתי דרכים לגשת לאותו מאפיין. `+=` הוסיף 200 לערך הקיים."
+  },
+  {
+    "id": "q057",
+    "track": 6,
+    "concept": "6.4",
+    "band": 7,
+    "text": "בדף כתוב: <p id=\"msg\">Hi <b>Max</b></p>. מה יודפס?",
+    "code": "console.log(document.getElementById(\"msg\").innerHTML);",
+    "codeAnswers": true,
+    "answers": [
+      "Hi <b>Max</b>",
+      "Hi Max",
+      "<p id=\"msg\">Hi <b>Max</b></p>",
+      "undefined"
+    ],
+    "correct": 0,
+    "explanation": "`innerHTML` מחזיר את ה-HTML שבתוך האלמנט, כולל התגיות הפנימיות אבל בלי התגית של האלמנט עצמו. `innerText` היה מחזיר רק `Hi Max`."
   },
   {
     "id": "q008",
@@ -134,6 +837,106 @@
     "explanation": "`innerText` מציג את הטקסט כמו שהוא, כולל התגיות. `innerHTML` מפרש את המחרוזת כ-HTML. רק חשוב לזכור: לא מכניסים ל-`innerHTML` קלט שהגיע מהמשתמש."
   },
   {
+    "id": "q058",
+    "track": 6,
+    "concept": "6.6",
+    "band": 8,
+    "text": "אריח תשובה במשחק: מסמנים אותו, ואז מחליפים מצב. מה יודפס?",
+    "code": "const tile = document.getElementById(\"a\");\ntile.classList.add(\"selected\");\ntile.classList.toggle(\"selected\");\nconsole.log(tile.classList.contains(\"selected\"));",
+    "codeAnswers": true,
+    "answers": [
+      "false",
+      "true",
+      "selected",
+      "undefined"
+    ],
+    "correct": 0,
+    "explanation": "`add` מוסיף את המחלקה, ו-`toggle` מוסיף אותה אם היא חסרה ומסיר אותה אם היא קיימת. אחרי שניהם המחלקה כבר לא שם."
+  },
+  {
+    "id": "q059",
+    "track": 6,
+    "concept": "6.5",
+    "band": 8,
+    "text": "השחקן הקליד את הכינוי שלו בשדה <input id=\"nick\">. איך קוראים את מה שהקליד?",
+    "codeAnswers": true,
+    "answers": [
+      "document.getElementById(\"nick\").value",
+      "document.getElementById(\"nick\").innerText",
+      "document.getElementById(\"nick\").innerHTML",
+      "document.getElementById(\"nick\").text"
+    ],
+    "correct": 0,
+    "explanation": "התוכן ששדות טופס מחזיקים נמצא ב-`value`. ל-`input` אין תוכן פנימי, ולכן `innerText` ו-`innerHTML` שלו ריקים."
+  },
+  {
+    "id": "q060",
+    "track": 5,
+    "concept": "5.6",
+    "band": 8,
+    "text": "המנחה מציג את עצמו. מה יודפס?",
+    "code": "const host = {\n  name: \"Max\",\n  greet() {\n    return \"I am \" + this.name;\n  }\n};\nconsole.log(host.greet());",
+    "codeAnswers": true,
+    "answers": [
+      "I am Max",
+      "I am undefined",
+      "I am this.name",
+      "TypeError"
+    ],
+    "correct": 0,
+    "explanation": "בתוך מתודה של אובייקט, `this` מצביע על האובייקט שדרכו קראו למתודה, כאן `host`. לכן `this.name` הוא `\"Max\"`."
+  },
+  {
+    "id": "q061",
+    "track": 5,
+    "concept": "5.4",
+    "band": 8,
+    "text": "מחסנית של משימות. מה יודפס?",
+    "code": "const stack = [1, 2, 3];\nstack.push(4);\nconst top = stack.pop();\nconsole.log(top, stack.length);",
+    "codeAnswers": true,
+    "answers": [
+      "4 3",
+      "4 4",
+      "1 3",
+      "3 3"
+    ],
+    "correct": 0,
+    "explanation": "`push` מוסיף איבר לסוף המערך, ו-`pop` מוציא את האיבר האחרון ומחזיר אותו. נשארים 3 איברים."
+  },
+  {
+    "id": "q062",
+    "track": 6,
+    "concept": "6.7",
+    "band": 8,
+    "text": "באג: המשחק מתחיל מיד כשהדף נטען, ולא כשלוחצים על הכפתור. למה?",
+    "code": "document.getElementById(\"play\").onclick = startGame();",
+    "answers": [
+      "הסוגריים מריצים את startGame מיד, ו-onclick מקבל את מה שהיא החזירה",
+      "צריך לכתוב onClick עם C גדולה",
+      "אי אפשר לחבר onclick מתוך JS",
+      "startGame חייבת להיות פונקציית חץ"
+    ],
+    "correct": 0,
+    "explanation": "`startGame()` עם סוגריים קורא לפונקציה עכשיו. כדי לחבר אותה לאירוע מעבירים את הפונקציה עצמה, בלי סוגריים: `onclick = startGame`."
+  },
+  {
+    "id": "q063",
+    "track": 5,
+    "concept": "5.8",
+    "band": 8,
+    "text": "טבלת המובילים היא מערך של אובייקטים. מה יודפס?",
+    "code": "const board = [\n  { name: \"Dana\", xp: 500 },\n  { name: \"Omer\", xp: 1000 }\n];\nconsole.log(board[1].name);",
+    "codeAnswers": true,
+    "answers": [
+      "Omer",
+      "Dana",
+      "1000",
+      "undefined"
+    ],
+    "correct": 0,
+    "explanation": "`board[1]` הוא האובייקט השני במערך (האינדקס מתחיל מ-0), ו-`.name` ניגש למאפיין שלו."
+  },
+  {
     "id": "q009",
     "track": 5,
     "concept": "5.4",
@@ -151,6 +954,108 @@
     "explanation": "`slice(1, 3)` מחזיר עותק מאינדקס 1 ועד אינדקס 3, לא כולל, ולא משנה את המערך המקורי. `splice`, לעומתו, כן מוציא איברים מהמקור."
   },
   {
+    "id": "q064",
+    "track": 5,
+    "concept": "5.4",
+    "band": 9,
+    "text": "מוציאים שתי משימות מאמצע התור. מה יודפס?",
+    "code": "const queue = [\"a\", \"b\", \"c\", \"d\"];\nconst removed = queue.splice(1, 2);\nconsole.log(removed, queue);",
+    "codeAnswers": true,
+    "answers": [
+      "[\"b\", \"c\"] [\"a\", \"d\"]",
+      "[\"a\", \"d\"] [\"b\", \"c\"]",
+      "[\"b\", \"c\"] [\"a\", \"b\", \"c\", \"d\"]",
+      "[\"b\"] [\"a\", \"c\", \"d\"]"
+    ],
+    "correct": 0,
+    "explanation": "`splice(1, 2)` מוציא 2 איברים החל מאינדקס 1, מחזיר אותם, ומשנה את המערך המקורי. זה ההבדל מ-`slice`, שלא נוגע במקור."
+  },
+  {
+    "id": "q065",
+    "track": 5,
+    "concept": "5.4",
+    "band": 9,
+    "text": "כמו בתרגיל מהכיתה: סופרים מילים בהודעה. מה יודפס?",
+    "code": "const words = \"fix the bug now\".split(\" \");\nconsole.log(words.length, words[1]);",
+    "codeAnswers": true,
+    "answers": [
+      "4 the",
+      "4 fix",
+      "3 the",
+      "15 i"
+    ],
+    "correct": 0,
+    "explanation": "`split(\" \")` מפרק את המחרוזת למערך לפי רווחים. מתקבלות 4 מילים, ו-`words[1]` היא המילה השנייה."
+  },
+  {
+    "id": "q066",
+    "track": 5,
+    "concept": "5.7",
+    "band": 9,
+    "text": "מחברים אובייקט למחרוזת כדי להציג אותו. מה יודפס?",
+    "code": "const p = { name: \"Dana\" };\nconsole.log(\"Player: \" + p);",
+    "codeAnswers": true,
+    "answers": [
+      "Player: [object Object]",
+      "Player: Dana",
+      "Player: {name: \"Dana\"}",
+      "TypeError"
+    ],
+    "correct": 0,
+    "explanation": "כשמחברים אובייקט למחרוזת, JS קורא ל-`toString()` שלו. ברירת המחדל מחזירה `\"[object Object]\"`, אלא אם מגדירים `toString` משלנו."
+  },
+  {
+    "id": "q067",
+    "track": 5,
+    "concept": "5.7",
+    "band": 9,
+    "text": "הפעם הגדרנו toString משלנו. מה יודפס?",
+    "code": "const p = {\n  name: \"Dana\",\n  toString() {\n    return \"Player \" + this.name;\n  }\n};\nconsole.log(`${p}`);",
+    "codeAnswers": true,
+    "answers": [
+      "Player Dana",
+      "[object Object]",
+      "Player undefined",
+      "toString"
+    ],
+    "correct": 0,
+    "explanation": "כשלאובייקט יש `toString` משלו, JS משתמש בו בכל המרה למחרוזת, גם בתוך `${}` ב-template literal."
+  },
+  {
+    "id": "q068",
+    "track": 5,
+    "concept": "5.9",
+    "band": 9,
+    "text": "הדדליין של הפרויקט מוגדר כך. מה יודפס?",
+    "code": "const d = new Date(2026, 11, 8);\nconsole.log(d.getMonth(), d.getDate());",
+    "codeAnswers": true,
+    "answers": [
+      "11 8",
+      "12 8",
+      "11 1",
+      "12 2"
+    ],
+    "correct": 0,
+    "explanation": "ב-`Date` החודשים נספרים מ-0 (ינואר) עד 11 (דצמבר), ולכן 11 הוא דצמבר ו-`getMonth()` מחזיר 11. `getDate()` מחזיר את היום בחודש."
+  },
+  {
+    "id": "q069",
+    "track": 5,
+    "concept": "5.10",
+    "band": 9,
+    "text": "מחלקה של שחקן במשחק. מה יודפס?",
+    "code": "class Player {\n  constructor(name) {\n    this.name = name;\n    this.xp = 0;\n  }\n  win() {\n    this.xp += 100;\n  }\n}\nconst p = new Player(\"Noa\");\np.win();\np.win();\nconsole.log(p.name, p.xp);",
+    "codeAnswers": true,
+    "answers": [
+      "Noa 200",
+      "Noa 100",
+      "Noa 0",
+      "undefined 200"
+    ],
+    "correct": 0,
+    "explanation": "ה-`constructor` רץ פעם אחת ב-`new` ומאתחל את `xp` ל-0. כל קריאה ל-`win()` מוסיפה 100 ל-`this.xp` של אותו אובייקט."
+  },
+  {
     "id": "q010",
     "track": 7,
     "concept": "7.2",
@@ -165,6 +1070,89 @@
     ],
     "correct": 0,
     "explanation": "`TypeError` אומרת שהערך קיים אבל לא מהסוג הנכון: ניסינו לקרוא ל-`getName` כמו לפונקציה, והוא לא פונקציה. אם `user` לא היה מוגדר, היינו מקבלים `ReferenceError`."
+  },
+  {
+    "id": "q070",
+    "track": 5,
+    "concept": "5.10",
+    "band": 10,
+    "text": "מישהו בצוות שכח מילה אחת. מה יקרה?",
+    "code": "class Player {\n  constructor(name) { this.name = name; }\n}\nconst p = Player(\"Dana\");",
+    "answers": [
+      "TypeError: Class constructor Player cannot be invoked without 'new'",
+      "ReferenceError: Player is not defined",
+      "אין שגיאה, p יהיה undefined",
+      "SyntaxError"
+    ],
+    "correct": 0,
+    "explanation": "יוצרים אובייקט ממחלקה רק עם `new`. קריאה למחלקה כמו לפונקציה רגילה זורקת `TypeError`."
+  },
+  {
+    "id": "q071",
+    "track": 7,
+    "concept": "7.1",
+    "band": 10,
+    "text": "בקונסול מופיעה השגיאה הבאה. איפה מתחילים לחפש את הבאג?",
+    "code": "Uncaught ReferenceError: scroe is not defined\n    at saveScore (game.js:42:15)\n    at HTMLButtonElement.onclick (index.html:20)",
+    "answers": [
+      "ב-game.js בשורה 42, בתוך הפונקציה saveScore",
+      "ב-index.html בשורה 20",
+      "בדפדפן עצמו, לא בקוד שלנו",
+      "בשורה הראשונה של game.js"
+    ],
+    "correct": 0,
+    "explanation": "קוראים שגיאה מלמעלה: סוג השגיאה והודעה, ואז השורה הראשונה ב-stack אומרת איפה היא קרתה (`game.js:42`). כאן ההודעה גם רומזת על הבאג: שגיאת כתיב, `scroe` במקום `score`."
+  },
+  {
+    "id": "q072",
+    "track": 7,
+    "concept": "7.2",
+    "band": 10,
+    "text": "הדף נטען, אבל שום JS לא רץ, אפילו לא השורה הראשונה. מצאת את השורה הזו. איזו שגיאה תופיע בקונסול?",
+    "code": "const scores = [100, 200, 300;",
+    "codeAnswers": true,
+    "answers": [
+      "SyntaxError",
+      "TypeError",
+      "ReferenceError",
+      "RangeError"
+    ],
+    "correct": 0,
+    "explanation": "חסר `]`. שגיאת תחביר (`SyntaxError`) מתגלה לפני שהקוד מתחיל לרוץ, ולכן אף שורה בקובץ לא מתבצעת. שגיאות אחרות קורות רק בזמן ריצה, בשורה מסוימת."
+  },
+  {
+    "id": "q073",
+    "track": 8,
+    "concept": "8.1",
+    "band": 10,
+    "text": "מכינים את נתוני השחקן לשליחה לשרת. מה יודפס?",
+    "code": "const player = { name: \"Dana\", xp: 500 };\nconsole.log(JSON.stringify(player));",
+    "codeAnswers": true,
+    "answers": [
+      "{\"name\":\"Dana\",\"xp\":500}",
+      "{ name: \"Dana\", xp: 500 }",
+      "[object Object]",
+      "Dana 500"
+    ],
+    "correct": 0,
+    "explanation": "`JSON.stringify` הופך אובייקט למחרוזת בפורמט JSON: שמות השדות במירכאות כפולות, בלי רווחים."
+  },
+  {
+    "id": "q074",
+    "track": 8,
+    "concept": "8.2",
+    "band": 10,
+    "text": "שחקן חדש נכנס בפעם הראשונה, ובודקים אם יש לו ניקוד שמור. מה יודפס?",
+    "code": "console.log(localStorage.getItem(\"neverSaved\"));",
+    "codeAnswers": true,
+    "answers": [
+      "null",
+      "undefined",
+      "\"\"",
+      "Error: key not found"
+    ],
+    "correct": 0,
+    "explanation": "`getItem` על מפתח שלא נשמר אף פעם מחזיר `null`, בלי שגיאה. לכן בודקים `if (saved !== null)` לפני שמשתמשים בערך."
   },
   {
     "id": "q011",
@@ -184,6 +1172,85 @@
     "explanation": "`localStorage` שומר רק מחרוזות, ולכן האובייקט הומר ל-`\"[object Object]\"`. הדרך הנכונה: `JSON.stringify` בשמירה ו-`JSON.parse` בקריאה."
   },
   {
+    "id": "q075",
+    "track": 8,
+    "concept": "8.1",
+    "band": 11,
+    "text": "טוענים ניקוד ששמור כטקסט JSON. מה יודפס?",
+    "code": "const saved = '{\"xp\":500}';\nconst data = JSON.parse(saved);\nconsole.log(typeof saved, typeof data, data.xp + 1);",
+    "codeAnswers": true,
+    "answers": [
+      "string object 501",
+      "string string 5001",
+      "object object 501",
+      "string object NaN"
+    ],
+    "correct": 0,
+    "explanation": "`saved` הוא מחרוזת. `JSON.parse` הופך אותה בחזרה לאובייקט אמיתי, ושם `xp` הוא מספר, כך ש-`+ 1` הוא חיבור מספרי."
+  },
+  {
+    "id": "q076",
+    "track": 8,
+    "concept": "8.2",
+    "band": 11,
+    "text": "איך שומרים מערך שחקנים ב-localStorage כך שיחזור כמערך בטעינה הבאה?",
+    "answers": [
+      "JSON.stringify בשמירה, JSON.parse בקריאה",
+      "JSON.parse בשמירה, JSON.stringify בקריאה",
+      "שומרים ישירות: localStorage יודע לשמור מערכים",
+      "toString בשמירה, ואחר כך המערך חוזר לבד"
+    ],
+    "correct": 0,
+    "explanation": "`localStorage` שומר רק מחרוזות. `JSON.stringify` הופך את המערך למחרוזת לשמירה, ו-`JSON.parse` הופך אותה בחזרה למערך בקריאה."
+  },
+  {
+    "id": "q077",
+    "track": 8,
+    "concept": "8.3",
+    "band": 11,
+    "text": "באתר שומרים סיסמאות כ-hash עם CryptoJS.SHA3, כמו בשיעור. משתמשת שכחה את הסיסמה שלה. מה אפשר לעשות?",
+    "answers": [
+      "לאפס לה סיסמה חדשה: מ-hash אי אפשר לשחזר את המקור",
+      "לפענח את ה-hash עם אותו SALT",
+      "להריץ AES.decrypt על ה-hash",
+      "לחפש את הסיסמה המקורית ב-localStorage"
+    ],
+    "correct": 0,
+    "explanation": "הצפנה חד כיוונית (hashing) לא הפיכה בכוונה. בהתחברות מחשבים hash לסיסמה שהוקלדה ומשווים. הצפנה דו כיוונית, כמו AES, היא זו שאפשר לפענח."
+  },
+  {
+    "id": "q078",
+    "track": 8,
+    "concept": "8.3",
+    "band": 11,
+    "text": "שמרתם את מפתח ההצפנה של AES בתוך קובץ ה-JS של האתר. מה הבעיה?",
+    "answers": [
+      "כל מי שפותח את הדף יכול לקרוא את המפתח בקוד ולפענח",
+      "AES לא מאפשר פענוח",
+      "המפתח חייב להיות קצר מ-5 תווים",
+      "אין בעיה: קוד JS מוסתר מהמשתמש"
+    ],
+    "correct": 0,
+    "explanation": "כל קוד בצד הלקוח נשלח לדפדפן, וכל אחד יכול לקרוא אותו בכלי המפתחים. לכן הצפנה בצד הלקוח אינה אבטחה אמיתית: סודות צריכים להישאר בשרת."
+  },
+  {
+    "id": "q079",
+    "track": 7,
+    "concept": "7.3",
+    "band": 11,
+    "text": "פונקציה שעלולה להיכשל, עטופה ב-try. מה יודפס?",
+    "code": "function risky() {\n  throw new Error(\"boom\");\n}\ntry {\n  risky();\n  console.log(\"A\");\n} catch (e) {\n  console.log(e.message);\n}\nconsole.log(\"B\");",
+    "codeAnswers": true,
+    "answers": [
+      "boom B",
+      "A B",
+      "boom",
+      "A boom B"
+    ],
+    "correct": 0,
+    "explanation": "`throw` קופץ מיד ל-`catch`, ולכן `A` לא מודפס. אחרי ה-`catch` הקוד ממשיך כרגיל, ולכן גם `B` מודפס."
+  },
+  {
     "id": "q012",
     "track": 7,
     "concept": "7.3",
@@ -201,6 +1268,90 @@
     "explanation": "ב-JSON חובה לעטוף שמות שדות במירכאות כפולות, ולכן `JSON.parse` זורק `SyntaxError`. הביצוע קופץ ל-`catch`, ו-`finally` רץ תמיד, בהצלחה ובכישלון."
   },
   {
+    "id": "q080",
+    "track": 8,
+    "concept": "8.1",
+    "band": 12,
+    "text": "העתקתם אובייקט דרך JSON, והתאריך בו התחיל להתנהג מוזר. מה יודפס?",
+    "code": "const copy = JSON.parse(JSON.stringify({ when: new Date(0) }));\nconsole.log(typeof copy.when);",
+    "codeAnswers": true,
+    "answers": [
+      "string",
+      "object",
+      "number",
+      "undefined"
+    ],
+    "correct": 0,
+    "explanation": "JSON מכיר רק מחרוזות, מספרים, בוליאנים, null, מערכים ואובייקטים. `Date` הופך למחרוזת ב-`stringify`, ו-`parse` לא מחזיר אותו לתאריך."
+  },
+  {
+    "id": "q081",
+    "track": 7,
+    "concept": "7.2",
+    "band": 12,
+    "text": "טבלת המובילים עוד ריקה, והקוד מנסה להציג את המקום הראשון. מה יקרה?",
+    "code": "const players = [];\nconsole.log(players[0].name);",
+    "answers": [
+      "TypeError: Cannot read properties of undefined (reading 'name')",
+      "ReferenceError: name is not defined",
+      "יודפס undefined",
+      "יודפס null"
+    ],
+    "correct": 0,
+    "explanation": "`players[0]` הוא `undefined` כי המערך ריק, וקריאת מאפיין מתוך `undefined` זורקת `TypeError`. בודקים קודם: `if (players.length > 0)`."
+  },
+  {
+    "id": "q082",
+    "track": 5,
+    "concept": "5.3",
+    "band": 12,
+    "text": "המערך הוגדר עם const. מה יקרה?",
+    "code": "const team = [\"Dana\"];\nteam.push(\"Omer\");\nconsole.log(team);",
+    "codeAnswers": true,
+    "answers": [
+      "[\"Dana\", \"Omer\"]",
+      "TypeError: Assignment to constant variable",
+      "[\"Dana\"]",
+      "SyntaxError"
+    ],
+    "correct": 0,
+    "explanation": "`const` מונע הצבה של ערך חדש למשתנה, אבל לא מקפיא את התוכן. מותר לשנות את המערך עצמו, למשל עם `push`."
+  },
+  {
+    "id": "q083",
+    "track": 8,
+    "concept": "8.2",
+    "band": 12,
+    "text": "שמרתם את מספר השלב בדפדפן, ובטעינה הבאה מחשבים את השלב הבא. מה יודפס?",
+    "code": "localStorage.setItem(\"level\", 5);\nconst level = localStorage.getItem(\"level\");\nconsole.log(level + 1);",
+    "codeAnswers": true,
+    "answers": [
+      "51",
+      "6",
+      "NaN",
+      "null"
+    ],
+    "correct": 0,
+    "explanation": "`localStorage` הופך כל ערך למחרוזת, ולכן `getItem` מחזיר `\"5\"`. `+ 1` על מחרוזת מחבר טקסט. התיקון: `Number(level) + 1`."
+  },
+  {
+    "id": "q084",
+    "track": 7,
+    "concept": "7.3",
+    "band": 12,
+    "text": "רוצים לרשום בלוג איזה סוג שגיאה נתפס. מה יודפס?",
+    "code": "try {\n  undefinedFunction();\n} catch (err) {\n  console.log(err.name);\n}",
+    "codeAnswers": true,
+    "answers": [
+      "ReferenceError",
+      "TypeError",
+      "SyntaxError",
+      "Error"
+    ],
+    "correct": 0,
+    "explanation": "קריאה לפונקציה שלא הוגדרה בכלל זורקת `ReferenceError`. לכל שגיאה יש `name` (הסוג) ו-`message` (ההסבר)."
+  },
+  {
     "id": "q013",
     "track": 9,
     "concept": "9.2",
@@ -215,6 +1366,104 @@
     ],
     "correct": 0,
     "explanation": "`process.argv` הוא מערך: במקום 0 נמצא הנתיב של node, במקום 1 הנתיב של הסקריפט, ומאינדקס 2 מתחילים הארגומנטים שהעברנו."
+  },
+  {
+    "id": "q085",
+    "track": 9,
+    "concept": "9.1",
+    "band": 13,
+    "text": "יש לך קובץ count.js, ורוצים להריץ אותו בלי דפדפן. מה מקלידים בטרמינל?",
+    "codeAnswers": true,
+    "answers": [
+      "node count.js",
+      "run count.js",
+      "open count.js",
+      "npm count.js"
+    ],
+    "correct": 0,
+    "explanation": "Node.js מריץ JS מחוץ לדפדפן. בטרמינל כותבים `node` ואחריו שם הקובץ."
+  },
+  {
+    "id": "q086",
+    "track": 9,
+    "concept": "9.1",
+    "band": 13,
+    "text": "הרצת ב-Node קוד שעבד מצוין בדפדפן, והוא קורס מיד. למה?",
+    "code": "alert(\"Hi\");",
+    "answers": [
+      "ReferenceError: alert is not defined",
+      "SyntaxError: Unexpected string",
+      "TypeError: alert is not a function",
+      "החלון קופץ בטרמינל"
+    ],
+    "correct": 0,
+    "explanation": "`alert`, `document` ו-`window` שייכים לדפדפן. ב-Node אין דף ואין חלונות, ובמקומם יש אובייקטים כמו `process`."
+  },
+  {
+    "id": "q087",
+    "track": 9,
+    "concept": "9.3",
+    "band": 13,
+    "text": "בלי השורה הראשונה (שהפכה להערה), המשתמש מקליד hi. מה יודפס?",
+    "code": "// process.stdin.setEncoding(\"utf8\");\nprocess.stdin.on(\"data\", (data) => {\n  console.log(data);\n});",
+    "codeAnswers": true,
+    "answers": [
+      "<Buffer 68 69 0a>",
+      "hi",
+      "undefined",
+      "null"
+    ],
+    "correct": 0,
+    "explanation": "בברירת המחדל Node מקבל את הקלט במצב בינארי, כ-Buffer של בתים. `setEncoding('utf8')` גורם לו להמיר את הבתים לטקסט."
+  },
+  {
+    "id": "q088",
+    "track": 9,
+    "concept": "9.2",
+    "band": 13,
+    "text": "הסקריפט צריך לדעת מאיזו תיקייה הריצו אותו. איזה ביטוי מחזיר את זה?",
+    "codeAnswers": true,
+    "answers": [
+      "process.cwd()",
+      "process.platform",
+      "process.version",
+      "process.argv[0]"
+    ],
+    "correct": 0,
+    "explanation": "`process.cwd()` מחזיר את התיקייה הנוכחית (current working directory). `platform` הוא מערכת ההפעלה, `version` הגרסה של Node, ו-`argv[0]` הנתיב של node עצמו."
+  },
+  {
+    "id": "q089",
+    "track": 9,
+    "concept": "9.3",
+    "band": 13,
+    "text": "כמו בתרגיל 7: סופרים מילים בקלט מהמקלדת. מה יודפס?",
+    "code": "const input = \"  fix the build  \\n\";\nconsole.log(input.trim().split(\" \").length);",
+    "codeAnswers": true,
+    "answers": [
+      "3",
+      "7",
+      "5",
+      "4"
+    ],
+    "correct": 0,
+    "explanation": "`trim()` מוריד רווחים ושורה חדשה מההתחלה ומהסוף. בלעדיו, הרווחים שבקצוות היו יוצרים מילים ריקות ב-`split`."
+  },
+  {
+    "id": "q099",
+    "track": 9,
+    "concept": "9.6",
+    "band": 13,
+    "text": "השורה מהשיעור על streams. מה היא עושה?",
+    "code": "process.stdin.pipe(upperCase).pipe(process.stdout);",
+    "answers": [
+      "מעבירה כל קלט מהמקלדת דרך upperCase ומדפיסה את התוצאה",
+      "מדפיסה את upperCase פעם אחת",
+      "קוראת קובץ בשם stdout",
+      "מוחקת את הקלט אחרי שהוא מגיע"
+    ],
+    "correct": 0,
+    "explanation": "`pipe` מחבר זרמים: מה שיוצא מאחד נכנס לבא אחריו. כאן הקלט (`stdin`) עובר דרך Transform שהופך לאותיות גדולות, ומשם לפלט (`stdout`)."
   },
   {
     "id": "q014",
@@ -234,6 +1483,87 @@
     "explanation": "`setTimeout` הוא אסינכרוני: גם עם השהיה של 0, ה-callback רץ רק אחרי שכל הקוד הסינכרוני הסתיים. לכן `C` מודפס לפני `B`."
   },
   {
+    "id": "q090",
+    "track": 10,
+    "concept": "10.1",
+    "band": 14,
+    "text": "הדוגמה מהשיעור עם fs.readFile. מה יופיע בטרמינל, ובאיזה סדר?",
+    "code": "const fs = require(\"fs\");\nconsole.log(\"Start\");\nfs.readFile(\"input.txt\", \"utf8\", (err, data) => {\n  console.log(\"Data\");\n});\nconsole.log(\"End\");",
+    "codeAnswers": true,
+    "answers": [
+      "Start End Data",
+      "Start Data End",
+      "Data Start End",
+      "Start End"
+    ],
+    "correct": 0,
+    "explanation": "`readFile` אסינכרוני: הוא מתחיל לקרוא וממשיך מיד לשורה הבאה. ה-callback רץ רק כשהקריאה מסתיימת. `readFileSync` היה מדפיס Start, Data, End."
+  },
+  {
+    "id": "q091",
+    "track": 10,
+    "concept": "10.2",
+    "band": 14,
+    "text": "מה הפרמטר הראשון שמקבלת פונקציית ה-callback של fs.readFile?",
+    "answers": [
+      "השגיאה (err), או null אם הכול הצליח",
+      "תוכן הקובץ",
+      "שם הקובץ",
+      "הקידוד utf8"
+    ],
+    "correct": 0,
+    "explanation": "ב-Node נהוג ש-callback מקבל קודם את השגיאה ורק אחריה את התוצאה: `(err, data)`. לכן בודקים קודם `if (err)`."
+  },
+  {
+    "id": "q092",
+    "track": 10,
+    "concept": "10.3",
+    "band": 14,
+    "text": "Promise ששלח בקשה לשרת ועוד מחכה לתשובה. באיזה מצב הוא?",
+    "codeAnswers": true,
+    "answers": [
+      "pending",
+      "fulfilled",
+      "rejected",
+      "finally"
+    ],
+    "correct": 0,
+    "explanation": "ל-Promise יש 3 מצבים: `pending` (עוד מחכה), `fulfilled` (הצליח ויש ערך) ו-`rejected` (נכשל ויש סיבה). `finally` הוא מתודה, לא מצב."
+  },
+  {
+    "id": "q093",
+    "track": 9,
+    "concept": "9.4",
+    "band": 14,
+    "text": "מה עושה השורה הראשונה בכמעט כל סקריפט Node מהשיעור?",
+    "code": "const fs = require(\"fs\");",
+    "answers": [
+      "טוענת את המודול המובנה fs לעבודה עם קבצים",
+      "יוצרת קובץ חדש בשם fs",
+      "מורידה את fs מהאינטרנט",
+      "מגדירה משתנה ריק בשם fs"
+    ],
+    "correct": 0,
+    "explanation": "`require` טוען מודול ומחזיר את מה שהוא מייצא. `fs` (file system) מובנה ב-Node, כך שלא צריך להתקין אותו."
+  },
+  {
+    "id": "q094",
+    "track": 10,
+    "concept": "10.4",
+    "band": 14,
+    "text": "שרשרת then. מה יודפס?",
+    "code": "Promise.resolve(2)\n  .then((x) => x * 10)\n  .then((x) => console.log(x + 1));",
+    "codeAnswers": true,
+    "answers": [
+      "21",
+      "2",
+      "20",
+      "3"
+    ],
+    "correct": 0,
+    "explanation": "כל `then` מקבל את הערך שהחזיר ה-`then` הקודם: 2, אחר כך 20, ובסוף מודפס 20 + 1."
+  },
+  {
     "id": "q015",
     "track": 10,
     "concept": "10.5",
@@ -249,5 +1579,88 @@
     ],
     "correct": 0,
     "explanation": "פונקציית `async` תמיד מחזירה `Promise`. כדי לקבל את הערך עצמו צריך `await getXP()` בתוך פונקציית `async`, או `getXP().then(...)`."
+  },
+  {
+    "id": "q095",
+    "track": 10,
+    "concept": "10.4",
+    "band": 15,
+    "text": "הבקשה לשרת נכשלה. מה יודפס?",
+    "code": "new Promise((resolve, reject) => reject(\"no network\"))\n  .then(() => console.log(\"loaded\"))\n  .catch((err) => console.log(\"error:\", err))\n  .finally(() => console.log(\"done\"));",
+    "answers": [
+      "error: no network ואז done",
+      "loaded ואז done",
+      "error: no network",
+      "loaded, error: no network ואז done"
+    ],
+    "correct": 0,
+    "explanation": "כש-Promise נדחה (`reject`), ה-`then` מדולג וה-`catch` רץ. `finally` רץ תמיד, בהצלחה ובכישלון."
+  },
+  {
+    "id": "q096",
+    "track": 10,
+    "concept": "10.5",
+    "band": 15,
+    "text": "await באמצע פונקציה. מה יודפס, ובאיזה סדר?",
+    "code": "async function load() {\n  console.log(\"1\");\n  await null;\n  console.log(\"3\");\n}\nload();\nconsole.log(\"2\");",
+    "codeAnswers": true,
+    "answers": [
+      "1 2 3",
+      "1 3 2",
+      "2 1 3",
+      "1 2"
+    ],
+    "correct": 0,
+    "explanation": "פונקציית `async` רצה עד ה-`await` הראשון, ואז מחזירה שליטה לקוד שקרא לה. ההמשך (`3`) רץ רק אחרי שהקוד הסינכרוני (`2`) הסתיים."
+  },
+  {
+    "id": "q097",
+    "track": 10,
+    "concept": "10.1",
+    "band": 15,
+    "text": "שאלת ראיון מפורסמת. מה יודפס?",
+    "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+    "codeAnswers": true,
+    "answers": [
+      "3 3 3",
+      "0 1 2",
+      "0 0 0",
+      "undefined undefined undefined"
+    ],
+    "correct": 0,
+    "explanation": "ה-callbacks של `setTimeout` רצים רק אחרי שהלולאה הסתיימה. עם `var` יש משתנה `i` אחד משותף, ובסוף הלולאה ערכו 3. עם `let` כל סיבוב מקבל `i` משלו, והתוצאה הייתה 0 1 2."
+  },
+  {
+    "id": "q098",
+    "track": 10,
+    "concept": "10.3",
+    "band": 15,
+    "text": "כמו בתרגיל שטיפת הרכבים: מחכים שהמכונה תתפנה. מה יודפס, ובאיזה סדר?",
+    "code": "const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\nasync function wash() {\n  console.log(\"waiting\");\n  await delay(1000);\n  console.log(\"pay now\");\n}\nwash();\nconsole.log(\"car in line\");",
+    "answers": [
+      "waiting, car in line, pay now",
+      "waiting, pay now, car in line",
+      "car in line, waiting, pay now",
+      "waiting, pay now"
+    ],
+    "correct": 0,
+    "explanation": "`await delay(1000)` עוצר רק את הפונקציה `wash`, לא את כל התוכנית. בינתיים הקוד הראשי ממשיך ומדפיס `car in line`, ואחרי שנייה `wash` ממשיכה."
+  },
+  {
+    "id": "q100",
+    "track": 10,
+    "concept": "10.5",
+    "band": 15,
+    "text": "השאלה האחרונה. כך בערך שומר המשחק הזה את הניקוד שלך, כשאין אינטרנט. מה יודפס?",
+    "code": "async function save() {\n  try {\n    await Promise.reject(new Error(\"offline\"));\n    console.log(\"saved\");\n  } catch (e) {\n    console.log(\"failed:\", e.message);\n  }\n}\nsave();",
+    "codeAnswers": true,
+    "answers": [
+      "failed: offline",
+      "saved",
+      "saved failed: offline",
+      "Uncaught (in promise) Error: offline"
+    ],
+    "correct": 0,
+    "explanation": "`await` על Promise שנדחה זורק את השגיאה כאילו הייתה `throw`, ולכן `try`/`catch` רגיל תופס אותה. כך כותבים טיפול בשגיאות בקוד אסינכרוני."
   }
 ]
