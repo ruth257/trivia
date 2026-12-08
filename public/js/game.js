@@ -42,6 +42,27 @@ export function safeXP(answered) {
   return safe;
 }
 
+// Today's date in Israel as "YYYY-MM-DD": the Daily Challenge changes at midnight Israel time.
+export function israelDate(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(now);
+}
+
+// A repeatable random generator: the same seed (e.g. today's date) gives everyone
+// the same Daily Challenge questions, in the same order.
+export function seededRandom(seed) {
+  let h = 1779033703;
+  for (const ch of seed) {
+    h = Math.imul(h ^ ch.charCodeAt(0), 3432918353);
+    h = (h << 13) | (h >>> 19);
+  }
+  return () => {
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  };
+}
+
 export function shuffle(items, rand = Math.random) {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -63,6 +84,7 @@ export function pickQuestions(allQuestions, rand = Math.random) {
       ...q,
       answers: order.map((i) => q.answers[i]),
       correct: order.indexOf(q.correct),
+      order, // order[shownIndex] = original index, used by "Poll the Class"
     });
   }
   return picked;

@@ -30,11 +30,33 @@
           <li>הפרס הגדול: מקום ב-<bdi>Advanced Fullstack</bdi> בסמסטר הבא. <small>(לא רשמי. בכלל.)</small></li>
         </ul>
       </div>
+      <p class="player-line" data-player-line hidden>
+        שלום, <bdi data-player-name></bdi>!
+        <button class="link-btn" data-change-nickname>שינוי כינוי</button>
+      </p>
+      <p class="notice" data-welcome-notice hidden></p>
       <div class="menu">
         <button id="btn-play" class="btn btn-primary">🎬 עולים לשידור</button>
-        <button class="btn" disabled title="בקרוב">📅 האתגר היומי <small>(בקרוב)</small></button>
-        <button class="btn" disabled title="בקרוב">🏆 טבלת המובילים <small>(בקרוב)</small></button>
+        <button id="btn-daily" class="btn" disabled>📅 האתגר היומי</button>
+        <button id="btn-board" class="btn" disabled>🏆 טבלת המובילים</button>
       </div>
+      <p class="status" data-connection>מתחבר לאולפן…</p>
+    </section>
+
+    <!-- 1b. Nickname -->
+    <section id="screen-nickname" class="screen">
+      <h2>מי עולה לבמה?</h2>
+      <p>בחרו כינוי שיופיע בטבלת המובילים. אנחנו לא שומרים שום פרט מלבד הכינוי.</p>
+      <form class="nickname-form" data-nickname-form novalidate>
+        <label for="nickname-input">כינוי (2–16 תווים)</label>
+        <input id="nickname-input" name="nickname" type="text" minlength="2" maxlength="16"
+               autocomplete="off" dir="auto" required>
+        <p class="form-error" data-nickname-error role="alert"></p>
+        <div class="menu">
+          <button class="btn btn-primary" type="submit">🎤 זה אני</button>
+          <button class="btn" type="button" data-home>ביטול</button>
+        </div>
+      </form>
     </section>
 
     <!-- 2. Game -->
@@ -53,6 +75,7 @@
             <div class="timer" data-timer style="--p: 1"><span data-timer-text>30</span></div>
           </div>
 
+          <p class="mode-badge" data-mode-badge hidden>📅 האתגר היומי</p>
           <div class="question-box">
             <p class="question-text" data-question-text></p>
             <pre class="question-code" data-question-code hidden></pre>
@@ -69,7 +92,7 @@
           <div class="lifelines">
             <button class="btn lifeline" data-lifeline="deleteTwo"><code>rm -rf</code> שתיים</button>
             <button class="btn lifeline" data-lifeline="seniorDev">👴 שאל את הסניור</button>
-            <button class="btn lifeline" data-lifeline="poll" disabled title="בקרוב">📊 סקר הכיתה</button>
+            <button class="btn lifeline" data-lifeline="poll">📊 סקר הכיתה</button>
             <button class="btn btn-walk" data-walk>🚪 לפרוש</button>
           </div>
         </div>
@@ -96,8 +119,10 @@
         <pre class="debug-answer" data-debug-answer></pre>
         <p data-debug-explanation></p>
       </details>
+      <p class="status" data-save-status></p>
       <div class="menu">
         <button class="btn btn-primary" data-play-again>🔁 עוד ניסיון</button>
+        <button class="btn" data-open-board>🏆 טבלאות</button>
         <button class="btn" data-home>🏠 למסך הפתיחה</button>
       </div>
     </section>
@@ -110,8 +135,10 @@
         <span class="host-face">😮</span>
         <p class="host-line" dir="auto" data-walk-line></p>
       </div>
+      <p class="status" data-save-status></p>
       <div class="menu">
         <button class="btn btn-primary" data-play-again>🔁 עוד משחק</button>
+        <button class="btn" data-open-board>🏆 טבלאות</button>
         <button class="btn" data-home>🏠 למסך הפתיחה</button>
       </div>
     </section>
@@ -130,8 +157,24 @@
         <span class="host-face">🤩</span>
         <p class="host-line" dir="auto" data-win-line></p>
       </div>
+      <p class="status" data-save-status></p>
       <div class="menu">
         <button class="btn btn-primary" data-play-again>🔁 עוד משחק</button>
+        <button class="btn" data-open-board>🏆 טבלאות</button>
+        <button class="btn" data-home>🏠 למסך הפתיחה</button>
+      </div>
+    </section>
+    <!-- 6. Leaderboard -->
+    <section id="screen-board" class="screen">
+      <h2>🏆 טבלת המובילים</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" data-tab="all">כל הזמנים</button>
+        <button class="tab" role="tab" data-tab="today">האתגר של היום</button>
+        <button class="tab" role="tab" data-tab="shame">💀 היכל הבושה</button>
+      </div>
+      <p class="board-caption" data-board-caption></p>
+      <ol class="board" data-board></ol>
+      <div class="menu">
         <button class="btn" data-home>🏠 למסך הפתיחה</button>
       </div>
     </section>

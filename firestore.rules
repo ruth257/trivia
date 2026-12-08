@@ -122,12 +122,15 @@ service cloud.firestore {
 
       allow delete: if false;
 
+      function bumped(key) {
+        return request.resource.data.get(key, 0) == resource.data.get(key, 0) + 1;
+      }
+
       function oneIncrement() {
         let changed = request.resource.data.diff(resource.data).affectedKeys();
-        let key = changed.toList()[0];
         return changed.size() == 1
           && changed.hasOnly(['a', 'b', 'c', 'd'])
-          && request.resource.data[key] == resource.data.get(key, 0) + 1;
+          && (bumped('a') || bumped('b') || bumped('c') || bumped('d'));
       }
     }
   }
