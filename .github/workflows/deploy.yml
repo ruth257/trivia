@@ -1,4 +1,5 @@
-# Publishes the game to Firebase Hosting (and the Firestore rules) on every push to the main branch.
+# Publishes the game to Firebase Hosting on every push to the main branch.
+# Firestore rules are published by hand in the Firebase console (paste firestore.rules, then Publish).
 # Needs one repository secret: FIREBASE_SERVICE_ACCOUNT (the JSON key of a Firebase service account).
 name: Deploy to Firebase
 
@@ -44,11 +45,11 @@ jobs:
           npx -y firebase-tools@14 hosting:sites:get "$SITE" --project fullstucktionaire \
             || npx -y firebase-tools@14 hosting:sites:create "$SITE" --project fullstucktionaire --non-interactive
 
-      - name: Deploy hosting and rules
+      - name: Deploy hosting
         if: steps.secret.outputs.ok == 'true'
         env:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
-        run: npx -y firebase-tools@14 deploy --only hosting,firestore:rules --project fullstucktionaire --non-interactive
+        run: npx -y firebase-tools@14 deploy --only hosting --project fullstucktionaire --non-interactive
 
       - name: Remove the key file
         if: always()
