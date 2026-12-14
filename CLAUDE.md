@@ -1,8 +1,9 @@
 # CLAUDE.md: standing instructions for this repo
 
 ## Project
-"Who Wants to Be a Fullstucktionaire?", a quiz-show trivia game on the course material, built for a
-fullstack course assignment. The spec is `PRD.md`, and the topic structure is `docs/course-map.md`. Read both before any feature work.
+"ארץ עיר", a simple solo web version of the Israeli word game (חי · צומח · דומם · ארץ · עיר), built for a
+fullstack course assignment. The spec is `PRD.md`. Read it before any feature work. Keep the game simple:
+when in doubt, leave a feature out.
 
 ## Stack rules
 - Plain HTML, CSS and JavaScript (ES modules) in `public/`. No frameworks, no bundler, no build step.
@@ -16,17 +17,16 @@ fullstack course assignment. The spec is `PRD.md`, and the topic structure is `d
 - Every Firestore write must be allowed by `firestore.rules`. When a data shape changes, update the
   rules and `firestore.indexes.json` in the same commit.
 - Never commit service-account keys or other secrets. (The Firebase web config is public by design and may be committed.)
+- Render player input (nicknames, words) with `textContent`, never `innerHTML`.
 
 ## Language & layout
-- UI text in Hebrew, `<html lang="he" dir="rtl">`. All code, error messages and JS terms are wrapped in
-  `<code>`/`<pre>` (forced LTR) or `<bdi>`.
-- If a mixed Hebrew/English line doesn't read cleanly on mobile, switch that component to English.
+- UI text in Hebrew, `<html lang="he" dir="rtl">`. Nicknames go in `<bdi>`.
 - Mobile-first: test at 360px wide and on desktop. Touch targets ≥ 44px. Respect `prefers-reduced-motion`.
 
 ## Content
-- Every question in `public/data/questions.json` has a `concept` id that exists in `docs/course-map.md`.
-- At least 70% of questions are scenarios or code-reading, not definitions. Wrong answers are plausible mistakes.
-- Max Prompt is an original character. Don't use the name, likeness, logo, music or assets of any real show or person.
+- The word list is `public/data/words.json`, keyed by letter, then category (`animal`, `plant`, `object`,
+  `country`, `city`). Words are stored normalized (no niqqud, final letters as written in normal spelling).
+- The list gives a bonus, not a verdict: a listed word scores 10, an unlisted word with the right letter 5.
 
 ## Workflow
 - Develop on branch `claude/zealous-turing-afhhph`. Commit small and often, with clear messages.

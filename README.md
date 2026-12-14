@@ -1,19 +1,14 @@
-# Who Wants to Be a Fullstucktionaire? 🎤
+# ארץ עיר 🔤
 
-A late-night, live-broadcast quiz show about our fullstack course. Climb 15 rungs of a developer's career,
-from `console.log("Hello World")` to the grand prize: an (unofficial!) acceptance letter to next semester's
-**Advanced Fullstack**. Answer wrong and your stack crashes with a random JS error, and your crash goes on the
-**Hall of Shame** forever.
+The classic Israeli word game, solo, in the browser. A random Hebrew letter is drawn, and you have **60 seconds**
+to write a word starting with it in each category: **חי · צומח · דומם · ארץ · עיר**.
 
-Your host: **Max Prompt**. *"Lock it in?"*
+## Scoring
+- **10**: the word starts with the letter and is in our word list
+- **5**: the word starts with the letter but isn't in the list (we can't know every word, so it still counts)
+- **0**: wrong letter or empty
 
-## Features
-- 15-question ladder with 💾 **Saved to Git** checkpoints at Q5 and Q10
-- Lifelines: **Delete Two**, **Ask the Senior Dev**, **Poll the Class** (real answers from other players)
-- **Daily Challenge**: the same 15 questions for everyone, one attempt per day
-- Leaderboards: All-time · Today · Hall of Shame
-- **Study Hall**: the course restructured into short W3Schools-style lessons; every crash links to one
-- Works on desktop and mobile
+Your score goes to the shared leaderboard (today and all-time), together with the words you played.
 
 ## Tech
 - Plain HTML, CSS and JavaScript (`public/`)
@@ -25,9 +20,16 @@ Your host: **Max Prompt**. *"Lock it in?"*
 |---|---|
 | `PRD.md` | Product requirements (approved plan) |
 | `CLAUDE.md` | Standing instructions for the coding agent |
-| `docs/course-map.md` | The course, restructured into 10 tracks |
 | `public/` | The game |
+| `public/data/words.json` | The word list |
 | `firebase.json`, `firestore.rules`, `firestore.indexes.json` | Firebase configuration |
+| `tests/` | Security rules tests (Firestore emulator) |
+
+## Run locally
+```bash
+python3 -m http.server -d public
+```
+Then open http://localhost:8000.
 
 ## Live game
 _Link coming after deployment._
@@ -36,4 +38,5 @@ _Link coming after deployment._
 The only thing stored about a player is the nickname they choose. No email, no real name, no tracking.
 
 ## Credits
-Built for the Fullstack course at Bar-Ilan University with Claude Code.
+Built for the Fullstack course at Bar-Ilan University with Claude Code. The project started as a quiz show; that
+version is in the Git history.
