@@ -35,11 +35,14 @@ jobs:
         if: steps.secret.outputs.ok == 'true'
         run: node tests/game.test.mjs
 
-      - name: Create the eretz-ir site (first run only)
+      - name: Create the Hosting site named in firebase.json (first run only)
         if: steps.secret.outputs.ok == 'true'
         env:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
-        run: npx -y firebase-tools@14 hosting:sites:get eretz-ir --project fullstucktionaire || npx -y firebase-tools@14 hosting:sites:create eretz-ir --project fullstucktionaire --non-interactive
+        run: |
+          SITE=$(node -p "require('./firebase.json').hosting.site")
+          npx -y firebase-tools@14 hosting:sites:get "$SITE" --project fullstucktionaire \
+            || npx -y firebase-tools@14 hosting:sites:create "$SITE" --project fullstucktionaire --non-interactive
 
       - name: Deploy hosting and rules
         if: steps.secret.outputs.ok == 'true'

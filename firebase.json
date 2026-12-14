@@ -4,7 +4,7 @@
     "indexes": "firestore.indexes.json"
   },
   "hosting": {
-    "site": "eretz-ir",
+    "site": "eretz-ir-game",
     "public": "public",
     "ignore": [
       "firebase.json",
