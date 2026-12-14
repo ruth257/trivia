@@ -32,7 +32,9 @@ python3 -m http.server -d public
 Then open http://localhost:8000.
 
 ## Live game
-_Link coming after deployment._
+👉 **https://erez-ir.web.app**
+
+Every push to the main branch redeploys the game automatically (`.github/workflows/deploy.yml`).
 
 ## Privacy
 The only thing stored about a player is the nickname they choose. No email, no real name, no tracking.
