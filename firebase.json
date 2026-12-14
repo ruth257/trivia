@@ -4,13 +4,23 @@
     "indexes": "firestore.indexes.json"
   },
   "hosting": {
+    "site": "eretz-ir",
     "public": "public",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "cleanUrls": true,
     "headers": [
       {
         "source": "**/*.@(js|css|json|svg)",
-        "headers": [{ "key": "Cache-Control", "value": "max-age=300" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "max-age=300"
+          }
+        ]
       }
     ]
   }
