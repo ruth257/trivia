@@ -3,204 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Who Wants to Be a Fullstucktionaire?</title>
-  <meta name="claude:search" content="A Hebrew-language TV quiz show game about JavaScript and fullstack course material. Players climb a 15-question career ladder with a countdown timer, lock in answers, use lifelines and crash with fake JS errors on wrong answers. Dark navy and teal studio look with a host character. Similar to classic million-prize quiz shows.">
-  <meta name="description" content="שידור חי של שעשועון הטריוויה של קורס הפולסטאק.">
+  <title>ארץ עיר</title>
+  <meta name="description" content="חי, צומח, דומם, ארץ, עיר: המשחק הקלאסי, בדפדפן, עם טבלת מובילים משותפת.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="studio" aria-hidden="true">
-    <div class="led-wall"><div class="code-rain" data-code-rain></div></div>
-    <div class="spot spot-1"></div>
-    <div class="spot spot-2"></div>
-    <div class="spot spot-3"></div>
-    <div class="floor"></div>
-    <svg class="audience" data-audience viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice"></svg>
-    <div class="grain"></div>
-    <div class="vignette"></div>
-  </div>
-  <div class="on-air" aria-hidden="true" dir="ltr">
-    <span class="on-air-dot">●</span> ON AIR <span class="clock" data-clock></span>
-    <span class="viewers" data-viewers hidden></span>
-  </div>
-
   <main id="app">
-    <!-- 1. Welcome -->
-    <section id="screen-welcome" class="screen active">
-      <h1 class="show-title" dir="ltr">Who Wants to Be a<br><span class="title-accent">Fullstucktionaire?</span></h1>
-      <div class="host-card host-card--intro">
-        <div class="host-face host-face--big" data-host-face data-mood="smug"></div>
-        <p class="host-line" dir="auto" data-host-line></p>
-      </div>
-      <div class="rules">
+    <!-- 1. Opening -->
+    <section id="screen-home" class="screen active">
+      <h1 class="title">ארץ עיר</h1>
+      <p class="subtitle">חי · צומח · דומם · ארץ · עיר</p>
+      <div class="card">
         <h2>איך משחקים</h2>
         <ul>
-          <li>15 שאלות על חומר הקורס, מהקלה לקשה. לכל שאלה 30 שניות.</li>
-          <li>בשאלות 5 ו-10 הניקוד <strong>נשמר ב-Git</strong>, ואף קריסה כבר לא תיקח אותו.</li>
-          <li>תשובה שגויה? המחסנית קורסת, וחוזרים ל-commit האחרון.</li>
-          <li>שלושה גלגלי הצלה, כל אחד פעם אחת. אפשר גם לפרוש בכל רגע עם מה שצברת.</li>
-          <li>הפרס הגדול: מקום ב-<bdi>Advanced Fullstack</bdi> בסמסטר הבא. <small>(לא רשמי. בכלל.)</small></li>
+          <li>המשחק מגריל אות. יש לך <strong>60 שניות</strong> לכתוב מילה שמתחילה בה בכל אחת מ-5 הקטגוריות.</li>
+          <li>מילה שנמצאת ברשימת המילים שלנו: <strong>10 נקודות</strong>. מילה נכונה שאינה ברשימה: <strong>5</strong>. אות לא נכונה או שדה ריק: <strong>0</strong>.</li>
+          <li>הניקוד והמילים שלך נכנסים לטבלת המובילים, כך שכולם רואים מה כתבת.</li>
         </ul>
       </div>
-      <p class="player-line" data-player-line hidden>
-        שלום, <bdi data-player-name></bdi>!
-        <button class="link-btn" data-change-nickname>שינוי כינוי</button>
-      </p>
-      <p class="notice" data-welcome-notice hidden></p>
-      <div class="menu">
-        <button id="btn-play" class="btn btn-primary">🎬 עולים לשידור</button>
-        <button id="btn-daily" class="btn" disabled>📅 האתגר היומי</button>
-        <button id="btn-board" class="btn" disabled>🏆 טבלת המובילים</button>
-        <a class="btn" href="learn.html">📚 Study Hall</a>
-      </div>
-      <p class="status" data-connection>מתחבר לאולפן…</p>
-    </section>
-
-    <!-- 1b. Nickname -->
-    <section id="screen-nickname" class="screen">
-      <h2>מי עולה לבמה?</h2>
-      <p>בחרו כינוי שיופיע בטבלת המובילים. אנחנו לא שומרים שום פרט מלבד הכינוי.</p>
-      <form class="nickname-form" data-nickname-form novalidate>
-        <label for="nickname-input">כינוי (2–16 תווים)</label>
-        <input id="nickname-input" name="nickname" type="text" minlength="2" maxlength="16"
-               autocomplete="off" dir="auto" required>
-        <p class="form-error" data-nickname-error role="alert"></p>
-        <div class="menu">
-          <button class="btn btn-primary" type="submit">🎤 זה אני</button>
-          <button class="btn" type="button" data-home>ביטול</button>
-        </div>
+      <form id="nickname-form" class="card nickname" novalidate>
+        <label for="nickname">הכינוי שלך</label>
+        <input id="nickname" maxlength="16" autocomplete="nickname" placeholder="2 עד 16 תווים" required>
+        <p class="error" id="nickname-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">▶ התחל משחק</button>
       </form>
+      <button class="btn" id="btn-board" type="button">🏆 טבלת המובילים</button>
+      <p class="status" id="connection">מתחבר…</p>
     </section>
 
     <!-- 2. Game -->
     <section id="screen-game" class="screen">
-      <div class="progress-bar">
-        <span>שאלה <span data-qnum></span>/15</span>
-        <bdi class="progress-rung" data-rung></bdi>
-        <bdi dir="ltr"><span data-xp-now>0</span> XP</bdi>
+      <div class="game-top">
+        <div class="letter" id="letter" aria-live="polite"></div>
+        <div class="timer" id="timer" role="timer" aria-label="שניות שנותרו"></div>
       </div>
-
-      <div class="lower-third" dir="ltr" aria-hidden="true">
-        <span class="lt-live">LIVE</span>
-        <bdi class="lt-name" data-lt-name></bdi>
-        <span class="lt-rung" data-lt-rung></span>
-        <span class="lt-xp" data-lt-xp></span>
-      </div>
-
-      <div class="game-layout">
-        <div class="game-main">
-          <div class="host-card host-card--small">
-            <div class="host-face" data-host-face data-mood="smug"></div>
-            <p class="host-line" dir="auto" data-host-line></p>
-            <div class="timer" data-timer style="--p: 1"><span data-timer-text>30</span></div>
-          </div>
-
-          <p class="mode-badge" data-mode-badge hidden>📅 האתגר היומי</p>
-          <div class="question-box">
-            <p class="question-text" data-question-text></p>
-            <pre class="question-code" data-question-code hidden></pre>
-          </div>
-
-          <div class="answers" data-answers></div>
-
-          <div class="lock-bar" data-lock-bar hidden>
-            <span class="lock-text">Lock it in?</span>
-            <button class="btn btn-primary" data-lock-yes>🔒 נעל</button>
-            <button class="btn" data-lock-no>ביטול</button>
-          </div>
-
-          <div class="lifelines">
-            <button class="btn lifeline" data-lifeline="deleteTwo"><code>rm -rf</code> שתיים</button>
-            <button class="btn lifeline" data-lifeline="seniorDev">👴 שאל את הסניור</button>
-            <button class="btn lifeline" data-lifeline="poll">📊 סקר הכיתה</button>
-            <button class="btn btn-walk" data-walk>🚪 לפרוש</button>
-          </div>
-        </div>
-
-        <aside class="ladder" aria-label="סולם הקריירה">
-          <ol data-ladder reversed></ol>
-        </aside>
-      </div>
+      <form id="answers-form" class="answers" autocomplete="off" novalidate></form>
     </section>
 
-    <!-- 3. Crash -->
-    <section id="screen-crash" class="screen screen--crash">
-      <pre class="crash-error" data-crash-error></pre>
-      <div class="host-card">
-        <div class="host-face host-face--big" data-mood="deadpan"></div>
-        <p class="host-line" dir="auto" data-crash-line></p>
-      </div>
-      <p class="result-xp">חזרת ל-commit האחרון: <bdi dir="ltr"><span data-crash-xp></span> XP</bdi></p>
-      <p class="git-reset" data-git-reset dir="ltr"></p>
-      <details class="debug">
-        <summary>📖 Debug this</summary>
-        <p class="debug-question" data-debug-question></p>
-        <p>התשובה הנכונה:</p>
-        <pre class="debug-answer" data-debug-answer></pre>
-        <p data-debug-explanation></p>
-        <a class="btn" data-lesson-link href="learn.html">📚 לשיעור המלא ב-Study Hall</a>
-      </details>
-      <p class="status" data-save-status></p>
+    <!-- 3. Results -->
+    <section id="screen-results" class="screen">
+      <h2 class="result-title">האות: <span class="letter-inline" id="result-letter"></span></h2>
+      <table class="results">
+        <tbody id="results-body"></tbody>
+      </table>
+      <p class="total">סך הכול: <strong id="result-total"></strong> מתוך 50</p>
+      <p class="status" id="save-status"></p>
       <div class="menu">
-        <button class="btn btn-primary" data-play-again>🔁 עוד ניסיון</button>
-        <button class="btn" data-open-board>🏆 טבלאות</button>
-        <button class="btn" data-home>🏠 למסך הפתיחה</button>
+        <button class="btn btn-primary" id="btn-again" type="button">🔁 משחק נוסף</button>
+        <button class="btn" id="btn-results-board" type="button">🏆 טבלת המובילים</button>
       </div>
     </section>
 
-    <!-- 4. Walk away -->
-    <section id="screen-walk" class="screen">
-      <h2>🚪 פרשת עם הנקודות</h2>
-      <p class="result-xp"><bdi dir="ltr"><span data-walk-xp></span> XP</bdi></p>
-      <div class="host-card">
-        <div class="host-face host-face--big" data-mood="impressed"></div>
-        <p class="host-line" dir="auto" data-walk-line></p>
-      </div>
-      <p class="status" data-save-status></p>
-      <div class="menu">
-        <button class="btn btn-primary" data-play-again>🔁 עוד משחק</button>
-        <button class="btn" data-open-board>🏆 טבלאות</button>
-        <button class="btn" data-home>🏠 למסך הפתיחה</button>
-      </div>
-    </section>
-
-    <!-- 5. Victory -->
-    <section id="screen-win" class="screen screen--win">
-      <pre class="build-log" data-build-log dir="ltr"></pre>
-      <div class="letter" data-letter hidden>
-        <p class="letter-small">CONGRATULATIONS,</p>
-        <p class="letter-name" data-letter-name dir="ltr"></p>
-        <p>You have been <strong>ACCEPTED</strong> to</p>
-        <p class="letter-course">✨ ADVANCED FULLSTACK ✨</p>
-        <p class="letter-small">Next Semester · Seat Reserved</p>
-      </div>
-      <div class="host-card">
-        <div class="host-face host-face--big" data-mood="ecstatic"></div>
-        <p class="host-line" dir="auto" data-win-line></p>
-      </div>
-      <p class="status" data-save-status></p>
-      <div class="menu">
-        <button class="btn btn-primary" data-play-again>🔁 עוד משחק</button>
-        <button class="btn" data-open-board>🏆 טבלאות</button>
-        <button class="btn" data-home>🏠 למסך הפתיחה</button>
-      </div>
-    </section>
-    <!-- 6. Leaderboard -->
+    <!-- 4. Leaderboard -->
     <section id="screen-board" class="screen">
       <h2>🏆 טבלת המובילים</h2>
       <div class="tabs" role="tablist">
-        <button class="tab active" role="tab" data-tab="all">כל הזמנים</button>
-        <button class="tab" role="tab" data-tab="today">האתגר של היום</button>
-        <button class="tab" role="tab" data-tab="shame">💀 היכל הבושה</button>
+        <button class="tab active" role="tab" data-tab="today" type="button">היום</button>
+        <button class="tab" role="tab" data-tab="all" type="button">כל הזמנים</button>
       </div>
-      <p class="board-caption" data-board-caption></p>
-      <ol class="board" data-board></ol>
+      <ol class="board" id="board"></ol>
       <div class="menu">
-        <button class="btn" data-home>🏠 למסך הפתיחה</button>
+        <button class="btn btn-primary" id="btn-board-play" type="button">▶ משחק</button>
+        <button class="btn" id="btn-board-home" type="button">🏠 מסך הפתיחה</button>
       </div>
     </section>
   </main>
-
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

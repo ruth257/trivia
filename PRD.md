@@ -24,8 +24,8 @@ shared leaderboard. One round takes about a minute and a half.
 | 4 | Leaderboard | Two tabs: **היום** (today's best rounds) and **כל הזמנים** (each player's best score), with your own row highlighted |
 
 ### 3. Rules and scoring
-- **The letter:** drawn at random from the letters that have enough words in every category (at least 8 per
-  category in the word list). Final letter forms (ך ם ן ף ץ) are not drawn.
+- **The letter:** drawn at random from the letters that have enough words in the list: at least 8 animals, plants
+  and objects, 2 countries and 4 cities. That's 19 letters (not ה, ו, ז). Final letter forms (ך ם ן ף ץ) are not drawn.
 - **Checking an answer:** the answer is normalized: trim spaces, remove niqqud and punctuation, and treat a final
   letter as its regular form. A word with the wrong first letter, or an empty field, scores 0. **The word list gives
   a bonus; it is not the judge.** A list can never hold every real animal, plant or object, so a real word is never
@@ -43,8 +43,8 @@ shared leaderboard. One round takes about a minute and a half.
 - `public/data/words.json`: `{ "א": { "animal": [...], "plant": [...], "object": [...], "country": [...], "city": [...] }, ... }`.
 - **Countries:** every country in Hebrew, including common spelling variants (for example ארה"ב / ארצות הברית).
 - **Cities:** Israeli cities and towns, plus well-known world cities.
-- **Animals, plants and objects:** common words a student would write, 20–40 per category **for each letter**.
-- Total: about 3,000 words (about 50 KB), loaded once.
+- **Animals, plants and objects:** common words a student would write, about 10–35 per category **for each letter**.
+- Total: about 1,600 words (about 23 KB), loaded once. It grows as missing words are reported.
 - I write the lists, and a validation script checks them (unique entries, the first letter matches, already
   normalized). **You skim them once** and tell me what's missing or wrong. A missing word isn't a disaster: it still scores 5.
 

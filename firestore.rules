@@ -1,9 +1,9 @@
 rules_version = '2';
 
-// Security rules for "Who Wants to Be a Fullstucktionaire?"
+// Security rules for "ארץ עיר".
 // - Every read and write requires (anonymous) sign-in.
 // - Players can only write their own data.
-// - Scores and daily results are append-only and must be valid ladder values.
+// - Rounds (scores) are append-only, with a whitelisted shape and a valid score.
 // - The only personal data stored is a nickname.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -16,122 +16,76 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
-    // Every XP value a player can end a game with.
-    function ladder() {
-      return [0, 100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000,
-              32000, 64000, 125000, 250000, 500000, 1000000];
-    }
-
-    function validXP(x) {
-      return x is int && x in ladder();
+    // 5 categories × 0, 5 or 10 points: a multiple of 5 from 0 to 50.
+    function validScore(s) {
+      return s is int && s >= 0 && s <= 50 && s % 5 == 0;
     }
 
     function validNickname(n) {
       return n is string && n.size() >= 2 && n.size() <= 16;
     }
 
-    function validReachedQ(q) {
-      return q is int && q >= 0 && q <= 15;
+    function validWord(w) {
+      return w is string && w.size() <= 20;
     }
 
-    function validOutcome(o) {
-      return o in ['win', 'walk', 'crash', 'timeout'];
+    // Exactly the 5 categories, each a short string (an empty string is a skipped category).
+    function validWords(w) {
+      return w is map
+        && w.keys().hasOnly(['animal', 'plant', 'object', 'country', 'city'])
+        && w.keys().hasAll(['animal', 'plant', 'object', 'country', 'city'])
+        && validWord(w.animal) && validWord(w.plant) && validWord(w.object)
+        && validWord(w.country) && validWord(w.city);
     }
 
-    // ---------- users/{uid}: profile + best score ----------
+    function hebrewLetter(l) {
+      return l in ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י', 'כ',
+                   'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ', 'ק', 'ר', 'ש', 'ת'];
+    }
+
+    // users/{uid}: nickname, bestScore, gamesPlayed, createdAt
     match /users/{uid} {
       allow read: if signedIn();
 
       allow create: if isOwner(uid)
-        && request.resource.data.keys().hasOnly(['nickname', 'createdAt', 'bestXP', 'gamesPlayed'])
+        && request.resource.data.keys().hasOnly(['nickname', 'bestScore', 'gamesPlayed', 'createdAt'])
+        && request.resource.data.keys().hasAll(['nickname', 'bestScore', 'gamesPlayed', 'createdAt'])
         && validNickname(request.resource.data.nickname)
-        && request.resource.data.bestXP == 0
+        && request.resource.data.bestScore == 0
         && request.resource.data.gamesPlayed == 0
         && request.resource.data.createdAt == request.time;
 
+      // Change the nickname, or record a finished round: the best score never goes down,
+      // and the game count goes up by at most one at a time.
       allow update: if isOwner(uid)
-        && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['nickname', 'bestXP', 'gamesPlayed'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nickname', 'bestScore', 'gamesPlayed'])
         && validNickname(request.resource.data.nickname)
-        && validXP(request.resource.data.bestXP)
-        && request.resource.data.bestXP >= resource.data.bestXP
-        && request.resource.data.gamesPlayed in
-             [resource.data.gamesPlayed, resource.data.gamesPlayed + 1];
+        && validScore(request.resource.data.bestScore)
+        && request.resource.data.bestScore >= resource.data.bestScore
+        && request.resource.data.gamesPlayed is int
+        && (request.resource.data.gamesPlayed == resource.data.gamesPlayed
+            || request.resource.data.gamesPlayed == resource.data.gamesPlayed + 1);
 
       allow delete: if false;
     }
 
-    // ---------- scores/{id}: every finished game (feeds the Hall of Shame) ----------
-    match /scores/{id} {
+    // scores/{id}: one finished round. Create only: never edited or deleted.
+    match /scores/{scoreId} {
       allow read: if signedIn();
 
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(
-             ['uid', 'nickname', 'mode', 'xp', 'reachedQ', 'outcome', 'errorMsg', 'xpLost', 'createdAt'])
-        && request.resource.data.keys().hasAll(
-             ['uid', 'nickname', 'mode', 'xp', 'reachedQ', 'outcome', 'xpLost', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'nickname', 'letter', 'score', 'words', 'date', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'nickname', 'letter', 'score', 'words', 'date', 'createdAt'])
         && request.resource.data.uid == request.auth.uid
         && validNickname(request.resource.data.nickname)
-        && request.resource.data.mode in ['classic', 'daily']
-        && validXP(request.resource.data.xp)
-        && validReachedQ(request.resource.data.reachedQ)
-        && validOutcome(request.resource.data.outcome)
-        && request.resource.data.get('errorMsg', '') is string
-        && request.resource.data.get('errorMsg', '').size() <= 200
-        && request.resource.data.xpLost is int
-        && request.resource.data.xpLost >= 0
-        && request.resource.data.xpLost <= 1000000
-        && request.resource.data.createdAt == request.time;
-
-      allow update, delete: if false;
-    }
-
-    // ---------- daily/{date}_{uid}: one Daily Challenge attempt per player per day ----------
-    match /daily/{docId} {
-      allow read: if signedIn();
-
-      allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(
-             ['uid', 'nickname', 'date', 'xp', 'reachedQ', 'outcome', 'createdAt'])
-        && request.resource.data.uid == request.auth.uid
+        && hebrewLetter(request.resource.data.letter)
+        && validScore(request.resource.data.score)
+        && validWords(request.resource.data.words)
         && request.resource.data.date is string
-        && request.resource.data.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
-        && docId == request.resource.data.date + '_' + request.auth.uid
-        && validNickname(request.resource.data.nickname)
-        && validXP(request.resource.data.xp)
-        && validReachedQ(request.resource.data.reachedQ)
-        && validOutcome(request.resource.data.outcome)
+        && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
         && request.resource.data.createdAt == request.time;
 
-      // No second attempt: the document already exists, and updates are blocked.
       allow update, delete: if false;
-    }
-
-    // ---------- questionStats/{qid}: answer counters for "Poll the Class" ----------
-    match /questionStats/{qid} {
-      allow read: if signedIn();
-
-      // First answer ever: exactly one counter, set to 1.
-      allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['a', 'b', 'c', 'd'])
-        && request.resource.data.keys().size() == 1
-        && request.resource.data[request.resource.data.keys()[0]] == 1;
-
-      // Later answers: exactly one counter goes up by exactly 1.
-      allow update: if signedIn() && oneIncrement();
-
-      allow delete: if false;
-
-      function bumped(key) {
-        return request.resource.data.get(key, 0) == resource.data.get(key, 0) + 1;
-      }
-
-      function oneIncrement() {
-        let changed = request.resource.data.diff(resource.data).affectedKeys();
-        return changed.size() == 1
-          && changed.hasOnly(['a', 'b', 'c', 'd'])
-          && (bumped('a') || bumped('b') || bumped('c') || bumped('d'));
-      }
     }
   }
 }

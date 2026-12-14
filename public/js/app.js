@@ -1,58 +1,50 @@
-// UI: screens, timer, lock-in, the reveal, and the connection to Firebase.
+// The page: screens, nickname, the 60-second round, results and leaderboards.
 import {
-  LADDER, RUNGS, TOTAL_QUESTIONS, QUESTION_TIME,
-  pickQuestions, createGame, currentQuestion, currentXP, safeXP,
-  submitAnswer, timeOut, walkAway, isSafePoint, useDeleteTwo, useSeniorDev,
-  israelDate, seededRandom,
+  CATEGORIES,
+  ROUND_SECONDS,
+  MAX_WORD_LENGTH,
+  buildIndex,
+  drawLetter,
+  scoreRound,
+  exampleWord,
+  israelDate,
 } from "./game.js";
-import { randomCrashError } from "./crash.js";
-import { line, MAX_SVG } from "./host.js";
-import { buildStudio, setViewers, confetti } from "./studio.js";
-import { renderInline } from "./text.js";
 
-const LETTERS = ["A", "B", "C", "D"];
-const REVEAL_PAUSE = 1500; // ms of suspense before the answer is revealed
-const AFTER_REVEAL = 1400; // ms to look at the result before moving on
-const POLL_MIN_ANSWERS = 5; // below this, "Poll the Class" isn't used up
+const $ = (id) => document.getElementById(id);
 
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-const formatXP = (xp) => xp.toLocaleString("en-US");
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const STATUS_TEXT = {
+  listed: "✓ ברשימה",
+  unlisted: "? לא ברשימה שלנו",
+  wrong: "✗ אות לא נכונה",
+  empty: "— ריק",
+};
 
-let allQuestions = [];
-let game = null;
-let mode = "classic"; // "classic" | "daily"
-let dailyDate = null;
-let selected = null; // answer index waiting for "Lock it in?"
-let timerId = null;
-let timeLeft = QUESTION_TIME;
-let busy = false; // true during the reveal, so clicks are ignored
-
-// Firebase state. fb stays null if Firebase can't load; the game then plays offline.
-let fb = null;
+let words = null; // public/data/words.json
+let index = null; // buildIndex(words)
+let fb = null; // the firebase.js module, or null when offline
 let user = null;
 let profile = null;
-let afterNickname = null; // what to do once the player has chosen a nickname
+let nickname = "";
 
-// ---------- helpers ----------
+let letter = "";
+let secondsLeft = 0;
+let timerId = null;
+let roundOver = true;
+let ready = null; // resolves once the word list is loaded and Firebase has connected (or failed)
+
+// ---------- small helpers ----------
 
 function showScreen(name) {
-  $$(".screen").forEach((s) => s.classList.toggle("active", s.id === `screen-${name}`));
+  document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === `screen-${name}`));
   window.scrollTo(0, 0);
 }
 
-function hostSay(kind, mood, vars) {
-  const text = line(kind, vars);
-  $$("[data-host-line]").forEach((el) => renderInline(el, text));
-  $$("[data-host-face]").forEach((el) => (el.dataset.mood = mood));
-}
-
+// localStorage can be blocked (private mode, sandboxes): the game works without it.
 function storageGet(key) {
   try {
     return localStorage.getItem(key);
   } catch {
-    return null; // storage can be blocked (private mode, embedded previews)
+    return null;
   }
 }
 
@@ -60,558 +52,270 @@ function storageSet(key, value) {
   try {
     localStorage.setItem(key, value);
   } catch {
-    // ignore: nothing important depends on it
+    // ignore
   }
 }
 
-const nickname = () => profile?.nickname ?? "Contestant";
+// ---------- nickname & start ----------
 
-// Studio mood: lights, audience and camera react to these body classes.
-const MOODS = ["lock-in", "suspense", "low-time", "crashed", "celebrate"];
-function setMood(...moods) {
-  document.body.classList.remove(...MOODS);
-  document.body.classList.add(...moods);
-}
-
-// ---------- ladder ----------
-
-function renderLadder() {
-  const list = $("[data-ladder]");
-  list.replaceChildren();
-  for (let i = TOTAL_QUESTIONS - 1; i >= 0; i--) {
-    const li = document.createElement("li");
-    const qNum = i + 1;
-    if (isSafePoint(qNum)) li.classList.add("safe");
-    if (qNum === TOTAL_QUESTIONS) li.classList.add("grand");
-    if (qNum <= game.answered) li.classList.add("done");
-    if (qNum === game.answered + 1 && !game.over) li.classList.add("current");
-
-    const name = document.createElement("bdi");
-    name.className = "rung-name";
-    name.textContent = (isSafePoint(qNum) ? "💾 " : "") + RUNGS[i];
-    const xp = document.createElement("bdi");
-    xp.className = "rung-xp";
-    xp.textContent = formatXP(LADDER[i]);
-    li.append(name, xp);
-    list.append(li);
-  }
-}
-
-// ---------- question ----------
-
-function renderQuestion() {
-  const q = currentQuestion(game);
-  selected = null;
-  $("[data-lock-bar]").hidden = true;
-
-  $("[data-qnum]").textContent = game.answered + 1;
-  $("[data-rung]").textContent = RUNGS[game.answered];
-  $("[data-xp-now]").textContent = formatXP(currentXP(game.answered));
-  $("[data-mode-badge]").hidden = mode !== "daily";
-
-  renderInline($("[data-question-text]"), q.text);
-  const codeEl = $("[data-question-code]");
-  codeEl.hidden = !q.code;
-  codeEl.textContent = q.code ?? "";
-
-  const answersEl = $("[data-answers]");
-  answersEl.replaceChildren();
-  q.answers.forEach((answer, i) => {
-    const btn = document.createElement("button");
-    btn.className = "answer";
-    btn.dataset.index = i;
-    const letter = document.createElement("span");
-    letter.className = "answer-letter";
-    letter.textContent = LETTERS[i];
-    const label = document.createElement(q.codeAnswers ? "code" : "span");
-    label.className = "answer-label";
-    label.textContent = answer;
-    btn.append(letter, label);
-    btn.addEventListener("click", () => selectAnswer(i));
-    answersEl.append(btn);
-  });
-
-  $$("[data-lifeline]").forEach((btn) => {
-    const name = btn.dataset.lifeline;
-    btn.disabled = game.lifelines[name] || (name === "poll" && !fb);
-  });
-  $("[data-walk]").disabled = false;
-
-  renderLadder();
-  $("[data-lt-name]").textContent = nickname();
-  $("[data-lt-rung]").textContent = RUNGS[game.answered];
-  $("[data-lt-xp]").textContent = `${formatXP(currentXP(game.answered))} XP`;
-
-  const qNum = game.answered + 1;
-  const main = $(".game-main");
-  main.classList.remove("hard");
-  if (qNum >= 11) {
-    void main.offsetWidth; // restart the camera push-in animation
-    main.classList.add("hard");
-  }
-  setMood();
-  if (game.answered === 0) hostSay("intro", "smug");
-  else if (qNum === 11) hostSay("hard", "nervous");
-  else if (game.answered % 4 === 0) hostSay("previously", "smug", { N: game.answered });
-  else hostSay("question", "smug");
-  startTimer();
-}
-
-function selectAnswer(i) {
-  if (busy || game.hidden.includes(i)) return;
-  selected = i;
-  $$(".answer").forEach((btn) => btn.classList.toggle("selected", Number(btn.dataset.index) === i));
-  $("[data-lock-bar]").hidden = false;
-  setMood("lock-in");
-  hostSay("lockIn", "smug");
-}
-
-async function lockIn() {
-  if (selected === null || busy) return;
-  busy = true;
-  stopTimer();
-  $("[data-lock-bar]").hidden = true;
-  setControlsDisabled(true);
-  setMood("lock-in", "suspense");
-  await wait(REVEAL_PAUSE);
-  setMood();
-
-  const q = currentQuestion(game);
-  const chosen = selected;
-  const isCorrect = submitAnswer(game, chosen);
-  $$(".answer").forEach((btn) => {
-    const i = Number(btn.dataset.index);
-    if (i === q.correct) btn.classList.add("correct");
-    else if (i === chosen) btn.classList.add("wrong");
-  });
-
-  // Feed "Poll the Class". Not awaited: the show must go on.
-  fb?.recordAnswer(q.id, q.order[chosen]).catch((err) => console.warn("Poll not saved:", err.message));
-
-  if (isCorrect) {
-    const saved = isSafePoint(game.answered) && !game.over;
-    hostSay(saved ? "safe" : "correct", "impressed");
-    await wait(AFTER_REVEAL);
-    busy = false;
-    if (game.over) showWin();
-    else renderQuestion();
-  } else {
-    hostSay("crash", "deadpan");
-    await wait(AFTER_REVEAL);
-    busy = false;
-    showCrash(q);
-  }
-}
-
-function setControlsDisabled(disabled) {
-  $$(".answer, [data-lifeline], [data-walk]").forEach((btn) => (btn.disabled = disabled));
-}
-
-// ---------- timer ----------
-
-function startTimer() {
-  stopTimer();
-  timeLeft = QUESTION_TIME;
-  updateTimer();
-  timerId = setInterval(() => {
-    timeLeft--;
-    updateTimer();
-    if (timeLeft === 5) hostSay("lowTime", "nervous");
-    if (timeLeft <= 0) {
-      stopTimer();
-      const q = currentQuestion(game);
-      timeOut(game);
-      showCrash(q);
-    }
-  }, 1000);
-}
-
-function stopTimer() {
-  clearInterval(timerId);
-  timerId = null;
-  document.body.classList.remove("low-time");
-}
-
-function updateTimer() {
-  const timer = $("[data-timer]");
-  timer.style.setProperty("--p", timeLeft / QUESTION_TIME);
-  timer.classList.toggle("low", timeLeft <= 5);
-  document.body.classList.toggle("low-time", timerId !== null && timeLeft <= 5);
-  $("[data-timer-text]").textContent = timeLeft;
-}
-
-// ---------- lifelines ----------
-
-async function onLifeline(name) {
-  if (busy || game.lifelines[name]) return;
-  const button = $(`[data-lifeline="${name}"]`);
-
-  if (name === "deleteTwo") {
-    for (const i of useDeleteTwo(game)) {
-      const btn = $(`.answer[data-index="${i}"]`);
-      btn.classList.add("deleted");
-      btn.disabled = true;
-      if (selected === i) {
-        selected = null;
-        $("[data-lock-bar]").hidden = true;
-      }
-    }
-  } else if (name === "seniorDev") {
-    const tip = useSeniorDev(game);
-    hostSay("seniorDev", "smug", { X: LETTERS[tip] });
-  } else if (name === "poll") {
-    if (!fb) return;
-    button.disabled = true;
-    const q = currentQuestion(game);
-    let counts;
-    try {
-      counts = await fb.getPoll(q.id);
-    } catch (err) {
-      console.warn("Poll unavailable:", err.message);
-      hostSay("pollEmpty", "deadpan");
-      button.disabled = false;
-      return;
-    }
-    if (currentQuestion(game) !== q || game.over) return; // the game moved on meanwhile
-    const total = counts.reduce((sum, n) => sum + n, 0);
-    if (total < POLL_MIN_ANSWERS) {
-      hostSay("pollEmpty", "deadpan"); // not used up
-      button.disabled = false;
-      return;
-    }
-    game.lifelines.poll = true;
-    showPoll(q, counts, total);
-    hostSay("poll", "smug", { N: total });
-  }
-  button.disabled = true;
-}
-
-// Adds a bar with the class's percentage to each answer tile.
-function showPoll(q, counts, total) {
-  $$(".answer").forEach((btn) => {
-    const shown = Number(btn.dataset.index);
-    const percent = Math.round((counts[q.order[shown]] / total) * 100);
-    const bar = document.createElement("span");
-    bar.className = "poll-bar";
-    bar.style.setProperty("--w", `${percent}%`);
-    const label = document.createElement("span");
-    label.className = "poll-percent";
-    label.textContent = `${percent}%`;
-    btn.append(bar, label);
-  });
-}
-
-// ---------- end of game ----------
-
-// Saves the result to Firestore and shows the outcome on the end screen.
-async function saveResult(errorMsg = "") {
-  const statusEls = $$("[data-save-status]");
-  const setStatus = (text) => statusEls.forEach((el) => (el.textContent = text));
-  if (!fb || !profile) {
-    setStatus("משחק לא מקוון: הניקוד לא נשמר בטבלה.");
-    return;
-  }
-  setStatus("שומר את הניקוד…");
-  try {
-    await fb.recordGame(user.uid, profile.nickname, {
-      mode,
-      date: dailyDate,
-      xp: game.xp,
-      reachedQ: game.answered,
-      outcome: game.outcome,
-      errorMsg,
-      xpLost: game.xpLost,
-    });
-    profile.bestXP = Math.max(profile.bestXP ?? 0, game.xp);
-    fb.gamesToday().then(setViewers).catch(() => {});
-    setStatus(game.xpLost > 0 ? "נשמר. גם בהיכל הבושה. 💀" : "הניקוד נשמר בטבלת המובילים ✓");
-  } catch (err) {
-    console.error("Saving the result failed:", err);
-    setStatus("לא הצלחנו לשמור את הניקוד. ננסה בפעם הבאה.");
-  }
-}
-
-function showCrash(q) {
-  const error =
-    game.outcome === "timeout"
-      ? "Uncaught (in promise) TimeoutError: answer() did not resolve within 30000ms"
-      : randomCrashError();
-  $("[data-crash-error]").textContent = error;
-  $("[data-crash-line]").textContent = line(game.outcome === "timeout" ? "timeout" : "crash");
-  $("[data-crash-xp]").textContent = formatXP(game.xp);
-  const commit = safeXP(game.answered) > 0 ? RUNGS[game.answered >= 10 ? 9 : 4] : "initial commit";
-  $("[data-git-reset]").textContent = `$ git reset --hard\nHEAD is now at "${commit}"`;
-
-  renderInline($("[data-debug-question]"), q.text);
-  $("[data-debug-answer]").textContent = q.answers[q.correct];
-  renderInline($("[data-debug-explanation]"), q.explanation);
-  $("[data-lesson-link]").href = `learn.html?c=${q.concept}`;
-  $(".debug").open = false;
-  // A crash near the top hurts more.
-  $("#screen-crash .host-face").dataset.mood = game.xpLost >= 16000 || game.outcome === "timeout" ? "devastated" : "deadpan";
-  showScreen("crash");
-  setMood("crashed");
-  setTimeout(() => document.body.classList.remove("crashed"), 1200);
-  saveResult(error.split("\n")[0]);
-}
-
-function showWalk() {
-  stopTimer();
-  walkAway(game);
-  $("[data-walk-xp]").textContent = formatXP(game.xp);
-  $("[data-walk-line]").textContent = line("walk");
-  showScreen("walk");
-  saveResult();
-}
-
-async function showWin() {
-  $("[data-letter-name]").textContent = `${nickname()}!`;
-  $("[data-win-line]").textContent = line("win");
-  $("[data-letter]").hidden = true;
-  const log = $("[data-build-log]");
-  log.textContent = "";
-  showScreen("win");
-  saveResult();
-  for (const step of ["✓ Build succeeded", "✓ All tests passed", "🚀 Deployed to production"]) {
-    await wait(700);
-    log.textContent += step + "\n";
-  }
-  await wait(500);
-  $("[data-letter]").hidden = false;
-  setMood("celebrate");
-  confetti();
-}
-
-// ---------- nickname ----------
-
-// Runs `action` once the player has a nickname (asking for one first if needed).
-function withNickname(action) {
-  if (!fb || profile) {
-    action();
-    return;
-  }
-  openNickname(action);
-}
-
-function openNickname(action = goHome) {
-  afterNickname = action;
-  const input = $("#nickname-input");
-  input.value = profile?.nickname ?? "";
-  $("[data-nickname-error]").textContent = "";
-  showScreen("nickname");
-  input.focus();
-}
-
-async function submitNickname(event) {
+async function onStart(event) {
   event.preventDefault();
-  const input = $("#nickname-input");
-  const errorEl = $("[data-nickname-error]");
-  const value = input.value.trim().replace(/\s+/g, " ");
-  if (value.length < 2 || value.length > 16) {
-    errorEl.textContent = "הכינוי צריך להיות באורך 2 עד 16 תווים.";
+  const name = $("nickname").value.trim().replace(/\s+/g, " ");
+  if (name.length < 2 || name.length > 16) {
+    $("nickname-error").textContent = "הכינוי צריך להיות באורך 2 עד 16 תווים.";
+    $("nickname").focus();
     return;
   }
-  const submit = $("[data-nickname-form] [type=submit]");
-  submit.disabled = true;
-  try {
-    await fb.saveNickname(user.uid, value, !profile);
-    profile = profile ? { ...profile, nickname: value } : { nickname: value, bestXP: 0, gamesPlayed: 0 };
-    updatePlayerLine();
-    const action = afterNickname;
-    afterNickname = null;
-    action();
-  } catch (err) {
-    console.error("Saving the nickname failed:", err);
-    errorEl.textContent = "לא הצלחנו לשמור את הכינוי. נסו שוב.";
-  } finally {
-    submit.disabled = false;
+  $("nickname-error").textContent = "";
+  await ready;
+  nickname = name;
+  storageSet("nickname", name);
+
+  if (fb && user) {
+    try {
+      if (!profile) {
+        await fb.saveNickname(user.uid, name, true);
+        profile = { nickname: name, bestScore: 0, gamesPlayed: 0 };
+      } else if (profile.nickname !== name) {
+        await fb.saveNickname(user.uid, name, false);
+        profile.nickname = name;
+      }
+    } catch (err) {
+      console.error(err);
+    }
   }
+  startRound();
 }
 
-function updatePlayerLine() {
-  $("[data-player-line]").hidden = !profile;
-  $("[data-player-name]").textContent = profile?.nickname ?? "";
+// ---------- the round ----------
+
+function buildAnswerFields() {
+  const form = $("answers-form");
+  form.replaceChildren();
+  CATEGORIES.forEach(({ key, label }, i) => {
+    const row = document.createElement("div");
+    row.className = "field";
+    const lab = document.createElement("label");
+    lab.htmlFor = `answer-${key}`;
+    lab.textContent = label;
+    const input = document.createElement("input");
+    input.id = `answer-${key}`;
+    input.name = key;
+    input.maxLength = MAX_WORD_LENGTH;
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.enterKeyHint = i < CATEGORIES.length - 1 ? "next" : "done";
+    // Enter moves to the next field; on the last field it finishes the round.
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && i < CATEGORIES.length - 1) {
+        e.preventDefault();
+        $(`answer-${CATEGORIES[i + 1].key}`).focus();
+      }
+    });
+    row.append(lab, input);
+    form.append(row);
+  });
+  const done = document.createElement("button");
+  done.type = "submit";
+  done.className = "btn btn-primary";
+  done.textContent = "✔ סיימתי";
+  form.append(done);
+}
+
+function startRound() {
+  letter = drawLetter(words);
+  $("letter").textContent = letter;
+  buildAnswerFields();
+  secondsLeft = ROUND_SECONDS;
+  showTime();
+  roundOver = false;
+  showScreen("game");
+  $(`answer-${CATEGORIES[0].key}`).focus();
+  clearInterval(timerId);
+  timerId = setInterval(tick, 1000);
+}
+
+function showTime() {
+  $("timer").textContent = secondsLeft;
+  $("timer").classList.toggle("low", secondsLeft <= 10);
+}
+
+function tick() {
+  secondsLeft--;
+  showTime();
+  if (secondsLeft <= 0) finishRound();
+}
+
+function finishRound(event) {
+  if (event) event.preventDefault();
+  if (roundOver) return;
+  roundOver = true;
+  clearInterval(timerId);
+
+  const answers = {};
+  CATEGORIES.forEach(({ key }) => {
+    answers[key] = $(`answer-${key}`).value;
+  });
+  const { results, total } = scoreRound(answers, letter, index);
+  showResults(results, total);
+  saveResult(results, total);
+}
+
+// ---------- results ----------
+
+function showResults(results, total) {
+  $("result-letter").textContent = letter;
+  $("result-total").textContent = total;
+  const body = $("results-body");
+  body.replaceChildren();
+  for (const r of results) {
+    const tr = document.createElement("tr");
+    tr.className = r.status;
+    const cat = document.createElement("th");
+    cat.scope = "row";
+    cat.textContent = r.label;
+    const word = document.createElement("td");
+    const bdi = document.createElement("bdi");
+    bdi.textContent = r.word || "—";
+    word.append(bdi);
+    const status = document.createElement("td");
+    status.className = "result-status";
+    status.textContent = STATUS_TEXT[r.status];
+    if (r.status === "wrong" || r.status === "empty") {
+      const hint = document.createElement("small");
+      hint.textContent = `למשל: ${exampleWord(words, letter, r.key)}`;
+      status.append(hint);
+    }
+    const points = document.createElement("td");
+    points.className = "points";
+    points.textContent = r.points;
+    tr.append(cat, word, status, points);
+    body.append(tr);
+  }
+  showScreen("results");
+  $("btn-again").focus();
+}
+
+async function saveResult(results, total) {
+  const status = $("save-status");
+  if (!fb || !user || !profile) {
+    status.textContent = "משחק לא מקוון: הניקוד לא נשמר.";
+    return;
+  }
+  status.textContent = "שומר…";
+  const played = {};
+  results.forEach((r) => {
+    played[r.key] = r.word;
+  });
+  try {
+    await fb.saveRound(user.uid, nickname, { letter, score: total, words: played, date: israelDate() });
+    profile.bestScore = Math.max(profile.bestScore ?? 0, total);
+    status.textContent = "✔ נשמר בטבלת המובילים";
+  } catch (err) {
+    console.error(err);
+    status.textContent = "⚠ לא הצלחנו לשמור את הניקוד.";
+  }
 }
 
 // ---------- leaderboards ----------
 
-async function openBoard(tab = "all") {
+function boardRow(rank, name, score, isMe, detail) {
+  const li = document.createElement("li");
+  if (isMe) li.classList.add("me");
+  const r = document.createElement("span");
+  r.className = "rank";
+  r.textContent = rank;
+  const n = document.createElement("bdi");
+  n.className = "name";
+  n.textContent = name;
+  const s = document.createElement("span");
+  s.className = "score";
+  s.textContent = score;
+  li.append(r, n, s);
+  if (detail) {
+    const d = document.createElement("small");
+    d.className = "detail";
+    d.textContent = detail;
+    li.append(d);
+  }
+  return li;
+}
+
+async function openBoard(tab = "today") {
   showScreen("board");
-  $$(".tab").forEach((t) => {
-    t.classList.toggle("active", t.dataset.tab === tab);
-    t.setAttribute("aria-selected", t.dataset.tab === tab);
+  document.querySelectorAll(".tab").forEach((t) => {
+    const active = t.dataset.tab === tab;
+    t.classList.toggle("active", active);
+    t.setAttribute("aria-selected", active);
   });
-  const list = $("[data-board]");
-  const caption = $("[data-board-caption]");
-  const captions = {
-    all: "הניקוד הגבוה ביותר של כל מתמודד, מאז ומעולם.",
-    today: `האתגר היומי של ${israelDate()}: אותן 15 שאלות לכולם, ניסיון אחד בלבד.`,
-    shame: "הקריסות הכואבות ביותר: כמה XP הלך לאיבוד ברגע אחד.",
+  const list = $("board");
+  const message = (text) => {
+    const li = document.createElement("li");
+    li.className = "board-empty";
+    li.textContent = text;
+    list.replaceChildren(li);
   };
-  caption.textContent = captions[tab];
-  list.replaceChildren(boardMessage("טוען…"));
   if (!fb) {
-    list.replaceChildren(boardMessage("אין חיבור לאולפן. הטבלאות לא זמינות כרגע."));
+    message("אין חיבור לשרת, אז אין טבלה כרגע.");
     return;
   }
+  message("טוען…");
   try {
-    const rows =
-      tab === "all" ? await fb.topAllTime()
-      : tab === "today" ? await fb.todayBoard(israelDate())
-      : await fb.hallOfShame();
-    if (!$(`.tab[data-tab="${tab}"]`).classList.contains("active")) return; // user switched tabs
-    list.replaceChildren(...(rows.length ? rows.map((row) => boardRow(tab, row)) : [boardMessage("עדיין אין כאן אף אחד. זה הרגע שלך!")]));
-  } catch (err) {
-    console.error("Loading the leaderboard failed:", err);
-    list.replaceChildren(boardMessage("לא הצלחנו לטעון את הטבלה."));
-  }
-}
-
-function boardMessage(text) {
-  const li = document.createElement("li");
-  li.className = "board-empty";
-  li.textContent = text;
-  return li;
-}
-
-function boardRow(tab, row) {
-  const li = document.createElement("li");
-  if (row.uid === user?.uid || (tab === "all" && row.nickname === profile?.nickname)) li.classList.add("me");
-
-  const name = document.createElement("bdi");
-  name.className = "board-name";
-  name.textContent = row.nickname;
-
-  const detail = document.createElement("span");
-  detail.className = "board-detail";
-  const value = document.createElement("bdi");
-  value.className = "board-value";
-  value.dir = "ltr";
-
-  if (tab === "shame") {
-    detail.textContent = `קרס/ה בשאלה ${row.reachedQ + 1}: `;
-    const rung = document.createElement("bdi");
-    rung.textContent = RUNGS[row.reachedQ];
-    detail.append(rung);
-    if (row.errorMsg) {
-      const err = document.createElement("code");
-      err.className = "board-error";
-      err.textContent = row.errorMsg;
-      detail.append(err);
-    }
-    value.textContent = `-${formatXP(row.xpLost)} XP`;
-  } else {
-    const xp = tab === "all" ? row.bestXP : row.xp;
     if (tab === "today") {
-      detail.textContent = row.outcome === "win" ? "🎓 ניצח/ה!" : `הגיע/ה לשאלה ${Math.min(row.reachedQ + 1, TOTAL_QUESTIONS)}`;
+      const rows = await fb.todayBoard(israelDate());
+      list.replaceChildren(
+        ...rows.map((row, i) => {
+          const played = CATEGORIES.map(({ key }) => row.words?.[key] || "—").join(" · ");
+          return boardRow(i + 1, row.nickname, row.score, row.uid === user?.uid, `${row.letter}: ${played}`);
+        }),
+      );
+      if (rows.length === 0) message("עוד אף אחד לא שיחק היום. זה הרגע שלך!");
+    } else {
+      const rows = await fb.allTimeBoard();
+      list.replaceChildren(...rows.map((row, i) => boardRow(i + 1, row.nickname, row.bestScore, row.id === user?.uid)));
+      if (rows.length === 0) message("הטבלה עוד ריקה.");
     }
-    value.textContent = `${formatXP(xp)} XP`;
+  } catch (err) {
+    console.error(err);
+    message("לא הצלחנו לטעון את הטבלה.");
   }
-
-  li.append(name, detail, value);
-  return li;
 }
 
-// ---------- start ----------
-
-function startGame(newMode = "classic") {
-  mode = newMode;
-  if (mode === "daily") {
-    dailyDate = israelDate();
-    storageSet(`daily-started-${dailyDate}`, "1");
-    game = createGame(pickQuestions(allQuestions, seededRandom(`daily-${dailyDate}`)));
-  } else {
-    dailyDate = null;
-    game = createGame(pickQuestions(allQuestions));
-  }
-  busy = false;
-  setMood();
-  $$("[data-save-status]").forEach((el) => (el.textContent = ""));
-  showScreen("game");
-  renderQuestion();
-}
-
-async function startDaily() {
-  const notice = $("[data-welcome-notice]");
-  notice.hidden = true;
-  const date = israelDate();
-  let played = storageGet(`daily-started-${date}`) === "1";
-  if (!played && fb) {
-    try {
-      played = await fb.hasPlayedDaily(user.uid, date);
-    } catch (err) {
-      console.warn("Couldn't check the daily attempt:", err.message);
-    }
-  }
-  if (played) {
-    notice.textContent = "כבר השתתפת באתגר של היום. נתראה מחר בשידור!";
-    notice.hidden = false;
-    return;
-  }
-  startGame("daily");
-}
-
-function goHome() {
-  stopTimer();
-  setMood();
-  hostSay("intro", "smug");
-  $("[data-welcome-notice]").hidden = true;
-  showScreen("welcome");
-}
+// ---------- start-up ----------
 
 async function connectFirebase() {
-  const status = $("[data-connection]");
   try {
     fb = await import("./firebase.js");
     user = await fb.ensureSignedIn();
     profile = await fb.getProfile(user.uid);
-    updatePlayerLine();
-    $("#btn-daily").disabled = false;
-    $("#btn-board").disabled = false;
-    status.textContent = "";
-    fb.gamesToday().then(setViewers).catch((err) => console.warn("Viewer count unavailable:", err.message));
+    if (profile?.nickname) $("nickname").value = profile.nickname;
+    $("connection").textContent = "";
   } catch (err) {
-    console.warn("Firebase unavailable, playing offline:", err);
+    console.error(err);
     fb = null;
-    status.textContent = "אין חיבור לאולפן: אפשר לשחק, אבל הניקוד לא יישמר.";
+    $("connection").textContent = "אין חיבור לשרת: אפשר לשחק, אבל הניקוד לא יישמר.";
   }
 }
 
 async function init() {
-  const response = await fetch("data/questions.json");
-  allQuestions = await response.json();
-
-  $("#btn-play").addEventListener("click", () => withNickname(() => startGame("classic")));
-  $("#btn-daily").addEventListener("click", () => withNickname(startDaily));
-  $("#btn-board").addEventListener("click", () => openBoard("all"));
-  $("[data-change-nickname]").addEventListener("click", () => openNickname(goHome));
-  $("[data-nickname-form]").addEventListener("submit", submitNickname);
-  $("[data-lock-yes]").addEventListener("click", lockIn);
-  $("[data-lock-no]").addEventListener("click", () => {
-    selected = null;
-    $$(".answer").forEach((btn) => btn.classList.remove("selected"));
-    $("[data-lock-bar]").hidden = true;
-    setMood();
+  $("nickname").value = storageGet("nickname") ?? "";
+  $("nickname-form").addEventListener("submit", onStart);
+  $("answers-form").addEventListener("submit", finishRound);
+  $("btn-again").addEventListener("click", startRound);
+  $("btn-board").addEventListener("click", () => openBoard("today"));
+  $("btn-results-board").addEventListener("click", () => openBoard("today"));
+  $("btn-board-home").addEventListener("click", () => showScreen("home"));
+  $("btn-board-play").addEventListener("click", () => {
+    showScreen("home");
+    $("nickname").focus();
   });
-  $$("[data-lifeline]").forEach((btn) =>
-    btn.addEventListener("click", () => onLifeline(btn.dataset.lifeline)));
-  $("[data-walk]").addEventListener("click", () => !busy && showWalk());
-  $$("[data-play-again]").forEach((btn) => btn.addEventListener("click", () => startGame("classic")));
-  $$("[data-open-board]").forEach((btn) =>
-    btn.addEventListener("click", () => openBoard(mode === "daily" ? "today" : game?.xpLost > 0 ? "shame" : "all")));
-  $$("[data-home]").forEach((btn) => btn.addEventListener("click", goHome));
-  $$(".tab").forEach((tab) => tab.addEventListener("click", () => openBoard(tab.dataset.tab)));
+  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => openBoard(t.dataset.tab)));
 
-  $$(".host-face").forEach((el) => (el.innerHTML = MAX_SVG)); // trusted static drawing
-  buildStudio();
-  hostSay("intro", "smug");
-
-  // Test hook: with ?debug, tests can read the game state.
-  if (new URLSearchParams(location.search).has("debug")) {
-    window.__debug = { getGame: () => game };
-  }
-
-  await connectFirebase();
+  ready = (async () => {
+    words = await (await fetch("data/words.json")).json();
+    index = buildIndex(words);
+    await connectFirebase();
+  })();
 }
 
 init();
