@@ -2,11 +2,11 @@
 // Pure functions only (no DOM, no Firebase), so they are easy to test.
 
 export const CATEGORIES = [
-  { key: "animal", label: "חי" },
-  { key: "plant", label: "צומח" },
-  { key: "object", label: "דומם" },
-  { key: "country", label: "ארץ" },
-  { key: "city", label: "עיר" },
+  { key: "animal", label: "חי", icon: "🦁" },
+  { key: "plant", label: "צומח", icon: "🌳" },
+  { key: "object", label: "דומם", icon: "🪑" },
+  { key: "country", label: "ארץ", icon: "🌍" },
+  { key: "city", label: "עיר", icon: "🏙️" },
 ];
 export const ROUND_SECONDS = 60;
 export const MAX_WORD_LENGTH = 20;
@@ -74,9 +74,10 @@ export function checkAnswer(answer, letter, category, index) {
 
 // answers: { animal: "...", plant: "...", ... } → { results: [...], total }
 export function scoreRound(answers, letter, index) {
-  const results = CATEGORIES.map(({ key, label }) => ({
+  const results = CATEGORIES.map(({ key, label, icon }) => ({
     key,
     label,
+    icon,
     ...checkAnswer(answers[key] ?? "", letter, key, index),
   }));
   const total = results.reduce((sum, r) => sum + r.points, 0);

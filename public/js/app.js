@@ -36,6 +36,7 @@ let ready = null; // resolves once the word list is loaded and Firebase has conn
 
 function showScreen(name) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === `screen-${name}`));
+  document.body.dataset.screen = name;
   window.scrollTo(0, 0);
 }
 
@@ -54,6 +55,14 @@ function storageSet(key, value) {
   } catch {
     // ignore
   }
+}
+
+function categoryIcon(icon) {
+  const span = document.createElement("span");
+  span.className = "cat-icon";
+  span.setAttribute("aria-hidden", "true");
+  span.textContent = icon;
+  return span;
 }
 
 // ---------- nickname & start ----------
@@ -92,12 +101,12 @@ async function onStart(event) {
 function buildAnswerFields() {
   const form = $("answers-form");
   form.replaceChildren();
-  CATEGORIES.forEach(({ key, label }, i) => {
+  CATEGORIES.forEach(({ key, label, icon }, i) => {
     const row = document.createElement("div");
-    row.className = "field";
+    row.className = `field cat-${key}`;
     const lab = document.createElement("label");
     lab.htmlFor = `answer-${key}`;
-    lab.textContent = label;
+    lab.append(categoryIcon(icon), label);
     const input = document.createElement("input");
     input.id = `answer-${key}`;
     input.name = key;
@@ -170,10 +179,10 @@ function showResults(results, total) {
   body.replaceChildren();
   for (const r of results) {
     const tr = document.createElement("tr");
-    tr.className = r.status;
+    tr.className = `${r.status} cat-${r.key}`;
     const cat = document.createElement("th");
     cat.scope = "row";
-    cat.textContent = r.label;
+    cat.append(categoryIcon(r.icon), r.label);
     const word = document.createElement("td");
     const bdi = document.createElement("bdi");
     bdi.textContent = r.word || "—";

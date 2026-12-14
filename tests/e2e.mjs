@@ -54,7 +54,7 @@ for (const [label, viewport] of [["phone", { width: 360, height: 740 }], ["deskt
   await page.click("#answers-form [type=submit]");
   await page.waitForSelector("#screen-results.active");
 
-  const statuses = await page.$$eval("#results-body tr", (rows) => rows.map((r) => r.className).join(","));
+  const statuses = await page.$$eval("#results-body tr", (rows) => rows.map((r) => r.classList[0]).join(","));
   check(statuses === "listed,unlisted,wrong,empty,empty", `statuses: ${statuses}`);
   check((await page.textContent("#result-total")) === "15", "total is 10 + 5 = 15");
   check((await page.$$("#results-body small")).length === 3, "missed categories show an example word");
